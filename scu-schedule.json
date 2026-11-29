@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-27T12:33:06.530560+00:00",
+ "updated": "2026-11-29T02:10:30.728585+00:00",
  "games": [
   {
    "id": "11159",
@@ -3513,9 +3513,46 @@
    "start": "2026-11-28T20:00:00+00:00",
    "allDay": false,
    "location": "U.S. Virgin Islands",
-   "result": null,
+   "result": "W 75-73",
    "logo": "https://santaclarabroncos.com/images/logos/Texas-Tech.png?width=80&height=80&mode=max",
-   "abbr": "TTU"
+   "boxscore": "https://santaclarabroncos.com/sports/womens-basketball/stats/2026-27/texas-tech/boxscore/11052",
+   "recap": "https://santaclarabroncos.com/news/2026/11/28/womens-basketball-beats-texas-tech-to-claim-paradise-jam-island-division-title.aspx",
+   "abbr": "TTU",
+   "box": {
+    "v": 2,
+    "cols": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "T"
+    ],
+    "teams": [
+     {
+      "name": "Texas Tech",
+      "abbr": "TTU",
+      "cells": [
+       "19",
+       "18",
+       "23",
+       "13",
+       "73"
+      ]
+     },
+     {
+      "name": "Santa Clara",
+      "abbr": "SCU",
+      "cells": [
+       "20",
+       "18",
+       "16",
+       "21",
+       "75"
+      ]
+     }
+    ],
+    "stats": []
+   }
   },
   {
    "id": "11097",
@@ -3527,9 +3564,39 @@
    "start": "2026-11-29T00:00:00+00:00",
    "allDay": false,
    "location": "Santa Clara, Calif., Leavey Center",
-   "result": null,
+   "result": "W 79-52",
    "logo": "https://santaclarabroncos.com/images/logos/utah_tech_200x200_logo.png?width=80&height=80&mode=max",
-   "abbr": "UTU"
+   "boxscore": "https://santaclarabroncos.com/sports/mens-basketball/stats/2026-27/utah-tech/boxscore/11097",
+   "abbr": "UTU",
+   "box": {
+    "v": 2,
+    "cols": [
+     "1",
+     "2",
+     "T"
+    ],
+    "teams": [
+     {
+      "name": "Utah Tech",
+      "abbr": "UTTECH",
+      "cells": [
+       "27",
+       "25",
+       "52"
+      ]
+     },
+     {
+      "name": "Santa Clara",
+      "abbr": "SCU",
+      "cells": [
+       "28",
+       "51",
+       "79"
+      ]
+     }
+    ],
+    "stats": []
+   }
   },
   {
    "id": "11098",
