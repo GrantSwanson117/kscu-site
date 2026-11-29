@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T02:10:30.728585+00:00",
+ "updated": "2026-11-29T10:31:36.064909+00:00",
  "games": [
   {
    "id": "11159",
@@ -3567,6 +3567,7 @@
    "result": "W 79-52",
    "logo": "https://santaclarabroncos.com/images/logos/utah_tech_200x200_logo.png?width=80&height=80&mode=max",
    "boxscore": "https://santaclarabroncos.com/sports/mens-basketball/stats/2026-27/utah-tech/boxscore/11097",
+   "recap": "https://santaclarabroncos.com/news/2026/11/28/mens-basketball-broncos-run-away-for-79-52-win-over-utah-tech.aspx",
    "abbr": "UTU",
    "box": {
     "v": 2,
