@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T10:31:36.064909+00:00",
+ "updated": "2026-11-30T11:43:37.973988+00:00",
  "games": [
   {
    "id": "11159",
@@ -1073,80 +1073,6 @@
    "result": null,
    "logo": "https://santaclarabroncos.com/images/logos/tiger_2hunnitby2hunnit.png?width=80&height=80&mode=max",
    "recap": "https://santaclarabroncos.com/news/2026/10/30/mens-tennis-posts-two-singles-victories-during-fridays-pacific-invite.aspx"
-  },
-  {
-   "id": "11028",
-   "sport": "Women's Volleyball",
-   "home": false,
-   "neutral": false,
-   "meet": false,
-   "opponent": "Denver",
-   "start": "2026-10-30T00:00:00+00:00",
-   "allDay": false,
-   "location": "Denver",
-   "result": "W 3-1",
-   "logo": "https://santaclarabroncos.com/images/logos/Denver_2022.png?width=80&height=80&mode=max",
-   "boxscore": "https://santaclarabroncos.com/sports/womens-volleyball/stats/2026/denver/boxscore/11028",
-   "recap": "https://santaclarabroncos.com/news/2026/10/29/womens-volleyball-volleyball-defeats-denver-in-four-on-the-road.aspx",
-   "abbr": "DEN",
-   "box": {
-    "v": 2,
-    "cols": [
-     "1",
-     "2",
-     "3",
-     "4"
-    ],
-    "teams": [
-     {
-      "name": "Santa Clara",
-      "abbr": "SCU",
-      "cells": [
-       "25",
-       "24",
-       "25",
-       "27"
-      ]
-     },
-     {
-      "name": "Denver",
-      "abbr": "Denver",
-      "cells": [
-       "21",
-       "26",
-       "18",
-       "25"
-      ]
-     }
-    ],
-    "stats": [
-     [
-      "Points",
-      "84.0",
-      "67.0"
-     ],
-     [
-      "Kills",
-      "68",
-      "62"
-     ],
-     [
-      "Aces",
-      "5",
-      "2"
-     ],
-     [
-      "Blocks",
-      "11",
-      "3"
-     ],
-     [
-      "Assists",
-      "63",
-      "59"
-     ]
-    ]
-   }
   },
   {
    "id": "11064",
