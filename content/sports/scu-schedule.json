@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-23T12:56:56.169379+00:00",
+ "updated": "2026-12-01T02:20:01.721044+00:00",
  "games": [
   {
    "id": "11159",
@@ -865,72 +865,6 @@
    }
   },
   {
-   "id": "10936",
-   "sport": "Men's Soccer",
-   "home": false,
-   "neutral": false,
-   "meet": false,
-   "opponent": "Portland",
-   "start": "2026-10-25T02:00:00+00:00",
-   "allDay": false,
-   "location": "Portland, Ore.",
-   "result": "L 2-5",
-   "logo": "https://santaclarabroncos.com/images/logos/PortlandUpdatedLogo2022.png?width=80&height=80&mode=max",
-   "boxscore": "https://santaclarabroncos.com/sports/mens-soccer/stats/2026/portland/boxscore/10936",
-   "recap": "https://santaclarabroncos.com/news/2026/10/24/mens-soccer-recap-261024.aspx",
-   "abbr": "PORT",
-   "box": {
-    "v": 2,
-    "cols": [
-     "1",
-     "2",
-     "T"
-    ],
-    "teams": [
-     {
-      "name": "Santa Clara",
-      "abbr": "SCU",
-      "cells": [
-       "1",
-       "1",
-       "2"
-      ]
-     },
-     {
-      "name": "Portland",
-      "abbr": "POR",
-      "cells": [
-       "3",
-       "2",
-       "5"
-      ]
-     }
-    ],
-    "stats": [
-     [
-      "Shots",
-      "7 (3)",
-      "18 (9)"
-     ],
-     [
-      "Saves",
-      "4",
-      "1"
-     ],
-     [
-      "Corner Kicks",
-      "1",
-      "9"
-     ],
-     [
-      "Fouls",
-      "7",
-      "11"
-     ]
-    ]
-   }
-  },
-  {
    "id": "11194",
    "sport": "Women's Tennis",
    "home": true,
@@ -1139,80 +1073,6 @@
    "result": null,
    "logo": "https://santaclarabroncos.com/images/logos/tiger_2hunnitby2hunnit.png?width=80&height=80&mode=max",
    "recap": "https://santaclarabroncos.com/news/2026/10/30/mens-tennis-posts-two-singles-victories-during-fridays-pacific-invite.aspx"
-  },
-  {
-   "id": "11028",
-   "sport": "Women's Volleyball",
-   "home": false,
-   "neutral": false,
-   "meet": false,
-   "opponent": "Denver",
-   "start": "2026-10-30T00:00:00+00:00",
-   "allDay": false,
-   "location": "Denver",
-   "result": "W 3-1",
-   "logo": "https://santaclarabroncos.com/images/logos/Denver_2022.png?width=80&height=80&mode=max",
-   "boxscore": "https://santaclarabroncos.com/sports/womens-volleyball/stats/2026/denver/boxscore/11028",
-   "recap": "https://santaclarabroncos.com/news/2026/10/29/womens-volleyball-volleyball-defeats-denver-in-four-on-the-road.aspx",
-   "abbr": "DEN",
-   "box": {
-    "v": 2,
-    "cols": [
-     "1",
-     "2",
-     "3",
-     "4"
-    ],
-    "teams": [
-     {
-      "name": "Santa Clara",
-      "abbr": "SCU",
-      "cells": [
-       "25",
-       "24",
-       "25",
-       "27"
-      ]
-     },
-     {
-      "name": "Denver",
-      "abbr": "Denver",
-      "cells": [
-       "21",
-       "26",
-       "18",
-       "25"
-      ]
-     }
-    ],
-    "stats": [
-     [
-      "Points",
-      "84.0",
-      "67.0"
-     ],
-     [
-      "Kills",
-      "68",
-      "62"
-     ],
-     [
-      "Aces",
-      "5",
-      "2"
-     ],
-     [
-      "Blocks",
-      "11",
-      "3"
-     ],
-     [
-      "Assists",
-      "63",
-      "59"
-     ]
-    ]
-   }
   },
   {
    "id": "11064",
@@ -3189,9 +3049,82 @@
    "start": "2026-11-21T19:00:00+00:00",
    "allDay": false,
    "location": "Santa Clara, Calif., Sullivan Aquatic Center",
-   "result": null,
+   "result": "L 10-14",
    "logo": "https://santaclarabroncos.com/images/logos/UC_DAVIS.png?width=80&height=80&mode=max",
-   "abbr": "UCD"
+   "boxscore": "https://santaclarabroncos.com/sports/mens-water-polo/stats/2026/uc-davis/boxscore/10999",
+   "recap": "https://santaclarabroncos.com/news/2026/11/21/mens-water-polo-no-17-broncos-season-comes-to-a-close-in-wcc-championship-semifinal.aspx",
+   "abbr": "UCD",
+   "box": {
+    "v": 2,
+    "cols": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "T"
+    ],
+    "teams": [
+     {
+      "name": "Santa Clara",
+      "abbr": "SCU",
+      "cells": [
+       "2",
+       "0",
+       "3",
+       "5",
+       "10"
+      ]
+     },
+     {
+      "name": "UC Davis",
+      "abbr": "UCD",
+      "cells": [
+       "1",
+       "6",
+       "3",
+       "4",
+       "14"
+      ]
+     }
+    ],
+    "stats": [
+     [
+      "Shots",
+      "34",
+      "29"
+     ],
+     [
+      "Goals",
+      "10",
+      "14"
+     ],
+     [
+      "Assists",
+      "7",
+      "10"
+     ],
+     [
+      "Points",
+      "17",
+      "24"
+     ],
+     [
+      "Exclusions",
+      "15",
+      "10"
+     ],
+     [
+      "Steals",
+      "8",
+      "6"
+     ],
+     [
+      "Sprints",
+      "1-3",
+      "3-1"
+     ]
+    ]
+   }
   },
   {
    "id": "11034",
@@ -3271,19 +3204,6 @@
    }
   },
   {
-   "id": "11000",
-   "sport": "Men's Water Polo",
-   "home": true,
-   "neutral": false,
-   "meet": false,
-   "opponent": "Championship",
-   "start": "2026-11-22",
-   "allDay": true,
-   "location": "Santa Clara, Calif., Sullivan Aquatic Center",
-   "result": null,
-   "logo": "https://santaclarabroncos.com/images/logos/WCC_2022.png?width=80&height=80&mode=max"
-  },
-  {
    "id": "11095",
    "sport": "Men's Basketball",
    "home": false,
@@ -3293,9 +3213,40 @@
    "start": "2026-11-24T00:00:00+00:00",
    "allDay": false,
    "location": "Palm Desert, Calif.",
-   "result": null,
+   "result": "W 102-99",
    "logo": "https://santaclarabroncos.com/images/logos/Illinois_State_2023.png?width=80&height=80&mode=max",
-   "abbr": "ILST"
+   "boxscore": "https://santaclarabroncos.com/sports/mens-basketball/stats/2026-27/illinois-state/boxscore/11095",
+   "recap": "https://santaclarabroncos.com/news/2026/11/23/broncos-outlast-illinois-state-102-99.aspx",
+   "abbr": "ILST",
+   "box": {
+    "v": 2,
+    "cols": [
+     "1",
+     "2",
+     "T"
+    ],
+    "teams": [
+     {
+      "name": "Santa Clara",
+      "abbr": "SCU",
+      "cells": [
+       "47",
+       "55",
+       "102"
+      ]
+     },
+     {
+      "name": "Illinois St.",
+      "abbr": "ILS",
+      "cells": [
+       "47",
+       "52",
+       "99"
+      ]
+     }
+    ],
+    "stats": []
+   }
   },
   {
    "id": "11035",
@@ -3307,9 +3258,66 @@
    "start": "2026-11-24T03:00:00+00:00",
    "allDay": false,
    "location": "Santa Clara, Calif., Leavey Center",
-   "result": null,
+   "result": "L 0-3",
    "logo": "https://santaclarabroncos.com/images/logos/San_Diego.png?width=80&height=80&mode=max",
-   "abbr": "USD"
+   "boxscore": "https://santaclarabroncos.com/sports/womens-volleyball/stats/2026/san-diego/boxscore/11035",
+   "recap": "https://santaclarabroncos.com/news/2026/11/23/womens-volleyball-volleyball-fights-against-toreros-in-opener-of-final-home-stand.aspx",
+   "abbr": "USD",
+   "box": {
+    "v": 2,
+    "cols": [
+     "1",
+     "2",
+     "3"
+    ],
+    "teams": [
+     {
+      "name": "San Diego",
+      "abbr": "SD",
+      "cells": [
+       "25",
+       "25",
+       "25"
+      ]
+     },
+     {
+      "name": "Santa Clara",
+      "abbr": "SCU",
+      "cells": [
+       "20",
+       "16",
+       "22"
+      ]
+     }
+    ],
+    "stats": [
+     [
+      "Points",
+      "54.0",
+      "40.0"
+     ],
+     [
+      "Kills",
+      "45",
+      "36"
+     ],
+     [
+      "Aces",
+      "3",
+      "2"
+     ],
+     [
+      "Blocks",
+      "6",
+      "2"
+     ],
+     [
+      "Assists",
+      "40",
+      "33"
+     ]
+    ]
+   }
   },
   {
    "id": "11096",
@@ -3321,9 +3329,40 @@
    "start": "2026-11-25T00:00:00+00:00",
    "allDay": false,
    "location": "Palm Desert, Calif.",
-   "result": null,
+   "result": "L 66-85",
    "logo": "https://santaclarabroncos.com/images/logos/NevadaAthletics_Navy.png?width=80&height=80&mode=max",
-   "abbr": "NEV"
+   "boxscore": "https://santaclarabroncos.com/sports/mens-basketball/stats/2026-27/nevada/boxscore/11096",
+   "recap": "https://santaclarabroncos.com/news/2026/11/24/mens-basketball-broncos-fall-in-final-game-of-acrisure-invitational.aspx",
+   "abbr": "NEV",
+   "box": {
+    "v": 2,
+    "cols": [
+     "1",
+     "2",
+     "T"
+    ],
+    "teams": [
+     {
+      "name": "Santa Clara",
+      "abbr": "SCU",
+      "cells": [
+       "35",
+       "31",
+       "66"
+      ]
+     },
+     {
+      "name": "Nevada",
+      "abbr": "Nevada",
+      "cells": [
+       "41",
+       "44",
+       "85"
+      ]
+     }
+    ],
+    "stats": []
+   }
   },
   {
    "id": "11036",
@@ -3335,9 +3374,69 @@
    "start": "2026-11-25T22:00:00+00:00",
    "allDay": false,
    "location": "Santa Clara, Calif., Leavey Center",
-   "result": null,
+   "result": "W 3-1",
    "logo": "https://santaclarabroncos.com/images/logos/Denver_2022.png?width=80&height=80&mode=max",
-   "abbr": "DEN"
+   "boxscore": "https://santaclarabroncos.com/sports/womens-volleyball/stats/2026/denver/boxscore/11036",
+   "recap": "https://santaclarabroncos.com/news/2026/11/25/womens-volleyball-volleyball-downs-denver-on-senior-day.aspx",
+   "abbr": "DEN",
+   "box": {
+    "v": 2,
+    "cols": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "teams": [
+     {
+      "name": "Denver",
+      "abbr": "Denver",
+      "cells": [
+       "24",
+       "25",
+       "16",
+       "21"
+      ]
+     },
+     {
+      "name": "Santa Clara",
+      "abbr": "SCU",
+      "cells": [
+       "26",
+       "22",
+       "25",
+       "25"
+      ]
+     }
+    ],
+    "stats": [
+     [
+      "Points",
+      "57.0",
+      "83.0"
+     ],
+     [
+      "Kills",
+      "49",
+      "72"
+     ],
+     [
+      "Aces",
+      "2",
+      "5"
+     ],
+     [
+      "Blocks",
+      "6",
+      "6"
+     ],
+     [
+      "Assists",
+      "47",
+      "70"
+     ]
+    ]
+   }
   },
   {
    "id": "11051",
@@ -3349,9 +3448,46 @@
    "start": "2026-11-27T01:00:00+00:00",
    "allDay": false,
    "location": "U.S. Virgin Islands",
-   "result": null,
+   "result": "W 89-80",
    "logo": "https://santaclarabroncos.com/images/logos/Xavier_.png?width=80&height=80&mode=max",
-   "abbr": "XAV"
+   "boxscore": "https://santaclarabroncos.com/sports/womens-basketball/stats/2026-27/xavier/boxscore/11051",
+   "recap": "https://santaclarabroncos.com/news/2026/11/26/womens-basketball-beats-xavier-at-paradise-jam.aspx",
+   "abbr": "XAV",
+   "box": {
+    "v": 2,
+    "cols": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "T"
+    ],
+    "teams": [
+     {
+      "name": "Xavier",
+      "abbr": "XU",
+      "cells": [
+       "21",
+       "15",
+       "17",
+       "27",
+       "80"
+      ]
+     },
+     {
+      "name": "Santa Clara",
+      "abbr": "SCU",
+      "cells": [
+       "27",
+       "23",
+       "19",
+       "20",
+       "89"
+      ]
+     }
+    ],
+    "stats": []
+   }
   },
   {
    "id": "11052",
@@ -3359,11 +3495,50 @@
    "home": false,
    "neutral": true,
    "meet": false,
-   "opponent": "Texas Tech or Air Force",
-   "start": "2026-11-28",
-   "allDay": true,
+   "opponent": "Texas Tech",
+   "start": "2026-11-28T20:00:00+00:00",
+   "allDay": false,
    "location": "U.S. Virgin Islands",
-   "result": null
+   "result": "W 75-73",
+   "logo": "https://santaclarabroncos.com/images/logos/Texas-Tech.png?width=80&height=80&mode=max",
+   "boxscore": "https://santaclarabroncos.com/sports/womens-basketball/stats/2026-27/texas-tech/boxscore/11052",
+   "recap": "https://santaclarabroncos.com/news/2026/11/28/womens-basketball-beats-texas-tech-to-claim-paradise-jam-island-division-title.aspx",
+   "abbr": "TTU",
+   "box": {
+    "v": 2,
+    "cols": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "T"
+    ],
+    "teams": [
+     {
+      "name": "Texas Tech",
+      "abbr": "TTU",
+      "cells": [
+       "19",
+       "18",
+       "23",
+       "13",
+       "73"
+      ]
+     },
+     {
+      "name": "Santa Clara",
+      "abbr": "SCU",
+      "cells": [
+       "20",
+       "18",
+       "16",
+       "21",
+       "75"
+      ]
+     }
+    ],
+    "stats": []
+   }
   },
   {
    "id": "11097",
@@ -3375,22 +3550,40 @@
    "start": "2026-11-29T00:00:00+00:00",
    "allDay": false,
    "location": "Santa Clara, Calif., Leavey Center",
-   "result": null,
+   "result": "W 79-52",
    "logo": "https://santaclarabroncos.com/images/logos/utah_tech_200x200_logo.png?width=80&height=80&mode=max",
-   "abbr": "UTU"
-  },
-  {
-   "id": "11037",
-   "sport": "Women's Volleyball",
-   "home": false,
-   "neutral": true,
-   "meet": false,
-   "opponent": "NCAA Championship",
-   "start": "2026-12-03",
-   "allDay": true,
-   "location": "TBA",
-   "result": null,
-   "logo": "https://santaclarabroncos.com/images/logos/NCAALogoUpdated.png?width=80&height=80&mode=max"
+   "boxscore": "https://santaclarabroncos.com/sports/mens-basketball/stats/2026-27/utah-tech/boxscore/11097",
+   "recap": "https://santaclarabroncos.com/news/2026/11/28/mens-basketball-broncos-run-away-for-79-52-win-over-utah-tech.aspx",
+   "abbr": "UTU",
+   "box": {
+    "v": 2,
+    "cols": [
+     "1",
+     "2",
+     "T"
+    ],
+    "teams": [
+     {
+      "name": "Utah Tech",
+      "abbr": "UTTECH",
+      "cells": [
+       "27",
+       "25",
+       "52"
+      ]
+     },
+     {
+      "name": "Santa Clara",
+      "abbr": "SCU",
+      "cells": [
+       "28",
+       "51",
+       "79"
+      ]
+     }
+    ],
+    "stats": []
+   }
   },
   {
    "id": "11098",
@@ -3421,32 +3614,6 @@
    "abbr": "SDSU"
   },
   {
-   "id": "11001",
-   "sport": "Men's Water Polo",
-   "home": false,
-   "neutral": true,
-   "meet": false,
-   "opponent": "First Round",
-   "start": "2026-12-05",
-   "allDay": true,
-   "location": "La Jolla, Calif.",
-   "result": null,
-   "logo": "https://santaclarabroncos.com/images/logos/NCAALogoUpdated.png?width=80&height=80&mode=max"
-  },
-  {
-   "id": "11002",
-   "sport": "Men's Water Polo",
-   "home": false,
-   "neutral": true,
-   "meet": false,
-   "opponent": "Semifinals",
-   "start": "2026-12-06",
-   "allDay": true,
-   "location": "La Jolla, Calif.",
-   "result": null,
-   "logo": "https://santaclarabroncos.com/images/logos/NCAALogoUpdated.png?width=80&height=80&mode=max"
-  },
-  {
    "id": "11099",
    "sport": "Men's Basketball",
    "home": false,
@@ -3472,19 +3639,6 @@
    "location": "Santa Clara, Calif., Leavey Center",
    "result": null,
    "logo": "https://santaclarabroncos.com/images/logos/uc_santa_cruz.png?width=80&height=80&mode=max"
-  },
-  {
-   "id": "11003",
-   "sport": "Men's Water Polo",
-   "home": false,
-   "neutral": true,
-   "meet": false,
-   "opponent": "Championship",
-   "start": "2026-12-07",
-   "allDay": true,
-   "location": "La Jolla, Calif.",
-   "result": null,
-   "logo": "https://santaclarabroncos.com/images/logos/NCAALogoUpdated.png?width=80&height=80&mode=max"
   },
   {
    "id": "11100",
@@ -4017,20 +4171,6 @@
    "abbr": "PEPP"
   },
   {
-   "id": "11304",
-   "sport": "Women's Tennis",
-   "home": true,
-   "neutral": false,
-   "meet": false,
-   "opponent": "Oregon",
-   "start": "2027-02-21",
-   "allDay": true,
-   "location": "Santa Clara, Calif., Degheri Tennis Center",
-   "result": null,
-   "logo": "https://santaclarabroncos.com/images/logos/oregon.png?width=80&height=80&mode=max",
-   "abbr": "ORE"
-  },
-  {
    "id": "11136",
    "sport": "Men's Basketball",
    "home": true,
@@ -4112,19 +4252,6 @@
    "location": "Las Vegas",
    "result": null,
    "logo": "https://santaclarabroncos.com/images/logos/WCC_2022.png?width=80&height=80&mode=max"
-  },
-  {
-   "id": "11305",
-   "sport": "Men's Tennis",
-   "home": true,
-   "neutral": false,
-   "meet": false,
-   "opponent": "Menlo College",
-   "start": "2027-04-11T22:30:00+00:00",
-   "allDay": false,
-   "location": "Santa Clara, Calif., Degheri Tennis Center",
-   "result": null,
-   "logo": "https://santaclarabroncos.com/images/logos/menlo.png?width=80&height=80&mode=max"
   }
  ]
 }
