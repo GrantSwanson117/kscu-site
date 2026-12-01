@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T02:20:01.721044+00:00",
+ "updated": "2026-12-01T21:16:47.810532+00:00",
  "games": [
   {
    "id": "11159",
@@ -1451,72 +1451,6 @@
    "result": null,
    "logo": "https://santaclarabroncos.com/images/logos/tiger_2hunnitby2hunnit.png?width=80&height=80&mode=max",
    "recap": "https://santaclarabroncos.com/news/2026/11/1/mens-tennis-wraps-up-pacific-invite-with-five-more-wins.aspx"
-  },
-  {
-   "id": "10937",
-   "sport": "Men's Soccer",
-   "home": true,
-   "neutral": false,
-   "meet": false,
-   "opponent": "Denver",
-   "start": "2026-11-01T02:00:00+00:00",
-   "allDay": false,
-   "location": "Santa Clara, Calif., Stevens Stadium - Buck Shaw Field",
-   "result": "D 1-1",
-   "logo": "https://santaclarabroncos.com/images/logos/Denver_2022.png?width=80&height=80&mode=max",
-   "boxscore": "https://santaclarabroncos.com/sports/mens-soccer/stats/2026/denver/boxscore/10937",
-   "recap": "https://santaclarabroncos.com/news/2026/10/31/mens-soccer-and-denver-play-to-a-draw-on-senior-night.aspx",
-   "abbr": "DEN",
-   "box": {
-    "v": 2,
-    "cols": [
-     "1",
-     "2",
-     "T"
-    ],
-    "teams": [
-     {
-      "name": "Denver",
-      "abbr": "DEN",
-      "cells": [
-       "1",
-       "0",
-       "1"
-      ]
-     },
-     {
-      "name": "Santa Clara",
-      "abbr": "SCU",
-      "cells": [
-       "0",
-       "1",
-       "1"
-      ]
-     }
-    ],
-    "stats": [
-     [
-      "Shots",
-      "7 (1)",
-      "11 (4)"
-     ],
-     [
-      "Saves",
-      "3",
-      "0"
-     ],
-     [
-      "Corner Kicks",
-      "7",
-      "1"
-     ],
-     [
-      "Fouls",
-      "7",
-      "17"
-     ]
-    ]
-   }
   },
   {
    "id": "11039",
