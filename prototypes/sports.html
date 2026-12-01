@@ -101,22 +101,76 @@
 
   /* ================= generic bordered "tab" card, like LIVE NOW / NEXT UP ================= */
   .card { position: relative; padding-top: 30px; min-width: 0; }
-  .tab { position: absolute; top: 0; left: 0; border: 1px solid var(--ink); border-bottom: 0; padding: 4px 8px; font-size: 14px;
-    font-weight: 700; background: var(--bg); display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .tab { position: absolute; top: 0; left: 0; height: 30px; border: 1px solid var(--ink); border-bottom: 0; padding: 0 8px; font-size: 14px;
+    font-weight: 700; background: var(--bg); display: flex; align-items: center; gap: 8px; white-space: nowrap; } /* fixed height: left and right labels line up */
   .tab.right { left: auto; right: 0; }
   .box { border: 1px solid var(--ink); }
-  .pad { padding: 12px 14px; }
   .big { font-size: 23px; font-weight: 700; margin: 0; line-height: 1.2; }
   .sub { font-size: 17px; font-weight: 700; margin: 3px 0 0; display: flex; align-items: center; gap: 8px; }
   .when { border-top: 1px solid var(--ink); padding: 8px 14px; font-weight: 600; text-transform: uppercase; font-size: 15px; }
   .meta { font-size: 13px; color: var(--muted); margin-top: 2px; font-family: var(--cond); }
-  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin: 28px 0; }
   .empty { padding: 16px 12px; font-family: var(--mono); font-size: 14px; }
 
-  .grid2 > .card { display: flex; flex-direction: column; }
-  .grid2 > .card > .box { flex: 1; }
-  .next-wrap { display: flex; gap: 14px; align-items: center; }
-  .next-wrap .ico { width: 64px; height: 64px; flex: none; }
+  /* ================= one sport's page: tabs under the hero (Schedule / Standings / Roster / News) =================
+     Like a team page in Apple Sports: the next game stays on top, everything else sits behind a row of tabs. */
+  .stabs { display: flex; margin: 32px 0 0; border: 1px solid var(--ink); border-right: 0; overflow-x: auto; scrollbar-width: none; background: var(--bg); }
+  .stabs::-webkit-scrollbar { display: none; }
+  .stabs button { position: relative; flex: 1 0 auto; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px;
+    padding: 10px 18px; border: 0; border-right: 1px solid var(--ink); background: var(--bg); color: var(--ink); font: 700 14px var(--sans);
+    letter-spacing: .05em; white-space: nowrap; cursor: pointer; }
+  .stabs button:hover { background: color-mix(in srgb, var(--ink) 7%, var(--bg)); }
+  .stabs button[aria-selected="true"] { background: var(--ink); color: var(--bg); }
+  .stabs button[aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--red); }
+  .stabs button:focus-visible { outline: 2px solid var(--red); outline-offset: -4px; }
+  .stabs { position: sticky; top: 0; z-index: 6; } /* the tabs stay on screen while you scroll a long schedule or roster */
+  .tabpanel { position: relative; margin: 24px 0 48px; }
+  /* posting a sheet: it rises and settles, and tape lands on top */
+  .tabpanel.posting > .card { animation: sheet .28s cubic-bezier(.2, .8, .3, 1) both; }
+  @keyframes sheet { from { opacity: 0; transform: translateY(18px) rotate(-1deg); } to { opacity: 1; transform: none; } }
+  .tabpanel > .card > .box { position: relative; }
+  .tabpanel > .card > .box::before { content: ""; position: absolute; z-index: 4; left: 50%; top: -11px; width: 74px; height: 20px; margin-left: -37px;
+    background: rgba(214, 199, 160, .72); border-left: 1px dashed rgba(17, 24, 39, .25); border-right: 1px dashed rgba(17, 24, 39, .25); transform: rotate(-3deg); }
+  .tabpanel.posting > .card > .box::before { animation: tape .55s .18s both; }
+  @keyframes tape { /* pulled off the roll in three tugs, with a catch in between */
+    0% { clip-path: inset(0 100% 0 0); animation-timing-function: steps(3, end); }
+    34% { clip-path: inset(0 58% 0 0); animation-timing-function: steps(1, end); }
+    48% { clip-path: inset(0 55% 0 0); animation-timing-function: steps(3, end); }
+    78% { clip-path: inset(0 16% 0 0); animation-timing-function: steps(2, end); }
+    100% { clip-path: inset(0 0 0 0); } }
+
+  .tabpanel[hidden] { display: none; }
+  .tabpanel > .card { margin-top: 0 !important; margin-bottom: 0; }
+  /* schedule: results and upcoming games in one list, split by a TODAY line */
+  .today-rule { display: flex; align-items: center; gap: 10px; padding: 9px 14px; border-top: 1px solid var(--ink); color: var(--red);
+    font: 700 12px var(--mono); letter-spacing: .08em; white-space: nowrap; }
+  .today-rule::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--red); flex: none; }
+  .today-rule .wave { position: relative; flex: 1; height: 10px; }
+  .today-rule .wave .sk { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .today-rule .wave .sk path { stroke: var(--red); stroke-width: 2; }
+  /* results: the whole row is tinted green for a win, red for a loss (the W or L stays in the text too) */
+  .sched .game.r-W { background: color-mix(in srgb, var(--win) 10%, var(--bg)); box-shadow: inset 4px 0 0 var(--win); }
+  .sched .game.r-L { background: color-mix(in srgb, var(--red) 10%, var(--bg)); box-shadow: inset 4px 0 0 var(--red); }
+  .sched .game.r-D { background: color-mix(in srgb, var(--ink) 5%, var(--bg)); box-shadow: inset 4px 0 0 var(--muted); }
+  .sched > .more:first-child { border-top: 0; border-bottom: 1px solid var(--ink); }
+  /* standings: the WCC table from ESPN, Santa Clara highlighted */
+  .st-wrap { overflow-x: auto; }
+  .standings { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .standings th { padding: 9px 12px; border-bottom: 1px solid var(--ink); font: 700 11px var(--sans); letter-spacing: .07em; text-align: right; white-space: nowrap; }
+  .standings td { padding: 9px 12px; border-top: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); font-family: var(--mono); text-align: right; white-space: nowrap; }
+  .standings tr:first-child td { border-top: 0; }
+  .standings th:nth-child(-n+2), .standings td:nth-child(-n+2) { text-align: left; }
+  .standings .st-n { width: 1%; font-weight: 700; }
+  .standings .st-team { width: 99%; font-weight: 600; }
+  .standings .st-team > span { display: inline-flex; align-items: center; gap: 10px; }
+  .standings .st-team img { width: 24px; height: 24px; object-fit: contain; }
+  .standings .st-abbr { display: none; }
+  .standings tr.us { position: relative; }
+  .standings tr.us td { font-weight: 700; }
+  .standings tr.us .sk { position: absolute; left: 2px; top: 3px; width: calc(100% - 4px); height: calc(100% - 6px); }
+  .standings tr.us .sk path { stroke: var(--red); stroke-width: 2.2; }
+  .standings .W { color: var(--win); } .standings .L { color: var(--red); }
+  .st-note { padding: 10px 14px; border-top: 1px solid var(--ink); font: 12px/1.5 var(--mono); color: var(--muted); }
+
 
   /* live score strip */
   .live-strip { display: none; border: 2px solid var(--red); background: var(--red-tint); padding: 10px 14px; margin: 18px 0 0;
@@ -246,6 +300,20 @@
   .seg a { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; font-family: var(--mono); font-size: 13px; font-weight: 700; text-decoration: none; }
   .seg a + a { border-left: 1px solid var(--ink); }
   .seg a[aria-current="true"] { background: var(--ink); color: var(--bg); }
+  /* men's / women's switch on a sport page: above the team name, the team shown is underlined with a hand-drawn red line */
+  .who { display: flex; gap: 24px; margin: 0 0 12px; }
+  .who a { position: relative; display: inline-flex; align-items: center; min-height: 40px; font: 700 16px var(--mono); letter-spacing: .06em; text-decoration: none; color: var(--muted); }
+  .who a[aria-current="true"] { color: var(--ink); }
+  .who a:hover:not([aria-current="true"]) { color: var(--ink); text-decoration: underline dashed; text-underline-offset: 6px; }
+  .who .sk { position: absolute; left: -4px; bottom: 0; width: calc(100% + 8px); height: 10px; }
+  .who .sk path { stroke: var(--red); stroke-width: 3; }
+  .sk { pointer-events: none; overflow: visible; }
+  .sk path { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .boil > * { opacity: 0; animation: boil .45s infinite; }
+  .boil > :nth-child(2) { animation-delay: -.3s; } .boil > :nth-child(3) { animation-delay: -.15s; }
+  @keyframes boil { 0% { opacity: 1; animation-timing-function: steps(1, end); } 33.34% { opacity: 0; } 100% { opacity: 0; } }
+  .ttl { display: flex; align-items: center; gap: 12px; }
+  .ttl-ico { display: none; }
   .seg a:hover:not([aria-current="true"]) { background: rgba(0,0,0,.06); }
   /* hero stats: each number in its own box with a label strip. Season record leads in Bronco red, the WCC
      standing + conference record share a blue "conference" strip, the streak is green or red, schedule counts stay plain. */
@@ -262,14 +330,13 @@
   .stat.sched { background: transparent; box-shadow: none; border-style: dashed; }
   .stat.sched span { background: transparent; color: var(--ink); border-top: 1px dashed var(--ink); }
   @media (max-width: 560px) {
-    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 8px; }
     .stat { min-width: 0; }
     .stat b { font-size: 22px; padding: 7px 4px 5px; }
     .stat span { white-space: normal; font-size: 9px; padding: 3px 4px; }
   }
   .hero-next { border-left: 1px solid var(--ink); display: flex; flex-direction: column; background: var(--bg); }
   .hero-next .lbl { font-size: 13px; font-weight: 700; padding: 6px 14px; border-bottom: 1px solid var(--ink); display: flex; justify-content: space-between; }
-  .hero-next .pad { flex: 1; }
   .listen { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; border: 1px solid var(--ink); padding: 6px 12px;
     font-family: var(--mono); font-size: 13px; font-weight: 700; text-decoration: none; background: var(--bg); }
   .listen:hover { background: var(--ink); color: var(--bg); }
@@ -281,6 +348,7 @@
   .cal .m { background: var(--ink); color: var(--bg); font-size: 10px; font-weight: 700; letter-spacing: .08em; padding: 1px 0; }
   .cal .d { font-size: 20px; font-weight: 700; line-height: 1.2; }
   .cal .w { font-size: 10px; padding-bottom: 2px; }
+  .cal .w.soon { color: var(--red); font-weight: 700; }
   .opp { font-weight: 700; font-size: 16px; }
   .res { font-family: var(--mono); font-weight: 700; font-size: 14px; text-align: right; white-space: nowrap; }
   .res.W { color: var(--win); } .res.L { color: var(--red); } .res.D { color: var(--brown); }
@@ -346,6 +414,10 @@
   .gc-top .ico { width: 30px; height: 30px; flex: none; }
   .gc-top .sp { flex: 1; }
   .gc-top .vb { margin-left: 0; }
+  /* overview's featured game: the sport is the first thing you read, in a bold ink band with a big icon */
+  .featured .gc-top:not(.live) { gap: 12px; padding: 10px 14px; border-bottom: 2px solid var(--ink); }
+  .featured .gc-top .ico { width: 44px; height: 44px; }
+  .featured .gc-top b { font-size: 21px; letter-spacing: .04em; line-height: 1.15; }
   .gc-top.live { background: var(--bronco); color: #fff; border-bottom-color: var(--bronco-deep); }
   .gc-top.live .ico { --ink: #fff; --paper: var(--bronco); --accent: #ffd0cc; }
   .live-pill { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-weight: 700; border: 1px solid #fff; padding: 1px 8px; font-size: 12px; }
@@ -591,6 +663,13 @@
   .nx-next .pre { margin-right: -2px; } .nx-next .tlogo.xs { margin: 0; }
   .nx-next-when { font-weight: 400; color: var(--muted); }
   @media (max-width: 640px) {
+    .featured .gc-top .ico { width: 36px; height: 36px; }
+    .featured .gc-top b { font-size: 17px; }
+    .stabs button { flex: 1 1 auto; padding: 10px 6px; font-size: 12.5px; letter-spacing: .03em; }
+    .stabs .n { display: none; } /* the counts don't fit on a phone; all four tabs do */
+    .standings th, .standings td { padding: 9px 8px; }
+    .standings .st-name, .standings .st-gb { display: none; }
+    .standings .st-abbr { display: inline; }
     .nx-big { font-size: 40px; } .nx-next { margin-left: 0; }
     .nx-match { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 14px; padding: 18px 12px 16px; }
     .nx-plate { grid-column: 1 / -1; order: 3; }
@@ -600,7 +679,7 @@
     .nx-lbl { min-width: 54px; }
     .nx-last { margin-left: 0; }
   }
-  @media (prefers-reduced-motion: reduce) { .nx-vs, .nx-seam path, .nx-bar i { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .boil > * { animation: none; } .boil > :first-child { opacity: 1; } .tabpanel.posting > .card, .tabpanel.posting > .card > .box::before { animation: none; } .nx-vs, .nx-seam path, .nx-bar i { animation: none; } }
 
   /* ================= rosters ================= */
   .ro-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; padding: 12px; }
@@ -936,7 +1015,6 @@
     .hero-next { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--ink); }
   }
   @media (max-width: 760px) {
-    .grid2 { grid-template-columns: 1fr; }
     /* proto:start (stand-in header; build_page.py drops this) */
     .topbar .row { flex-wrap: wrap; }
     .topbar nav { gap: 10px; font-size: 14px; margin-left: 0; flex-wrap: wrap; }
@@ -945,7 +1023,8 @@
     /* proto:end */
     .hero { grid-template-columns: 1fr; }
     .hero-ico { border-right: 0; border-bottom: 1px solid var(--ink); justify-content: center; }
-    .hero-ico .ico { width: 96px; height: 96px; }
+    .hero-ico { display: none; }
+    .ttl-ico { display: block; flex: none; } .ttl-ico .ico { width: 44px; height: 44px; }
     /* one swipeable row instead of five rows of tiles, so the next game is on the first screen; the half-visible
        tile at the right edge shows there's more to swipe */
     .rail { display: flex; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; overscroll-behavior-x: contain; }
@@ -1223,10 +1302,15 @@ let games = [], shown = {};
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 const when = g => g.allDay ? new Date(g.start + "T12:00:00") : new Date(g.start);
 const fmtTime = g => g.allDay ? "All day" : when(g).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
-const fmtLong = g => when(g).toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });
+// "Today" / "Tomorrow" when a game is that close, otherwise the date
+function dayWord(d) {
+  const t = new Date(), a = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()), b = Date.UTC(t.getFullYear(), t.getMonth(), t.getDate());
+  return a === b ? "Today" : a - b === 864e5 ? "Tomorrow" : "";
+}
+const fmtLong = g => dayWord(when(g)) || when(g).toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });
 // Tournament rounds ("First Round", "WCC Championship") aren't opponents, so show them as-is.
 const isRound = o => /^(first|second|third) round$|final|championship$/i.test(o);
-const versus = g => g.meet || isRound(g.opponent) ? g.opponent : (g.home || g.neutral ? "vs " : "at ") + g.opponent;
+const versus = g => isTourney(g) ? g.opponent : (g.home || g.neutral ? "vs " : "at ") + g.opponent;
 // Home = played in Santa Clara; neutral = "vs" somewhere else (tournaments, showcases); everything else is away.
 // Overview + calendar show opponents as logo + short code ("vs [logo] GCU"). Codes come from ESPN (live data, or the
 // "abbr" the schedule refresh adds); schools ESPN doesn't list get their initials. Tournaments keep their full name.
@@ -1240,7 +1324,8 @@ const oppCode = g => {
   return words.length === 1 ? words[0] : words.map(w => /^[A-Z]{2,}$/.test(w) ? w : w[0].toUpperCase()).join("");
 };
 // tournaments and multi-team events (often not flagged as meets in SCU's feed) keep their full name, no logo
-const isEvent = g => g.meet || isRound(g.opponent) || /invitational|championship|dual|classic|tournament|intercollegiate|collegiate|regional|sectional|semifinal|round|cup|open\b| or /i.test(g.opponent);
+const isTourney = g => g.meet || isRound(g.opponent) || /invitational|championship|dual|classic|tournament|intercollegiate|collegiate|regional|sectional|semifinal|round|cup|open\b/i.test(g.opponent);
+const isEvent = g => isTourney(g) || / or /i.test(g.opponent); // "Texas Tech or Air Force": opponent not decided yet
 const oppLogo = g => (typeof espnFor === "function" ? espnFor(g)?.them?.logo : "") || g.logo || "";
 // tournament names trimmed for tight spots: "ITA Sectional Championships" -> "ITA", "Pacific Invitational" -> "Pacific"
 const eventShort = name => String(name).replace(/\b(hidden dual|invitational|intercollegiate|collegiate|championships?|regionals?|sectionals?|classic|tournament)\b/gi, "").replace(/\s+/g, " ").trim() || name;
@@ -1309,7 +1394,7 @@ const isFinal = g => !g.meet && /^[WLD] \d+-\d+/.test(g.result || "");
 // results are written Broncos-first, e.g. "L 16-17" -> { k: "L", ours: "16", theirs: "17" }
 const scoreParts = g => { const [ours, theirs] = g.result.slice(2).split("-"); return { k: g.result[0], ours, theirs }; };
 const outcomeText = k => k === "W" ? "BRONCOS WIN" : k === "L" ? "BRONCOS LOSE" : "DRAW";
-const shortDate = d => d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+const shortDate = d => dayWord(d) || d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
 // where a finished game's stats live: ESPN's game page if ESPN has it, else SCU's box score or recap.
 // "full" names the source (the overview box), otherwise the plain label (the sport page box).
 const resultLink = (g, e, full) => e?.completed ? [espnGameUrl(e), (full ? "ESPN " : "") + (ESPN_SB[g.sport] ? "MATCH CENTER" : "BOX SCORE")]
@@ -1329,18 +1414,12 @@ function gameRow(g, withSport) {
   const vs = versus(g), pre = vs.match(/^(vs|at) /)?.[0] || "", oppLogo = e?.them?.logo || g.logo;
   const res = (g.result ? `<div class="res ${g.result[0]}">${esc(g.result)}` : `<div class="res">${esc(fmtTime(g))}`) + `${extra ? `<div>${extra}</div>` : ""}</div>`;
   const fin = isFinal(g), name = esc(vs.slice(pre.length));
-  return `<div class="game${fin ? " done" : ""}">
+  return `<div class="game${fin ? " done" : ""}${g.result ? " r-" + g.result[0] : ""}">
     <div class="cal"><div class="m">${d.toLocaleDateString("en-US", { month: "short" }).toUpperCase()}</div>
-      <div class="d">${d.getDate()}</div><div class="w">${d.toLocaleDateString("en-US", { weekday: "short" })}</div></div>
+      <div class="d">${d.getDate()}</div><div class="w${dayWord(d) ? " soon" : ""}">${dayWord(d) === "Tomorrow" ? "TMRW" : dayWord(d) ? "TODAY" : d.toLocaleDateString("en-US", { weekday: "short" })}</div></div>
     <div><div class="opp">${esc(pre)}${oppLogo ? `<img class="tlogo xs" src="${esc(oppLogo)}" alt="" loading="lazy">` : ""}${fin ? `<a class="stretch" href="${gameHref(g)}">${name}</a>` : name}${venueTag(g)}</div>
       <div class="meta">${withSport ? esc(g.sport) + " · " : ""}${esc(g.location)}</div></div>
     ${res}</div>`;
-}
-function gameList(id, arr, emptyMsg, withSport) {
-  shown[id] ??= PAGE;
-  if (!arr.length) return `<div class="empty">${emptyMsg}</div>`;
-  return arr.slice(0, shown[id]).map(g => gameRow(g, withSport)).join("") +
-    (arr.length > shown[id] ? `<button class="more" data-more="${id}">SHOW MORE ↓</button>` : "");
 }
 
 // ---------------------------------------------------------------------------
@@ -1377,14 +1456,14 @@ function overviewHtml() {
     const s = sportOf(g.sport), d = when(g);
     const isLive = espnFor(g)?.state === "in";
     return `<a class="wk g-${genderOf(g.sport)} ${d.toDateString() === todayStr ? "today" : ""}${i >= 3 ? " wk-extra" : ""}" href="${href(s.id, genderOf(g.sport))}">
-      <div class="day"><span>${isLive ? "LIVE NOW" : d.toDateString() === todayStr ? "TODAY" : shortDate(d).toUpperCase()}</span><span>${esc(fmtTime(g))}</span></div>
+      <div class="day"><span>${isLive ? "LIVE NOW" : shortDate(d).toUpperCase()}</span><span>${esc(fmtTime(g))}</span></div>
       ${icon(s.id)}<div class="opp">${oppShort(g)}</div><div class="meta">${esc(g.sport)}</div><div>${venueTag(g).replace('class="vb', 'style="margin-left:0" class="vb')}</div></a>`;
   }).join("") : `<div class="empty">No games in the next 7 days.</div>`;
 
   // Team tiles: per team, the last game in a box (played = boxed, links to its game page) and the next game as
   // plain text (upcoming = unboxed). The tile links to the sport page through its title (stretched over the tile),
   // so the last-game box can be its own link.
-  const md = g => when(g).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  const md = g => dayWord(when(g)) || when(g).toLocaleDateString("en-US", { month: "short", day: "numeric" });
   const lastChip = g => {
     if (isFinal(g)) { const k = g.result[0];
       return `<a class="lchip" href="${gameHref(g)}" aria-label="${esc(`${g.result} ${versus(g)}, ${md(g)}: game details`)}"><i class="lsq ${k}">${k}</i>
@@ -1394,16 +1473,16 @@ function overviewHtml() {
     return g.boxscore ? `<a class="lchip" href="${esc(g.boxscore)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="lchip">${inner}</div>`;
   };
   // off-season sports (no result and nothing scheduled for any of their teams) get a small chip each, below the tiles
-  const quiet = (id, g) => { const tg = teamGames(id, g); return !upcomingOf(tg)[0] && !resultsOf(tg)[0]; }; // the tile would say "No games listed yet"
+  const quiet = (id, g) => { const tg = teamGames(id, g); return !upcomingOf(tg)[0] && !resultsOf(tg)[0]; }; // the tile would say "No games listed so far"
   const offSeason = menuSports().filter(s => ["mens", "womens"].every(g => !hasTeam(s.id, g) || quiet(s.id, g)));
-  const offHtml = offSeason.length ? `<div class="offseason"><span class="off-h">NO GAMES LISTED YET</span>${offSeason.map(s =>
+  const offHtml = offSeason.length ? `<div class="offseason"><span class="off-h">NO GAMES LISTED SO FAR</span>${offSeason.map(s =>
     `<a class="off-chip" href="${href(s.id)}">${icon(s.id)}${esc(s.name)}</a>`).join("")}</div>` : "";
   const tiles = menuSports().filter(s => !offSeason.includes(s)).map(s => {
     const rows = ["mens", "womens"].filter(g => hasTeam(s.id, g)).map(g => {
       const tg = teamGames(s.id, g), nx = upcomingOf(tg)[0], last = resultsOf(tg)[0];
       // nothing played and nothing scheduled (off-season): one quiet line instead of two empty states
-      const body = !last && !nx ? `<div class="line next"><span>No games listed yet</span></div>`
-        : (last ? lastChip(last) : "") + `<div class="line next">${nx ? `<b>NEXT</b>${oppShort(nx)}${venueTag(nx)}<span class="nx-dt">${md(nx)}</span>` : `<span>No upcoming games listed</span>`}</div>`;
+      const body = !last && !nx ? `<div class="line next"><span>No games listed so far</span></div>`
+        : (last ? lastChip(last) : "") + `<div class="line next">${nx ? `<b>NEXT</b>${oppShort(nx)}${venueTag(nx)}<span class="nx-dt">${md(nx)}</span>` : `<span>No upcoming games listed so far</span>`}</div>`;
       return `<div class="tile-row">${sign(g)}<div class="tr-body">${body}</div></div>`;
     }).join("");
     return `<div class="tile"><div class="tile-head">${icon(s.id)}<h3><a class="tile-link" href="${href(s.id)}">${esc(s.name)}</a></h3></div>${rows}</div>`;
@@ -1441,8 +1520,7 @@ function sportPage(sportId, gender) {
   if (ESPN_FEEDS[sportName]) loadNews(sportName);
   const stats = isMeet
     ? `<div class="stat season"><b>${res.length}</b><span>EVENTS</span></div><div class="stat sched"><b>${up.length}</b><span>UPCOMING</span></div>`
-    : `${recStat}<div class="stat sched"><b>${up.length}</b><span>UPCOMING</span></div>
-       <div class="stat sched"><b>${up.filter(g => venueOf(g) === "home").length}<small style="opacity:.45"> / </small>${up.filter(g => venueOf(g) !== "home").length}</b><span>HOME / AWAY LEFT</span></div>`;
+    : recStat;
   shown = {};
 
   return `
@@ -1450,24 +1528,100 @@ function sportPage(sportId, gender) {
     <section class="hero run g-${gender}">
       <div class="hero-ico">${icon(sportId)}</div>
       <div class="hero-main">
-        <h2>${esc(teamName(sportId, gender))}</h2>
-        ${avail.length > 1 ? `<div class="seg" role="group" aria-label="Team">${avail.map(g =>
-          `<a href="${href(sportId, g)}" aria-current="${g === gender}">${GENDERS[g].toUpperCase()}</a>`).join("")}</div>` : `<div style="height:14px"></div>`}
+        ${avail.length > 1 ? `<nav class="who" aria-label="Men's or women's team">${avail.map(g =>
+          `<a href="${href(sportId, g)}${current.tab && current.tab !== "schedule" ? "/" + current.tab : ""}" aria-current="${g === gender}">${GENDERS[g].toUpperCase()}${g === gender ? scribble() : ""}</a>`).join("")}</nav>` : ""}
+        <div class="ttl"><span class="ttl-ico">${icon(sportId)}</span><h2>${esc(teamName(sportId, gender))}</h2></div>
+        <div style="height:16px"></div>
         <div class="stats">${stats}</div>
         ${res.length ? `<div style="margin-top:14px"><div class="meta" style="font-weight:700;letter-spacing:.05em">RECENT FORM</div>${formBlocks(res, 10, true, true)}</div>` : ""}
-        <a class="listen" href="https://mixlr.com/kscusports" target="_blank" rel="noopener"><span class="dot ${liveNow ? "pulse" : ""}"></span>${liveNow ? "LIVE NOW · " + esc(liveNow) : "KSCU PLAY-BY-PLAY ON MIXLR ↗"}</a>
+        ${liveNow ? `<a class="listen" href="https://mixlr.com/kscusports" target="_blank" rel="noopener"><span class="dot pulse"></span>LIVE NOW · ${esc(liveNow)}</a>` : ""}
       </div>
       ${(() => { const pick = liveEv ? null : featuredPick(up, tg), fin = pick?.main === "last" ? pick.last : null;
-        return `<div class="hero-next gc"><div class="lbl"><span>${fin ? "FINAL" : "NEXT UP"}</span><span>(ง •̀_•́)ง</span></div>${fin ? finalCenter(fin, up[0]) : preCenter(up[0], true) + lastResult(res[0])}</div>`; })()}
+        return `<div class="hero-next gc"><div class="lbl"><span>${fin ? "FINAL" : "NEXT UP"}</span><span>(ง •̀_•́)ง</span></div>${fin ? finalCenter(fin, up[0]) : preCenter(up[0], true)}</div>`; })()}
     </section>
-    <div class="grid2 ${ESPN_FEEDS[sportName] ? "" : "section-gap"}" style="margin-top:0">
-      <div class="card"><div class="tab">UPCOMING</div><div class="tab right mono">${up.length}</div><div class="box" id="upcoming">${gameList("upcoming", up, "No games on the calendar yet.")}</div></div>
-      <div class="card"><div class="tab">RESULTS</div><div class="tab right mono">${res.length}</div><div class="box" id="results">${gameList("results", res, "No results yet this season.")}</div></div>
-    </div>
-    ${ESPN_FEEDS[sportName] ? `<div class="card section-gap" style="margin-top:28px"><div class="tab">HEADLINES</div><div class="tab right mono">via ESPN</div>
-      <div class="box news" id="news" data-sport="${esc(sportName)}">${newsList(sportName)}</div></div>`
-      : officialLinks(sportId, gender)}
-    ${rosterCard(rosterSlug(sportId, gender))}`;
+    ${sportTabs(sportId, gender, sportName, up, res)}`;
+}
+
+// The sections under the hero, one tab each. Tabs only appear when there's something behind them: Standings needs
+// ESPN's WCC table, Roster needs SCU's roster, News needs ESPN headlines or SCU's official results pages.
+function sportTabs(sportId, gender, sportName, up, res) {
+  sched = { up, res };
+  const slug = rosterSlug(sportId, gender);
+  const news = ESPN_FEEDS[sportName] ? `<div class="card"><div class="tab">HEADLINES</div><div class="tab right mono">via ESPN</div>
+      <div class="box news" id="news" data-sport="${esc(sportName)}">${newsList(sportName)}</div></div>` : officialLinks(sportId, gender);
+  const tabs = [
+    ["schedule", "SCHEDULE", `${res.length + up.length}`, scheduleCard(up, res)],
+    espn.table[sportName]?.length ? ["standings", "STANDINGS", "WCC", standingsCard(sportName)] : null,
+    rosters === null || rosters[slug]?.players?.length ? ["roster", "ROSTER", "", rosterCard(slug)] : null,
+    news ? ["news", ESPN_FEEDS[sportName] ? "NEWS" : "OFFICIAL", "", news] : null,
+  ].filter(Boolean);
+  const on = tabs.some(t => t[0] === current.tab) ? current.tab : "schedule";
+  return `<div class="stabs" role="tablist" aria-label="${esc(sportName)}">${tabs.map(([k, label, n]) =>
+      `<button type="button" role="tab" id="ks-tab-${k}" aria-controls="ks-panel-${k}" aria-selected="${k === on}" tabindex="${k === on ? 0 : -1}" data-stab="${k}">${label}</button>`).join("")}</div>
+    ${tabs.map(([k, , , body]) => `<div class="tabpanel" role="tabpanel" id="ks-panel-${k}" aria-labelledby="ks-tab-${k}"${k === on ? "" : " hidden"}>${body}</div>`).join("")}`;
+}
+
+// hand-drawn lines that redraw themselves a few times a second (three versions shown in turn), like the homepage art
+const boilSvg = (vb, paths) => `<svg class="sk boil" viewBox="${vb}" preserveAspectRatio="none" aria-hidden="true">${paths.map(d => `<path d="${d}"/>`).join("")}</svg>`;
+const scribble = () => boilSvg("0 0 100 10", ["M2,6 C24,2 52,9 74,5 S94,3 98,6", "M2,5 C26,8 50,3 72,6 S93,7 98,5", "M3,6 C22,4 55,8 76,4 S95,5 97,7"]);
+// a wobbly hand-drawn box (three versions, redrawn in turn)
+function wobblyRect(seed, a = 1.4) {
+  let n = seed; const r = () => (n = (n * 9301 + 49297) % 233280) / 233280 - .5, j = v => (v + r() * a).toFixed(1);
+  return `M${j(1)},${j(1)} C${j(30)},${j(0)} ${j(70)},${j(2)} ${j(99)},${j(1)} C${j(100)},${j(30)} ${j(98)},${j(70)} ${j(99)},${j(99)} C${j(70)},${j(100)} ${j(30)},${j(98)} ${j(1)},${j(99)} C${j(0)},${j(70)} ${j(2)},${j(30)} ${j(1)},${j(1)}`;
+}
+const sketchBox = () => boilSvg("0 0 100 100", [7, 19, 31].map(k => wobblyRect(k)));
+const squiggle = () => boilSvg("0 0 200 10", [0, 1, 2].map(k => "M0,5 " + Array.from({ length: 20 }, (_, i) => `q5,${(i % 2 ? 1 : -1) * (3 + k * .6)} 10,0`).join(" ")));
+
+// Schedule: the latest results (oldest at the top), a TODAY line, then the games to come. Earlier results and later
+// games open with the buttons, so the list starts around today like Apple Sports' schedule.
+let sched = { up: [], res: [] };
+function scheduleList() {
+  const { up, res } = sched;
+  shown.past ??= 3; shown.next ??= PAGE;
+  if (!up.length && !res.length) return `<div class="empty">No games scheduled so far.</div>`;
+  const today = new Date().toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }).toUpperCase();
+  return `${res.length > shown.past ? `<button class="more" data-sched="past">SHOW EARLIER RESULTS ↑</button>` : ""}
+    ${res.slice(0, shown.past).reverse().map(g => gameRow(g)).join("")}
+    <div class="today-rule"><span>TODAY · ${today}</span><span class="wave">${squiggle()}</span></div>
+    ${up.length ? up.slice(0, shown.next).map(g => gameRow(g)).join("") : `<div class="empty">No more games scheduled so far. New ones show up here as SCU adds them.</div>`}
+    ${up.length > shown.next ? `<button class="more" data-sched="next">SHOW MORE GAMES ↓</button>` : ""}`;
+}
+function scheduleCard(up, res) {
+  return `<div class="card"><div class="tab">SCHEDULE &amp; RESULTS</div><div class="tab right mono">${res.length} PLAYED · ${up.length} TO GO</div>
+    <div class="box sched" id="ks-sched">${scheduleList()}</div></div>`;
+}
+
+// Standings: every WCC team from ESPN, in conference order, Santa Clara highlighted
+function standingsCard(sport) {
+  const t = espn.table[sport] || [], me = String(espnTeamId(sport));
+  const preseason = t.every(r => !r.conf || /^0-0/.test(r.conf));
+  return `<div class="card"><div class="tab">WCC STANDINGS</div><div class="tab right mono">via ESPN</div>
+    <div class="box"><div class="st-wrap"><table class="standings">
+      <thead><tr><th>#</th><th>TEAM</th><th>WCC</th><th>OVERALL</th><th class="st-gb">GB</th><th>STRK</th></tr></thead>
+      <tbody>${t.map(r => `<tr class="${r.id === me ? "us" : ""}"><td class="st-n">${r.id === me ? sketchBox() : ""}${r.seed}</td>
+        <td class="st-team"><span>${r.logo ? `<img src="${esc(r.logo)}" alt="" loading="lazy">` : ""}<span class="st-name">${esc(r.name)}</span><span class="st-abbr">${esc(r.abbr)}</span></span></td>
+        <td>${esc(r.conf || "0-0")}</td><td>${esc(r.overall)}</td><td class="st-gb">${esc(r.gb)}</td><td class="${esc((r.streak || "")[0] || "")}">${esc(r.streak || "–")}</td></tr>`).join("")}</tbody>
+    </table></div>${preseason ? `<div class="st-note">Conference play hasn't started yet, so every team is 0-0 in the WCC. ESPN orders them by its current seeding.</div>` : ""}</div></div>`;
+}
+
+// Opening a tab "posts" its sheet: it slides up and settles, and a strip of tape lands on top. Smooth ease-out,
+// nothing waits on it.
+function postSheet(panel) {
+  if (!panel || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  panel.classList.remove("posting"); void panel.offsetWidth; panel.classList.add("posting");
+}
+
+// switch tabs without reloading the page; the tab goes in the address so a link opens on it
+function showTab(key, focus) {
+  const btn = document.querySelector(`[data-stab="${key}"]`);
+  if (!btn) return;
+  current.tab = key;
+  document.querySelectorAll("[data-stab]").forEach(b => { const on = b === btn; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
+  document.querySelectorAll(".tabpanel").forEach(p => { p.hidden = p.id !== `ks-panel-${key}`; });
+  postSheet(document.getElementById(`ks-panel-${key}`));
+  if (focus) btn.focus();
+  if (key === "roster") fitRosters(); // the roster lays itself out to whole rows, which needs it visible
+  history.replaceState(null, "", `#/${current.sport}/${current.resolved || current.gender}${key === "schedule" ? "" : "/" + key}`);
 }
 
 // Sports ESPN doesn't cover. SCU Athletics posts their live stats on StatBroadcast and results on its own site
@@ -1616,8 +1770,8 @@ function markRail() {
 const renderView = () => { const { sport, gender } = current;
   return sport === "calendar" ? calendarPage(gender) : sport === "game" ? gamePage(gender) : sport ? sportPage(sport, gender) : overview(); };
 function route() {
-  const [, sport = "", gender = ""] = location.hash.replace(/^#/, "").split("/");
-  current = { sport, gender };
+  const [, sport = "", gender = "", tab = ""] = location.hash.replace(/^#/, "").split("/");
+  current = { sport, gender, tab };
   const view = document.getElementById("view");
   view.classList.remove("noanim");
   view.innerHTML = renderView();
@@ -1630,10 +1784,21 @@ function route() {
   const activeTab = document.querySelector('#rail a[aria-current="page"]');
   activeTab?.scrollIntoView({ block: "nearest", inline: "nearest" });
 }
+document.addEventListener("keydown", e => {
+  const t = e.target.closest?.("[data-stab]");
+  if (!t || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+  const all = [...document.querySelectorAll("[data-stab]")], i = all.indexOf(t);
+  const j = e.key === "Home" ? 0 : e.key === "End" ? all.length - 1 : (i + (e.key === "ArrowRight" ? 1 : -1) + all.length) % all.length;
+  e.preventDefault(); showTab(all[j].dataset.stab, true);
+});
 window.addEventListener("hashchange", () => { route(); document.getElementById("rail").scrollIntoView({ block: "nearest", behavior: "smooth" }); });
 
 document.addEventListener("click", e => {
   if (e.target.closest("[data-week-all]")) { document.querySelector(".week")?.classList.add("all"); return; }
+  const st = e.target.closest("[data-stab]");
+  if (st) { showTab(st.dataset.stab); return; }
+  const sm = e.target.closest("[data-sched]");
+  if (sm) { shown[sm.dataset.sched] += PAGE; document.getElementById("ks-sched").innerHTML = scheduleList(); return; }
   const day = e.target.closest("[data-day]");
   if (day) { cal.selected = day.dataset.day; rerenderCalendar();
     document.querySelector(".day-detail")?.scrollIntoView({ block: "nearest", behavior: "smooth" }); return; }
@@ -1658,17 +1823,6 @@ document.addEventListener("click", e => {
   const ro = e.target.closest("[data-roster-all]");
   if (ro) { const slug = ro.dataset.rosterAll; rosterOpen[slug] = !rosterOpen[slug]; swapRosters();
     if (!rosterOpen[slug]) document.querySelector(`[data-roster="${slug}"]`)?.scrollIntoView({ block: "nearest" }); return; }
-  const more = e.target.closest("[data-more]");
-  if (more) {
-    const id = more.dataset.more; shown[id] += PAGE;
-    const { sport, gender } = current;
-    const s = SPORTS.find(x => x.id === sport);
-    const g = document.querySelector('.seg a[aria-current="true"]')?.getAttribute("href").split("/")[2] || gender ||
-      ["mens", "womens"].find(x => teamGames(sport, x).length);
-    const tg = teamGames(s.id, g);
-    document.getElementById(id).innerHTML = id === "upcoming" ? gameList(id, upcomingOf(tg), "") : gameList(id, resultsOf(tg), "");
-    return;
-  }
 // proto:start (stand-in header; build_page.py drops this)
   if (e.target.closest("#navdrop-btn")) {
     setDrop(!document.getElementById("navdrop").classList.contains("open"));
@@ -1707,7 +1861,7 @@ const ESPN_WEB = { "Men's Basketball": "mens-college-basketball", "Women's Baske
 const ESPN_SB = { "Women's Soccer": { path: "soccer/usa.ncaa.w.1", id: "20312" }, "Men's Soccer": { path: "soccer/usa.ncaa.m.1", id: "5588" } };
 const espnPath = sport => ESPN_FEEDS[sport] || ESPN_SB[sport]?.path;
 const espnGameUrl = e => ESPN_SB[e.sport] ? `https://www.espn.com/soccer/match/_/gameId/${e.id}` : `https://www.espn.com/${ESPN_WEB[e.sport]}/game/_/gameId/${e.id}`;
-const espn = { events: {}, team: {}, summary: {}, news: {}, conf: {}, demo: /demo=live/.test(location.search) };
+const espn = { events: {}, team: {}, summary: {}, news: {}, conf: {}, table: {}, demo: /demo=live/.test(location.search) };
 const getJSON = async url => { const r = await fetch(url, { cache: "no-cache", signal: AbortSignal.timeout(10000) }); if (!r.ok) throw new Error(r.status); return r.json(); };
 
 function normTeam(t) {
@@ -1741,6 +1895,14 @@ async function loadEspn() {
       // every WCC team's place, so the next-game box can compare both teams
       espn.conf[sport] = Object.fromEntries(entries.map((x, i) => [String(x.team?.id),
         { rank: +(x.stats.find(s => s.name === "playoffSeed")?.value ?? i + 1), of: entries.length }]));
+      // the full table for the Standings tab, in ESPN's order (conference seed)
+      espn.table[sport] = entries.map((x, i) => {
+        const v = (key, by = "type") => x.stats.find(st => st[by] === key);
+        return { id: String(x.team?.id), name: x.team?.shortDisplayName || x.team?.displayName || "", abbr: x.team?.abbreviation || "",
+          logo: x.team?.logos?.[0]?.href || "", seed: +(v("playoffSeed", "name")?.value ?? i + 1),
+          conf: v("vsconf")?.summary || "", overall: v("total")?.summary || "", gb: v("gamesBehind", "name")?.displayValue || "-",
+          streak: v("streak", "name")?.displayValue || "" };
+      }).sort((a, b) => a.seed - b.seed);
       const me = entries.find(x => x.team?.id === espnTeamId(sport));
       if (me) {
         const stat = (key, by = "type") => me.stats.find(s => s[by] === key);
@@ -1887,10 +2049,10 @@ function lastResult(g) {
 }
 
 function preCenter(g, compact = false) {
-  if (!g) return `<div class="empty">Nothing on the calendar yet.</div>`;
+  if (!g) return `<div class="empty">Nothing scheduled so far.</div>`;
   const e = espnFor(g), s = sportOf(g.sport), v = venueOf(g);
   const us = e ? { ...e.us, record: e.us.record || espn.team[g.sport]?.record } : SCU_TEAM(g.sport);
-  const them = e ? e.them : (g.meet || isRound(g.opponent) ? null : { name: g.opponent, abbr: oppCode(g), logo: g.logo });
+  const them = e ? e.them : (isEvent(g) ? null : { name: g.opponent, abbr: oppCode(g), logo: g.logo });
   // scoreboard convention: away team on the left, home team on the right; neutral = Broncos first
   const [left, right, mid] = v === "home" ? [them, us, "@"] : v === "neutral" ? [us, them, "VS"] : [us, them, "@"];
   const venueLine = e?.venue ? `${e.venue}${e.city ? ", " + e.city : ""}` : g.location;
@@ -1898,9 +2060,9 @@ function preCenter(g, compact = false) {
     <div class="gc-top">${icon(s.id, "run")}<b>${esc(g.sport.toUpperCase())}</b><span class="sp"></span>${venueTag(g)}</div>
     <div class="gc-main">
       ${them ? `<div class="gc-match">${teamBlock(left)}<div class="gc-vs">${mid}</div>${teamBlock(right)}</div>`
-             : `<div class="gc-event">${logo(SCU_TEAM(g.sport))}<p class="big">${esc(g.opponent)}</p></div>`}
+             : `<div class="gc-event">${logo(g.logo ? { logo: g.logo, name: g.opponent } : SCU_TEAM(g.sport))}<p class="big">${esc(g.opponent)}</p></div>`}
       <div class="gc-when">${esc(fmtLong(g))} · ${esc(fmtTime(g))}</div>
-      ${countdown(when(g))}
+      ${g.allDay ? "" : countdown(when(g))}
     </div>
     <div class="gc-side">
       <div class="gc-info"><span><b>VENUE</b> ${esc(venueLine)}</span>${e?.tv ? `<span><span class="tv">WATCH · ${esc(e.tv)}</span></span>` : ""}
@@ -1966,7 +2128,7 @@ function nextCenter(g) {
       <div class="nx-match">${teamBlock(L)}
         <div class="nx-plate"><span class="nx-vs">VS</span>
           <div class="nx-when"><b>${esc(shortDate(d))}</b><span>${esc(g.allDay ? fmtTime(g) : when(g).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZoneName: "short" }))}</span></div>
-          ${countdown(d)}</div>
+          ${g.allDay ? "" : countdown(d)}</div>
         ${teamBlock(R)}
       </div>
       ${rows.length ? `<div class="nx-tape">${rows.join("")}</div>` : ""}
