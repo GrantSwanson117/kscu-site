@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T21:16:47.810532+00:00",
+ "updated": "2026-12-03T18:52:18.887157+00:00",
  "games": [
   {
    "id": "11159",
@@ -3529,9 +3529,40 @@
    "start": "2026-12-03T03:00:00+00:00",
    "allDay": false,
    "location": "Santa Clara, Calif., Leavey Center",
-   "result": null,
+   "result": "W 101-76",
    "logo": "https://santaclarabroncos.com/images/logos/fresnostate_200x200.png?width=80&height=80&mode=max",
-   "abbr": "FRES"
+   "boxscore": "https://santaclarabroncos.com/sports/mens-basketball/stats/2026-27/fresno-state/boxscore/11098",
+   "recap": "https://santaclarabroncos.com/news/2026/12/2/mens-basketball-cochran-scores-30-as-broncos-bury-bulldogs.aspx",
+   "abbr": "FRES",
+   "box": {
+    "v": 2,
+    "cols": [
+     "1",
+     "2",
+     "T"
+    ],
+    "teams": [
+     {
+      "name": "Fresno St.",
+      "abbr": "Fresno",
+      "cells": [
+       "34",
+       "42",
+       "76"
+      ]
+     },
+     {
+      "name": "Santa Clara",
+      "abbr": "SCU",
+      "cells": [
+       "52",
+       "49",
+       "101"
+      ]
+     }
+    ],
+    "stats": []
+   }
   },
   {
    "id": "11045",
@@ -3811,6 +3842,55 @@
    "abbr": "SEA"
   },
   {
+   "id": "11344",
+   "sport": "Women's Water Polo",
+   "home": false,
+   "neutral": true,
+   "meet": false,
+   "opponent": "Biola",
+   "start": "2027-01-15T18:20:00+00:00",
+   "allDay": false,
+   "location": "Riverside, Calif.",
+   "result": null
+  },
+  {
+   "id": "11345",
+   "sport": "Women's Water Polo",
+   "home": false,
+   "neutral": true,
+   "meet": false,
+   "opponent": "Fresno Pacific",
+   "start": "2027-01-15T22:00:00+00:00",
+   "allDay": false,
+   "location": "Riverside, Calif.",
+   "result": null
+  },
+  {
+   "id": "11346",
+   "sport": "Women's Water Polo",
+   "home": false,
+   "neutral": true,
+   "meet": false,
+   "opponent": "La Verne",
+   "start": "2027-01-16T16:00:00+00:00",
+   "allDay": false,
+   "location": "Riverside, Calif.",
+   "result": null
+  },
+  {
+   "id": "11347",
+   "sport": "Women's Water Polo",
+   "home": false,
+   "neutral": true,
+   "meet": false,
+   "opponent": "USC",
+   "start": "2027-01-16T21:15:00+00:00",
+   "allDay": false,
+   "location": "Riverside, Calif.",
+   "result": null,
+   "abbr": "USC"
+  },
+  {
    "id": "11110",
    "sport": "Women's Basketball",
    "home": false,
@@ -3867,6 +3947,31 @@
    "abbr": "DEN"
   },
   {
+   "id": "11349",
+   "sport": "Women's Water Polo",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Cal State Monterey Bay",
+   "start": "2027-01-23T19:00:00+00:00",
+   "allDay": false,
+   "location": "Seaside, Calif.",
+   "result": null
+  },
+  {
+   "id": "11350",
+   "sport": "Women's Water Polo",
+   "home": false,
+   "neutral": true,
+   "meet": false,
+   "opponent": "VMI",
+   "start": "2027-01-23T21:00:00+00:00",
+   "allDay": false,
+   "location": "Seaside, Calif.",
+   "result": null,
+   "abbr": "VMI"
+  },
+  {
    "id": "11112",
    "sport": "Women's Basketball",
    "home": false,
@@ -3893,6 +3998,31 @@
    "result": null,
    "logo": "https://santaclarabroncos.com/images/logos/tiger_2hunnitby2hunnit.png?width=80&height=80&mode=max",
    "abbr": "PAC"
+  },
+  {
+   "id": "11351",
+   "sport": "Women's Water Polo",
+   "home": false,
+   "neutral": true,
+   "meet": false,
+   "opponent": "UC Santa Barbara",
+   "start": "2027-01-24T18:30:00+00:00",
+   "allDay": false,
+   "location": "San Jose, Calif.",
+   "result": null,
+   "abbr": "UCSB"
+  },
+  {
+   "id": "11352",
+   "sport": "Women's Water Polo",
+   "home": false,
+   "neutral": true,
+   "meet": false,
+   "opponent": "Cal Lutheran",
+   "start": "2027-01-24T21:30:00+00:00",
+   "allDay": false,
+   "location": "San Jose, Calif.",
+   "result": null
   },
   {
    "id": "11129",
@@ -3923,6 +4053,18 @@
    "abbr": "USD"
   },
   {
+   "id": "11353",
+   "sport": "Women's Water Polo",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Fresno Pacific",
+   "start": "2027-01-30T21:00:00+00:00",
+   "allDay": false,
+   "location": "Fresno, Calif.",
+   "result": null
+  },
+  {
    "id": "11114",
    "sport": "Women's Basketball",
    "home": false,
@@ -3951,6 +4093,18 @@
    "abbr": "SMC"
   },
   {
+   "id": "11354",
+   "sport": "Women's Water Polo",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "UC Merced",
+   "start": "2027-01-31T20:00:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Sullivan Aquatic Center",
+   "result": null
+  },
+  {
    "id": "11131",
    "sport": "Men's Basketball",
    "home": true,
@@ -3977,6 +4131,19 @@
    "result": null,
    "logo": "https://santaclarabroncos.com/images/logos/San_Francisco_Dons.png?width=80&height=80&mode=max",
    "abbr": "SF"
+  },
+  {
+   "id": "11348",
+   "sport": "Women's Water Polo",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Stanford",
+   "start": "2027-02-06T20:00:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Sullivan Aquatic Center",
+   "result": null,
+   "abbr": "STAN"
   },
   {
    "id": "11116",
@@ -4035,6 +4202,44 @@
    "abbr": "SEA"
   },
   {
+   "id": "11355",
+   "sport": "Women's Water Polo",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "CSUN",
+   "start": "2027-02-12T20:30:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Sullivan Aquatic Center",
+   "result": null,
+   "abbr": "CSUN"
+  },
+  {
+   "id": "11356",
+   "sport": "Women's Water Polo",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Michigan",
+   "start": "2027-02-13T19:30:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Sullivan Aquatic Center",
+   "result": null,
+   "abbr": "MICH"
+  },
+  {
+   "id": "11357",
+   "sport": "Women's Water Polo",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Pomona-Pitzer",
+   "start": "2027-02-14T00:00:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Sullivan Aquatic Center",
+   "result": null
+  },
+  {
    "id": "11118",
    "sport": "Women's Basketball",
    "home": false,
@@ -4063,6 +4268,18 @@
    "abbr": "PEPP"
   },
   {
+   "id": "11358",
+   "sport": "Women's Water Polo",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "McKendree",
+   "start": "2027-02-14T19:45:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Sullivan Aquatic Center",
+   "result": null
+  },
+  {
    "id": "11135",
    "sport": "Men's Basketball",
    "home": false,
@@ -4089,6 +4306,19 @@
    "result": null,
    "logo": "https://santaclarabroncos.com/images/logos/tiger_2hunnitby2hunnit.png?width=80&height=80&mode=max",
    "abbr": "PAC"
+  },
+  {
+   "id": "11359",
+   "sport": "Women's Water Polo",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "San Diego State",
+   "start": "2027-02-19T22:30:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Sullivan Aquatic Center",
+   "result": null,
+   "abbr": "SDSU"
   },
   {
    "id": "11121",
@@ -4147,6 +4377,19 @@
    "abbr": "LMU"
   },
   {
+   "id": "11360",
+   "sport": "Women's Water Polo",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "UC Davis",
+   "start": "2027-02-26T22:30:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Sullivan Aquatic Center",
+   "result": null,
+   "abbr": "UCD"
+  },
+  {
    "id": "11138",
    "sport": "Men's Basketball",
    "home": true,
@@ -4175,6 +4418,19 @@
    "abbr": "USD"
   },
   {
+   "id": "11361",
+   "sport": "Women's Water Polo",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Fresno State",
+   "start": "2027-02-28T21:00:00+00:00",
+   "allDay": false,
+   "location": "Fresno, Calif.",
+   "result": null,
+   "abbr": "FRES"
+  },
+  {
    "id": "11139",
    "sport": "Men's Basketball",
    "home": false,
@@ -4186,6 +4442,168 @@
    "location": "Las Vegas",
    "result": null,
    "logo": "https://santaclarabroncos.com/images/logos/WCC_2022.png?width=80&height=80&mode=max"
+  },
+  {
+   "id": "11362",
+   "sport": "Women's Water Polo",
+   "home": false,
+   "neutral": true,
+   "meet": false,
+   "opponent": "Cal State Fullerton",
+   "start": "2027-03-05T20:45:00+00:00",
+   "allDay": false,
+   "location": "Orange, Calif.",
+   "result": null,
+   "abbr": "CSUF"
+  },
+  {
+   "id": "11363",
+   "sport": "Women's Water Polo",
+   "home": false,
+   "neutral": true,
+   "meet": false,
+   "opponent": "Iona",
+   "start": "2027-03-06T01:45:00+00:00",
+   "allDay": false,
+   "location": "Orange, Calif.",
+   "result": null,
+   "abbr": "IONA"
+  },
+  {
+   "id": "11364",
+   "sport": "Women's Water Polo",
+   "home": false,
+   "neutral": true,
+   "meet": false,
+   "opponent": "Fresno Pacific",
+   "start": "2027-03-06T16:30:00+00:00",
+   "allDay": false,
+   "location": "Redlands, Calif.",
+   "result": null
+  },
+  {
+   "id": "11365",
+   "sport": "Women's Water Polo",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Redlands",
+   "start": "2027-03-06T20:15:00+00:00",
+   "allDay": false,
+   "location": "Redlands, Calif.",
+   "result": null
+  },
+  {
+   "id": "11366",
+   "sport": "Women's Water Polo",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Pacific",
+   "start": "2027-03-12T20:00:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Sullivan Aquatic Center",
+   "result": null,
+   "abbr": "PAC"
+  },
+  {
+   "id": "11367",
+   "sport": "Women's Water Polo",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Saint Mary's",
+   "start": "2027-03-14T20:00:00+00:00",
+   "allDay": false,
+   "location": "Moraga, Calif.",
+   "result": null,
+   "abbr": "SMC"
+  },
+  {
+   "id": "11368",
+   "sport": "Women's Water Polo",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Alumni Game",
+   "start": "2027-03-20T19:00:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Sullivan Aquatic Center",
+   "result": null
+  },
+  {
+   "id": "11370",
+   "sport": "Women's Water Polo",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "San Jose State",
+   "start": "2027-03-26T20:00:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Sullivan Aquatic Center",
+   "result": null,
+   "abbr": "SJSU"
+  },
+  {
+   "id": "11369",
+   "sport": "Women's Water Polo",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Azusa Pacific",
+   "start": "2027-04-03T00:00:00+00:00",
+   "allDay": false,
+   "location": "Azusa, Calif.",
+   "result": null
+  },
+  {
+   "id": "11371",
+   "sport": "Women's Water Polo",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "LMU",
+   "start": "2027-04-03T18:00:00+00:00",
+   "allDay": false,
+   "location": "Los Angeles",
+   "result": null,
+   "abbr": "LMU"
+  },
+  {
+   "id": "11374",
+   "sport": "Women's Water Polo",
+   "home": false,
+   "neutral": true,
+   "meet": false,
+   "opponent": "Golden Coast Conference",
+   "start": "2027-04-09",
+   "allDay": true,
+   "location": "San Diego",
+   "result": null
+  },
+  {
+   "id": "11373",
+   "sport": "Women's Water Polo",
+   "home": false,
+   "neutral": true,
+   "meet": false,
+   "opponent": "Golden Coast Conference",
+   "start": "2027-04-10",
+   "allDay": true,
+   "location": "San Diego",
+   "result": null
+  },
+  {
+   "id": "11372",
+   "sport": "Women's Water Polo",
+   "home": false,
+   "neutral": true,
+   "meet": false,
+   "opponent": "Golden Coast Conference",
+   "start": "2027-04-11",
+   "allDay": true,
+   "location": "San Diego",
+   "result": null
   }
  ]
 }
