@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T18:52:18.887157+00:00",
+ "updated": "2026-12-04T09:57:09.596024+00:00",
  "games": [
   {
    "id": "11159",
@@ -3574,9 +3574,46 @@
    "start": "2026-12-04T03:00:00+00:00",
    "allDay": false,
    "location": "Santa Clara, Calif., Leavey Center",
-   "result": null,
+   "result": "W 85-69",
    "logo": "https://santaclarabroncos.com/images/logos/SDSU.png?width=80&height=80&mode=max",
-   "abbr": "SDSU"
+   "boxscore": "https://santaclarabroncos.com/sports/womens-basketball/stats/2026-27/san-diego-state/boxscore/11045",
+   "recap": "https://santaclarabroncos.com/news/2026/12/3/five-in-double-figures-lead-womens-basketball-to-win-over-san-diego-state.aspx",
+   "abbr": "SDSU",
+   "box": {
+    "v": 2,
+    "cols": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "T"
+    ],
+    "teams": [
+     {
+      "name": "San Diego St.",
+      "abbr": "SDSU",
+      "cells": [
+       "9",
+       "19",
+       "25",
+       "16",
+       "69"
+      ]
+     },
+     {
+      "name": "Santa Clara",
+      "abbr": "SCU",
+      "cells": [
+       "27",
+       "22",
+       "22",
+       "14",
+       "85"
+      ]
+     }
+    ],
+    "stats": []
+   }
   },
   {
    "id": "11099",
@@ -3612,7 +3649,7 @@
    "neutral": true,
    "meet": false,
    "opponent": "Murray State",
-   "start": "2026-12-13T00:00:00+00:00",
+   "start": "2026-12-13T05:00:00+00:00",
    "allDay": false,
    "location": "Henderson, Nev.",
    "result": null,
