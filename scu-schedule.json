@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T01:52:22.124273+00:00",
+ "updated": "2026-12-05T10:49:36.751825+00:00",
  "games": [
   {
    "id": "11159",
@@ -1561,51 +1561,6 @@
    "result": null,
    "logo": "https://santaclarabroncos.com/images/logos/ITA_.png?width=80&height=80&mode=max",
    "recap": "https://santaclarabroncos.com/news/2026/11/5/mens-tennis-duo-falls-in-opening-round-at-ita-sectionals.aspx"
-  },
-  {
-   "id": "11090",
-   "sport": "Men's Basketball",
-   "home": true,
-   "neutral": false,
-   "meet": false,
-   "opponent": "Milwaukee",
-   "start": "2026-11-05T03:00:00+00:00",
-   "allDay": false,
-   "location": "Santa Clara, Calif., Leavey Center",
-   "result": "W 95-72",
-   "logo": "https://santaclarabroncos.com/images/logos/Milwaukee_Panthers.png?width=80&height=80&mode=max",
-   "boxscore": "https://santaclarabroncos.com/sports/mens-basketball/stats/2026-27/milwaukee/boxscore/11090",
-   "recap": "https://santaclarabroncos.com/news/2026/11/4/mens-basketball-broncos-improve-to-2-0-with-95-72-win-over-milwaukee.aspx",
-   "abbr": "MILW",
-   "box": {
-    "v": 2,
-    "cols": [
-     "1",
-     "2",
-     "T"
-    ],
-    "teams": [
-     {
-      "name": "Milwaukee",
-      "abbr": "MKE",
-      "cells": [
-       "27",
-       "45",
-       "72"
-      ]
-     },
-     {
-      "name": "Santa Clara",
-      "abbr": "SCU",
-      "cells": [
-       "46",
-       "49",
-       "95"
-      ]
-     }
-    ],
-    "stats": []
-   }
   },
   {
    "id": "11169",
