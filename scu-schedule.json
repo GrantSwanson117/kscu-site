@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T09:57:09.596024+00:00",
+ "updated": "2026-12-05T01:52:22.124273+00:00",
  "games": [
   {
    "id": "11159",
@@ -81,7 +81,7 @@
    "allDay": false,
    "location": "Sunnyvale, Calif.",
    "result": "2nd of 22",
-   "logo": "https://santaclarabroncos.com/images/logos/Santa_vxcq2.png?width=80&height=80&mode=max",
+   "logo": "https://santaclarabroncos.com/images/logos/Santa_Clara.png?width=80&height=80&mode=max",
    "recap": "https://santaclarabroncos.com/news/2026/10/17/mens-cross-country-track-mens-cross-country-earns-runner-up-finish-at-bronco-invitational.aspx"
   },
   {
@@ -95,7 +95,7 @@
    "allDay": false,
    "location": "Sunnyvale, Calif.",
    "result": "4th of 23",
-   "logo": "https://santaclarabroncos.com/images/logos/Santa_vxcq2.png?width=80&height=80&mode=max",
+   "logo": "https://santaclarabroncos.com/images/logos/Santa_Clara.png?width=80&height=80&mode=max",
    "recap": "https://santaclarabroncos.com/news/2026/10/17/womens-cross-country-track-almonte-wins-again-womens-cross-country-finish-fourth-at-bronco-invite.aspx"
   },
   {
@@ -533,7 +533,7 @@
    "allDay": false,
    "location": "Santa Clara, Calif., Degheri Tennis Center",
    "result": null,
-   "logo": "https://santaclarabroncos.com/images/logos/Santa_vxcq2.png?width=80&height=80&mode=max",
+   "logo": "https://santaclarabroncos.com/images/logos/Santa_Clara.png?width=80&height=80&mode=max",
    "recap": "https://santaclarabroncos.com/news/2026/10/23/womens-tennis-starts-strong-at-hidden-dual-with-three-singles-wins-over-san-jose-state.aspx"
   },
   {
@@ -721,7 +721,7 @@
    "allDay": false,
    "location": "Santa Clara, Calif., Degheri Tennis Center",
    "result": null,
-   "logo": "https://santaclarabroncos.com/images/logos/Santa_vxcq2.png?width=80&height=80&mode=max",
+   "logo": "https://santaclarabroncos.com/images/logos/Santa_Clara.png?width=80&height=80&mode=max",
    "recap": "https://santaclarabroncos.com/news/2026/10/24/womens-tennis-wten-recap-261024.aspx"
   },
   {
@@ -875,7 +875,7 @@
    "allDay": false,
    "location": "Santa Clara, Calif., Degheri Tennis Center",
    "result": null,
-   "logo": "https://santaclarabroncos.com/images/logos/Santa_vxcq2.png?width=80&height=80&mode=max",
+   "logo": "https://santaclarabroncos.com/images/logos/Santa_Clara.png?width=80&height=80&mode=max",
    "recap": "https://santaclarabroncos.com/news/2026/10/25/womens-tennis-wten-recap.aspx"
   },
   {
@@ -3616,6 +3616,19 @@
    }
   },
   {
+   "id": "11450",
+   "sport": "Women's Cross Country/Track",
+   "home": false,
+   "neutral": false,
+   "meet": true,
+   "opponent": "Sharon Colyear-Danville Opener",
+   "start": "2026-12-05T19:05:00+00:00",
+   "allDay": false,
+   "location": "Boston",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/Boston-U_logo.png?width=80&height=80&mode=max"
+  },
+  {
    "id": "11099",
    "sport": "Men's Basketball",
    "home": false,
@@ -3865,6 +3878,31 @@
    "abbr": "USD"
   },
   {
+   "id": "11451",
+   "sport": "Women's Cross Country/Track",
+   "home": false,
+   "neutral": false,
+   "meet": true,
+   "opponent": "Spokane Sports Showcase",
+   "start": "2027-01-15",
+   "allDay": true,
+   "location": "Spokane, Wash.",
+   "result": null
+  },
+  {
+   "id": "11452",
+   "sport": "Women's Cross Country/Track",
+   "home": false,
+   "neutral": false,
+   "meet": true,
+   "opponent": "Whitworth Winter Classic",
+   "start": "2027-01-15",
+   "allDay": true,
+   "location": "Spokane, Wash.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/Whitworth.png?width=80&height=80&mode=max"
+  },
+  {
    "id": "11109",
    "sport": "Women's Basketball",
    "home": true,
@@ -4076,6 +4114,19 @@
    "abbr": "PORT"
   },
   {
+   "id": "11453",
+   "sport": "Women's Cross Country/Track",
+   "home": false,
+   "neutral": false,
+   "meet": true,
+   "opponent": "UW Invitational/Mile City",
+   "start": "2027-01-29",
+   "allDay": true,
+   "location": "Seattle",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/Washington_2019.png?width=80&height=80&mode=max"
+  },
+  {
    "id": "11113",
    "sport": "Women's Basketball",
    "home": true,
@@ -4223,6 +4274,19 @@
    "result": null,
    "logo": "https://santaclarabroncos.com/images/logos/Denver_2022.png?width=80&height=80&mode=max",
    "abbr": "DEN"
+  },
+  {
+   "id": "11454",
+   "sport": "Women's Cross Country/Track",
+   "home": false,
+   "neutral": false,
+   "meet": true,
+   "opponent": "Husky Classic",
+   "start": "2027-02-12",
+   "allDay": true,
+   "location": "Seattle",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/Washington_2019.png?width=80&height=80&mode=max"
   },
   {
    "id": "11117",
