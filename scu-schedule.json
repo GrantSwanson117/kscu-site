@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T01:44:29.816782+00:00",
+ "updated": "2026-12-06T10:29:00.352535+00:00",
  "games": [
   {
    "id": "11159",
@@ -1575,80 +1575,6 @@
    "result": null,
    "logo": "https://santaclarabroncos.com/images/logos/ITA_.png?width=80&height=80&mode=max",
    "recap": "https://santaclarabroncos.com/news/2026/11/6/mens-tennis-finds-success-in-the-consolation-brackets-at-ita-sectionals.aspx"
-  },
-  {
-   "id": "11030",
-   "sport": "Women's Volleyball",
-   "home": true,
-   "neutral": false,
-   "meet": false,
-   "opponent": "Seattle",
-   "start": "2026-11-06T03:00:00+00:00",
-   "allDay": false,
-   "location": "Santa Clara, Calif., Leavey Center",
-   "result": "W 3-1",
-   "logo": "https://santaclarabroncos.com/images/logos/Seattle_U.png?width=80&height=80&mode=max",
-   "boxscore": "https://santaclarabroncos.com/sports/womens-volleyball/stats/2026/seattle/boxscore/11030",
-   "recap": "https://santaclarabroncos.com/news/2026/11/5/womens-volleyball-volleyball-opens-home-stand-with-triumph-over-seattle.aspx",
-   "abbr": "SEA",
-   "box": {
-    "v": 2,
-    "cols": [
-     "1",
-     "2",
-     "3",
-     "4"
-    ],
-    "teams": [
-     {
-      "name": "Seattle U",
-      "abbr": "SU",
-      "cells": [
-       "21",
-       "25",
-       "23",
-       "20"
-      ]
-     },
-     {
-      "name": "Santa Clara",
-      "abbr": "SCU",
-      "cells": [
-       "25",
-       "23",
-       "25",
-       "25"
-      ]
-     }
-    ],
-    "stats": [
-     [
-      "Points",
-      "58.0",
-      "75.0"
-     ],
-     [
-      "Kills",
-      "44",
-      "65"
-     ],
-     [
-      "Aces",
-      "3",
-      "5"
-     ],
-     [
-      "Blocks",
-      "11",
-      "5"
-     ],
-     [
-      "Assists",
-      "42",
-      "62"
-     ]
-    ]
-   }
   },
   {
    "id": "11182",
@@ -3595,9 +3521,40 @@
    "start": "2026-12-06T01:00:00+00:00",
    "allDay": false,
    "location": "Phoenix",
-   "result": null,
+   "result": "L 78-83",
    "logo": "https://santaclarabroncos.com/images/logos/GCU_Logo_200x200.png?width=80&height=80&mode=max",
-   "abbr": "GCU"
+   "boxscore": "https://santaclarabroncos.com/sports/mens-basketball/stats/2026-27/gcu/boxscore/11099",
+   "recap": "https://santaclarabroncos.com/news/2026/12/5/mens-basketball-broncos-fall-at-gcu-83-78.aspx",
+   "abbr": "GCU",
+   "box": {
+    "v": 2,
+    "cols": [
+     "1",
+     "2",
+     "T"
+    ],
+    "teams": [
+     {
+      "name": "Santa Clara",
+      "abbr": "SCU",
+      "cells": [
+       "40",
+       "38",
+       "78"
+      ]
+     },
+     {
+      "name": "Grand Canyon",
+      "abbr": "GCU",
+      "cells": [
+       "37",
+       "46",
+       "83"
+      ]
+     }
+    ],
+    "stats": []
+   }
   },
   {
    "id": "11046",
