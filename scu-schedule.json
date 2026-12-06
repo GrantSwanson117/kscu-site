@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T10:49:36.751825+00:00",
+ "updated": "2026-12-06T01:44:29.816782+00:00",
  "games": [
   {
    "id": "11159",
@@ -3581,7 +3581,9 @@
    "allDay": false,
    "location": "Boston",
    "result": null,
-   "logo": "https://santaclarabroncos.com/images/logos/Boston-U_logo.png?width=80&height=80&mode=max"
+   "logo": "https://santaclarabroncos.com/images/logos/Boston-U_logo.png?width=80&height=80&mode=max",
+   "boxscore": "https://santaclarabroncos.com/documents/2026/12/5/Womens_5000_Run___2026-27_BU_Sharon_Colyear-Danvile_Season_Opener___Lancer_Timing.pdf",
+   "recap": "https://santaclarabroncos.com/news/2026/12/5/womens-cross-country-track-womens-track-rewrites-indoor-5-000-records-at-season-opener.aspx"
   },
   {
    "id": "11099",
