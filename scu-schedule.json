@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T10:29:00.352535+00:00",
+ "updated": "2026-12-07T01:54:43.467257+00:00",
  "games": [
   {
    "id": "11159",
@@ -3566,8 +3566,45 @@
    "start": "2026-12-06T21:00:00+00:00",
    "allDay": false,
    "location": "Santa Clara, Calif., Leavey Center",
-   "result": null,
-   "logo": "https://santaclarabroncos.com/images/logos/uc_santa_cruz.png?width=80&height=80&mode=max"
+   "result": "W 112-48",
+   "logo": "https://santaclarabroncos.com/images/logos/uc_santa_cruz.png?width=80&height=80&mode=max",
+   "boxscore": "https://santaclarabroncos.com/sports/womens-basketball/stats/2026-27/uc-santa-cruz/boxscore/11046",
+   "recap": "https://santaclarabroncos.com/news/2026/12/6/seven-in-double-figures-lead-womens-basketball-to-112-48-win-over-uc-santa-cruz.aspx",
+   "box": {
+    "v": 2,
+    "cols": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "T"
+    ],
+    "teams": [
+     {
+      "name": "UC Santa Cruz",
+      "abbr": "UCSC",
+      "cells": [
+       "13",
+       "9",
+       "18",
+       "8",
+       "48"
+      ]
+     },
+     {
+      "name": "Santa Clara",
+      "abbr": "SCU",
+      "cells": [
+       "18",
+       "32",
+       "33",
+       "29",
+       "112"
+      ]
+     }
+    ],
+    "stats": []
+   }
   },
   {
    "id": "11100",
