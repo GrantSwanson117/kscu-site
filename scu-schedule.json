@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T01:54:43.467257+00:00",
+ "updated": "2026-12-07T11:40:28.623951+00:00",
  "games": [
   {
    "id": "11159",
@@ -1603,93 +1603,6 @@
    "result": null,
    "logo": "https://santaclarabroncos.com/images/logos/ITA_.png?width=80&height=80&mode=max",
    "recap": "https://santaclarabroncos.com/news/2026/11/7/mens-tennis-lemaitre-redza-capture-consolation-bracket-doubles-title-at-ita-sectionals.aspx"
-  },
-  {
-   "id": "10996",
-   "sport": "Men's Water Polo",
-   "home": false,
-   "neutral": false,
-   "meet": false,
-   "opponent": "Pacific",
-   "start": "2026-11-07T03:00:00+00:00",
-   "allDay": false,
-   "location": "Stockton, Calif.",
-   "result": "W 12-8",
-   "logo": "https://santaclarabroncos.com/images/logos/tiger_2hunnitby2hunnit.png?width=80&height=80&mode=max",
-   "boxscore": "https://santaclarabroncos.com/sports/mens-water-polo/stats/2026/pacific/boxscore/10996",
-   "recap": "https://santaclarabroncos.com/news/2026/11/6/mens-water-polo-no-18-broncos-pick-up-historic-12-8-win-in-stockton.aspx",
-   "abbr": "PAC",
-   "box": {
-    "v": 2,
-    "cols": [
-     "1",
-     "2",
-     "3",
-     "4",
-     "T"
-    ],
-    "teams": [
-     {
-      "name": "Santa Clara",
-      "abbr": "SCU",
-      "cells": [
-       "2",
-       "2",
-       "4",
-       "4",
-       "12"
-      ]
-     },
-     {
-      "name": "Pacific",
-      "abbr": "PAC",
-      "cells": [
-       "1",
-       "2",
-       "1",
-       "4",
-       "8"
-      ]
-     }
-    ],
-    "stats": [
-     [
-      "Shots",
-      "26",
-      "34"
-     ],
-     [
-      "Goals",
-      "12",
-      "8"
-     ],
-     [
-      "Assists",
-      "10",
-      "6"
-     ],
-     [
-      "Points",
-      "22",
-      "14"
-     ],
-     [
-      "Exclusions",
-      "12",
-      "6"
-     ],
-     [
-      "Steals",
-      "4",
-      "10"
-     ],
-     [
-      "Sprints",
-      "2-2",
-      "2-2"
-     ]
-    ]
-   }
   },
   {
    "id": "11183",
