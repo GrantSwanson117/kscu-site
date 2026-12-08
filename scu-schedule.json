@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T11:40:28.623951+00:00",
+ "updated": "2026-12-08T13:20:43.103359+00:00",
  "games": [
   {
    "id": "11159",
@@ -1819,51 +1819,6 @@
    "result": null,
    "logo": "https://santaclarabroncos.com/images/logos/ITA_.png?width=80&height=80&mode=max",
    "recap": "https://santaclarabroncos.com/news/2026/11/8/mens-tennis-maskow-falls-in-consolation-bracket-singles-finals-at-ita-sectionals.aspx"
-  },
-  {
-   "id": "11091",
-   "sport": "Men's Basketball",
-   "home": true,
-   "neutral": false,
-   "meet": false,
-   "opponent": "Sacramento State",
-   "start": "2026-11-08T03:00:00+00:00",
-   "allDay": false,
-   "location": "Santa Clara, Calif., Leavey Center",
-   "result": "W 83-77",
-   "logo": "https://santaclarabroncos.com/images/logos/Sac-State.png?width=80&height=80&mode=max",
-   "boxscore": "https://santaclarabroncos.com/sports/mens-basketball/stats/2026-27/sacramento-state/boxscore/11091",
-   "recap": "https://santaclarabroncos.com/news/2026/11/7/mens-basketball-broncos-use-big-second-half-run-to-improve-to-3-0.aspx",
-   "abbr": "SAC",
-   "box": {
-    "v": 2,
-    "cols": [
-     "1",
-     "2",
-     "T"
-    ],
-    "teams": [
-     {
-      "name": "Sacramento St.",
-      "abbr": "SacSt",
-      "cells": [
-       "36",
-       "41",
-       "77"
-      ]
-     },
-     {
-      "name": "Santa Clara",
-      "abbr": "SCU",
-      "cells": [
-       "45",
-       "38",
-       "83"
-      ]
-     }
-    ],
-    "stats": []
-   }
   },
   {
    "id": "11184",
