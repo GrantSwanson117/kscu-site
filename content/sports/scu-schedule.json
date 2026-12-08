@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T02:20:01.721044+00:00",
+ "updated": "2026-12-07T11:40:28.623951+00:00",
  "games": [
   {
    "id": "11159",
@@ -81,7 +81,7 @@
    "allDay": false,
    "location": "Sunnyvale, Calif.",
    "result": "2nd of 22",
-   "logo": "https://santaclarabroncos.com/images/logos/Santa_vxcq2.png?width=80&height=80&mode=max",
+   "logo": "https://santaclarabroncos.com/images/logos/Santa_Clara.png?width=80&height=80&mode=max",
    "recap": "https://santaclarabroncos.com/news/2026/10/17/mens-cross-country-track-mens-cross-country-earns-runner-up-finish-at-bronco-invitational.aspx"
   },
   {
@@ -95,7 +95,7 @@
    "allDay": false,
    "location": "Sunnyvale, Calif.",
    "result": "4th of 23",
-   "logo": "https://santaclarabroncos.com/images/logos/Santa_vxcq2.png?width=80&height=80&mode=max",
+   "logo": "https://santaclarabroncos.com/images/logos/Santa_Clara.png?width=80&height=80&mode=max",
    "recap": "https://santaclarabroncos.com/news/2026/10/17/womens-cross-country-track-almonte-wins-again-womens-cross-country-finish-fourth-at-bronco-invite.aspx"
   },
   {
@@ -533,7 +533,7 @@
    "allDay": false,
    "location": "Santa Clara, Calif., Degheri Tennis Center",
    "result": null,
-   "logo": "https://santaclarabroncos.com/images/logos/Santa_vxcq2.png?width=80&height=80&mode=max",
+   "logo": "https://santaclarabroncos.com/images/logos/Santa_Clara.png?width=80&height=80&mode=max",
    "recap": "https://santaclarabroncos.com/news/2026/10/23/womens-tennis-starts-strong-at-hidden-dual-with-three-singles-wins-over-san-jose-state.aspx"
   },
   {
@@ -721,7 +721,7 @@
    "allDay": false,
    "location": "Santa Clara, Calif., Degheri Tennis Center",
    "result": null,
-   "logo": "https://santaclarabroncos.com/images/logos/Santa_vxcq2.png?width=80&height=80&mode=max",
+   "logo": "https://santaclarabroncos.com/images/logos/Santa_Clara.png?width=80&height=80&mode=max",
    "recap": "https://santaclarabroncos.com/news/2026/10/24/womens-tennis-wten-recap-261024.aspx"
   },
   {
@@ -875,7 +875,7 @@
    "allDay": false,
    "location": "Santa Clara, Calif., Degheri Tennis Center",
    "result": null,
-   "logo": "https://santaclarabroncos.com/images/logos/Santa_vxcq2.png?width=80&height=80&mode=max",
+   "logo": "https://santaclarabroncos.com/images/logos/Santa_Clara.png?width=80&height=80&mode=max",
    "recap": "https://santaclarabroncos.com/news/2026/10/25/womens-tennis-wten-recap.aspx"
   },
   {
@@ -1453,72 +1453,6 @@
    "recap": "https://santaclarabroncos.com/news/2026/11/1/mens-tennis-wraps-up-pacific-invite-with-five-more-wins.aspx"
   },
   {
-   "id": "10937",
-   "sport": "Men's Soccer",
-   "home": true,
-   "neutral": false,
-   "meet": false,
-   "opponent": "Denver",
-   "start": "2026-11-01T02:00:00+00:00",
-   "allDay": false,
-   "location": "Santa Clara, Calif., Stevens Stadium - Buck Shaw Field",
-   "result": "D 1-1",
-   "logo": "https://santaclarabroncos.com/images/logos/Denver_2022.png?width=80&height=80&mode=max",
-   "boxscore": "https://santaclarabroncos.com/sports/mens-soccer/stats/2026/denver/boxscore/10937",
-   "recap": "https://santaclarabroncos.com/news/2026/10/31/mens-soccer-and-denver-play-to-a-draw-on-senior-night.aspx",
-   "abbr": "DEN",
-   "box": {
-    "v": 2,
-    "cols": [
-     "1",
-     "2",
-     "T"
-    ],
-    "teams": [
-     {
-      "name": "Denver",
-      "abbr": "DEN",
-      "cells": [
-       "1",
-       "0",
-       "1"
-      ]
-     },
-     {
-      "name": "Santa Clara",
-      "abbr": "SCU",
-      "cells": [
-       "0",
-       "1",
-       "1"
-      ]
-     }
-    ],
-    "stats": [
-     [
-      "Shots",
-      "7 (1)",
-      "11 (4)"
-     ],
-     [
-      "Saves",
-      "3",
-      "0"
-     ],
-     [
-      "Corner Kicks",
-      "7",
-      "1"
-     ],
-     [
-      "Fouls",
-      "7",
-      "17"
-     ]
-    ]
-   }
-  },
-  {
    "id": "11039",
    "sport": "Women's Basketball",
    "home": false,
@@ -1629,51 +1563,6 @@
    "recap": "https://santaclarabroncos.com/news/2026/11/5/mens-tennis-duo-falls-in-opening-round-at-ita-sectionals.aspx"
   },
   {
-   "id": "11090",
-   "sport": "Men's Basketball",
-   "home": true,
-   "neutral": false,
-   "meet": false,
-   "opponent": "Milwaukee",
-   "start": "2026-11-05T03:00:00+00:00",
-   "allDay": false,
-   "location": "Santa Clara, Calif., Leavey Center",
-   "result": "W 95-72",
-   "logo": "https://santaclarabroncos.com/images/logos/Milwaukee_Panthers.png?width=80&height=80&mode=max",
-   "boxscore": "https://santaclarabroncos.com/sports/mens-basketball/stats/2026-27/milwaukee/boxscore/11090",
-   "recap": "https://santaclarabroncos.com/news/2026/11/4/mens-basketball-broncos-improve-to-2-0-with-95-72-win-over-milwaukee.aspx",
-   "abbr": "MILW",
-   "box": {
-    "v": 2,
-    "cols": [
-     "1",
-     "2",
-     "T"
-    ],
-    "teams": [
-     {
-      "name": "Milwaukee",
-      "abbr": "MKE",
-      "cells": [
-       "27",
-       "45",
-       "72"
-      ]
-     },
-     {
-      "name": "Santa Clara",
-      "abbr": "SCU",
-      "cells": [
-       "46",
-       "49",
-       "95"
-      ]
-     }
-    ],
-    "stats": []
-   }
-  },
-  {
    "id": "11169",
    "sport": "Men's Tennis",
    "home": false,
@@ -1686,80 +1575,6 @@
    "result": null,
    "logo": "https://santaclarabroncos.com/images/logos/ITA_.png?width=80&height=80&mode=max",
    "recap": "https://santaclarabroncos.com/news/2026/11/6/mens-tennis-finds-success-in-the-consolation-brackets-at-ita-sectionals.aspx"
-  },
-  {
-   "id": "11030",
-   "sport": "Women's Volleyball",
-   "home": true,
-   "neutral": false,
-   "meet": false,
-   "opponent": "Seattle",
-   "start": "2026-11-06T03:00:00+00:00",
-   "allDay": false,
-   "location": "Santa Clara, Calif., Leavey Center",
-   "result": "W 3-1",
-   "logo": "https://santaclarabroncos.com/images/logos/Seattle_U.png?width=80&height=80&mode=max",
-   "boxscore": "https://santaclarabroncos.com/sports/womens-volleyball/stats/2026/seattle/boxscore/11030",
-   "recap": "https://santaclarabroncos.com/news/2026/11/5/womens-volleyball-volleyball-opens-home-stand-with-triumph-over-seattle.aspx",
-   "abbr": "SEA",
-   "box": {
-    "v": 2,
-    "cols": [
-     "1",
-     "2",
-     "3",
-     "4"
-    ],
-    "teams": [
-     {
-      "name": "Seattle U",
-      "abbr": "SU",
-      "cells": [
-       "21",
-       "25",
-       "23",
-       "20"
-      ]
-     },
-     {
-      "name": "Santa Clara",
-      "abbr": "SCU",
-      "cells": [
-       "25",
-       "23",
-       "25",
-       "25"
-      ]
-     }
-    ],
-    "stats": [
-     [
-      "Points",
-      "58.0",
-      "75.0"
-     ],
-     [
-      "Kills",
-      "44",
-      "65"
-     ],
-     [
-      "Aces",
-      "3",
-      "5"
-     ],
-     [
-      "Blocks",
-      "11",
-      "5"
-     ],
-     [
-      "Assists",
-      "42",
-      "62"
-     ]
-    ]
-   }
   },
   {
    "id": "11182",
@@ -1788,93 +1603,6 @@
    "result": null,
    "logo": "https://santaclarabroncos.com/images/logos/ITA_.png?width=80&height=80&mode=max",
    "recap": "https://santaclarabroncos.com/news/2026/11/7/mens-tennis-lemaitre-redza-capture-consolation-bracket-doubles-title-at-ita-sectionals.aspx"
-  },
-  {
-   "id": "10996",
-   "sport": "Men's Water Polo",
-   "home": false,
-   "neutral": false,
-   "meet": false,
-   "opponent": "Pacific",
-   "start": "2026-11-07T03:00:00+00:00",
-   "allDay": false,
-   "location": "Stockton, Calif.",
-   "result": "W 12-8",
-   "logo": "https://santaclarabroncos.com/images/logos/tiger_2hunnitby2hunnit.png?width=80&height=80&mode=max",
-   "boxscore": "https://santaclarabroncos.com/sports/mens-water-polo/stats/2026/pacific/boxscore/10996",
-   "recap": "https://santaclarabroncos.com/news/2026/11/6/mens-water-polo-no-18-broncos-pick-up-historic-12-8-win-in-stockton.aspx",
-   "abbr": "PAC",
-   "box": {
-    "v": 2,
-    "cols": [
-     "1",
-     "2",
-     "3",
-     "4",
-     "T"
-    ],
-    "teams": [
-     {
-      "name": "Santa Clara",
-      "abbr": "SCU",
-      "cells": [
-       "2",
-       "2",
-       "4",
-       "4",
-       "12"
-      ]
-     },
-     {
-      "name": "Pacific",
-      "abbr": "PAC",
-      "cells": [
-       "1",
-       "2",
-       "1",
-       "4",
-       "8"
-      ]
-     }
-    ],
-    "stats": [
-     [
-      "Shots",
-      "26",
-      "34"
-     ],
-     [
-      "Goals",
-      "12",
-      "8"
-     ],
-     [
-      "Assists",
-      "10",
-      "6"
-     ],
-     [
-      "Points",
-      "22",
-      "14"
-     ],
-     [
-      "Exclusions",
-      "12",
-      "6"
-     ],
-     [
-      "Steals",
-      "4",
-      "10"
-     ],
-     [
-      "Sprints",
-      "2-2",
-      "2-2"
-     ]
-    ]
-   }
   },
   {
    "id": "11183",
@@ -3595,9 +3323,40 @@
    "start": "2026-12-03T03:00:00+00:00",
    "allDay": false,
    "location": "Santa Clara, Calif., Leavey Center",
-   "result": null,
+   "result": "W 101-76",
    "logo": "https://santaclarabroncos.com/images/logos/fresnostate_200x200.png?width=80&height=80&mode=max",
-   "abbr": "FRES"
+   "boxscore": "https://santaclarabroncos.com/sports/mens-basketball/stats/2026-27/fresno-state/boxscore/11098",
+   "recap": "https://santaclarabroncos.com/news/2026/12/2/mens-basketball-cochran-scores-30-as-broncos-bury-bulldogs.aspx",
+   "abbr": "FRES",
+   "box": {
+    "v": 2,
+    "cols": [
+     "1",
+     "2",
+     "T"
+    ],
+    "teams": [
+     {
+      "name": "Fresno St.",
+      "abbr": "Fresno",
+      "cells": [
+       "34",
+       "42",
+       "76"
+      ]
+     },
+     {
+      "name": "Santa Clara",
+      "abbr": "SCU",
+      "cells": [
+       "52",
+       "49",
+       "101"
+      ]
+     }
+    ],
+    "stats": []
+   }
   },
   {
    "id": "11045",
@@ -3609,9 +3368,61 @@
    "start": "2026-12-04T03:00:00+00:00",
    "allDay": false,
    "location": "Santa Clara, Calif., Leavey Center",
-   "result": null,
+   "result": "W 85-69",
    "logo": "https://santaclarabroncos.com/images/logos/SDSU.png?width=80&height=80&mode=max",
-   "abbr": "SDSU"
+   "boxscore": "https://santaclarabroncos.com/sports/womens-basketball/stats/2026-27/san-diego-state/boxscore/11045",
+   "recap": "https://santaclarabroncos.com/news/2026/12/3/five-in-double-figures-lead-womens-basketball-to-win-over-san-diego-state.aspx",
+   "abbr": "SDSU",
+   "box": {
+    "v": 2,
+    "cols": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "T"
+    ],
+    "teams": [
+     {
+      "name": "San Diego St.",
+      "abbr": "SDSU",
+      "cells": [
+       "9",
+       "19",
+       "25",
+       "16",
+       "69"
+      ]
+     },
+     {
+      "name": "Santa Clara",
+      "abbr": "SCU",
+      "cells": [
+       "27",
+       "22",
+       "22",
+       "14",
+       "85"
+      ]
+     }
+    ],
+    "stats": []
+   }
+  },
+  {
+   "id": "11450",
+   "sport": "Women's Cross Country/Track",
+   "home": false,
+   "neutral": false,
+   "meet": true,
+   "opponent": "Sharon Colyear-Danville Opener",
+   "start": "2026-12-05T19:05:00+00:00",
+   "allDay": false,
+   "location": "Boston",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/Boston-U_logo.png?width=80&height=80&mode=max",
+   "boxscore": "https://santaclarabroncos.com/documents/2026/12/5/Womens_5000_Run___2026-27_BU_Sharon_Colyear-Danvile_Season_Opener___Lancer_Timing.pdf",
+   "recap": "https://santaclarabroncos.com/news/2026/12/5/womens-cross-country-track-womens-track-rewrites-indoor-5-000-records-at-season-opener.aspx"
   },
   {
    "id": "11099",
@@ -3623,9 +3434,40 @@
    "start": "2026-12-06T01:00:00+00:00",
    "allDay": false,
    "location": "Phoenix",
-   "result": null,
+   "result": "L 78-83",
    "logo": "https://santaclarabroncos.com/images/logos/GCU_Logo_200x200.png?width=80&height=80&mode=max",
-   "abbr": "GCU"
+   "boxscore": "https://santaclarabroncos.com/sports/mens-basketball/stats/2026-27/gcu/boxscore/11099",
+   "recap": "https://santaclarabroncos.com/news/2026/12/5/mens-basketball-broncos-fall-at-gcu-83-78.aspx",
+   "abbr": "GCU",
+   "box": {
+    "v": 2,
+    "cols": [
+     "1",
+     "2",
+     "T"
+    ],
+    "teams": [
+     {
+      "name": "Santa Clara",
+      "abbr": "SCU",
+      "cells": [
+       "40",
+       "38",
+       "78"
+      ]
+     },
+     {
+      "name": "Grand Canyon",
+      "abbr": "GCU",
+      "cells": [
+       "37",
+       "46",
+       "83"
+      ]
+     }
+    ],
+    "stats": []
+   }
   },
   {
    "id": "11046",
@@ -3637,8 +3479,45 @@
    "start": "2026-12-06T21:00:00+00:00",
    "allDay": false,
    "location": "Santa Clara, Calif., Leavey Center",
-   "result": null,
-   "logo": "https://santaclarabroncos.com/images/logos/uc_santa_cruz.png?width=80&height=80&mode=max"
+   "result": "W 112-48",
+   "logo": "https://santaclarabroncos.com/images/logos/uc_santa_cruz.png?width=80&height=80&mode=max",
+   "boxscore": "https://santaclarabroncos.com/sports/womens-basketball/stats/2026-27/uc-santa-cruz/boxscore/11046",
+   "recap": "https://santaclarabroncos.com/news/2026/12/6/seven-in-double-figures-lead-womens-basketball-to-112-48-win-over-uc-santa-cruz.aspx",
+   "box": {
+    "v": 2,
+    "cols": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "T"
+    ],
+    "teams": [
+     {
+      "name": "UC Santa Cruz",
+      "abbr": "UCSC",
+      "cells": [
+       "13",
+       "9",
+       "18",
+       "8",
+       "48"
+      ]
+     },
+     {
+      "name": "Santa Clara",
+      "abbr": "SCU",
+      "cells": [
+       "18",
+       "32",
+       "33",
+       "29",
+       "112"
+      ]
+     }
+    ],
+    "stats": []
+   }
   },
   {
    "id": "11100",
@@ -3647,7 +3526,7 @@
    "neutral": true,
    "meet": false,
    "opponent": "Murray State",
-   "start": "2026-12-13T00:00:00+00:00",
+   "start": "2026-12-13T05:00:00+00:00",
    "allDay": false,
    "location": "Henderson, Nev.",
    "result": null,
@@ -3863,6 +3742,31 @@
    "abbr": "USD"
   },
   {
+   "id": "11451",
+   "sport": "Women's Cross Country/Track",
+   "home": false,
+   "neutral": false,
+   "meet": true,
+   "opponent": "Spokane Sports Showcase",
+   "start": "2027-01-15",
+   "allDay": true,
+   "location": "Spokane, Wash.",
+   "result": null
+  },
+  {
+   "id": "11452",
+   "sport": "Women's Cross Country/Track",
+   "home": false,
+   "neutral": false,
+   "meet": true,
+   "opponent": "Whitworth Winter Classic",
+   "start": "2027-01-15",
+   "allDay": true,
+   "location": "Spokane, Wash.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/Whitworth.png?width=80&height=80&mode=max"
+  },
+  {
    "id": "11109",
    "sport": "Women's Basketball",
    "home": true,
@@ -3875,6 +3779,55 @@
    "result": null,
    "logo": "https://santaclarabroncos.com/images/logos/Seattle_U.png?width=80&height=80&mode=max",
    "abbr": "SEA"
+  },
+  {
+   "id": "11344",
+   "sport": "Women's Water Polo",
+   "home": false,
+   "neutral": true,
+   "meet": false,
+   "opponent": "Biola",
+   "start": "2027-01-15T18:20:00+00:00",
+   "allDay": false,
+   "location": "Riverside, Calif.",
+   "result": null
+  },
+  {
+   "id": "11345",
+   "sport": "Women's Water Polo",
+   "home": false,
+   "neutral": true,
+   "meet": false,
+   "opponent": "Fresno Pacific",
+   "start": "2027-01-15T22:00:00+00:00",
+   "allDay": false,
+   "location": "Riverside, Calif.",
+   "result": null
+  },
+  {
+   "id": "11346",
+   "sport": "Women's Water Polo",
+   "home": false,
+   "neutral": true,
+   "meet": false,
+   "opponent": "La Verne",
+   "start": "2027-01-16T16:00:00+00:00",
+   "allDay": false,
+   "location": "Riverside, Calif.",
+   "result": null
+  },
+  {
+   "id": "11347",
+   "sport": "Women's Water Polo",
+   "home": false,
+   "neutral": true,
+   "meet": false,
+   "opponent": "USC",
+   "start": "2027-01-16T21:15:00+00:00",
+   "allDay": false,
+   "location": "Riverside, Calif.",
+   "result": null,
+   "abbr": "USC"
   },
   {
    "id": "11110",
@@ -3933,6 +3886,31 @@
    "abbr": "DEN"
   },
   {
+   "id": "11349",
+   "sport": "Women's Water Polo",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Cal State Monterey Bay",
+   "start": "2027-01-23T19:00:00+00:00",
+   "allDay": false,
+   "location": "Seaside, Calif.",
+   "result": null
+  },
+  {
+   "id": "11350",
+   "sport": "Women's Water Polo",
+   "home": false,
+   "neutral": true,
+   "meet": false,
+   "opponent": "VMI",
+   "start": "2027-01-23T21:00:00+00:00",
+   "allDay": false,
+   "location": "Seaside, Calif.",
+   "result": null,
+   "abbr": "VMI"
+  },
+  {
    "id": "11112",
    "sport": "Women's Basketball",
    "home": false,
@@ -3961,6 +3939,31 @@
    "abbr": "PAC"
   },
   {
+   "id": "11351",
+   "sport": "Women's Water Polo",
+   "home": false,
+   "neutral": true,
+   "meet": false,
+   "opponent": "UC Santa Barbara",
+   "start": "2027-01-24T18:30:00+00:00",
+   "allDay": false,
+   "location": "San Jose, Calif.",
+   "result": null,
+   "abbr": "UCSB"
+  },
+  {
+   "id": "11352",
+   "sport": "Women's Water Polo",
+   "home": false,
+   "neutral": true,
+   "meet": false,
+   "opponent": "Cal Lutheran",
+   "start": "2027-01-24T21:30:00+00:00",
+   "allDay": false,
+   "location": "San Jose, Calif.",
+   "result": null
+  },
+  {
    "id": "11129",
    "sport": "Men's Basketball",
    "home": false,
@@ -3975,6 +3978,19 @@
    "abbr": "PORT"
   },
   {
+   "id": "11453",
+   "sport": "Women's Cross Country/Track",
+   "home": false,
+   "neutral": false,
+   "meet": true,
+   "opponent": "UW Invitational/Mile City",
+   "start": "2027-01-29",
+   "allDay": true,
+   "location": "Seattle",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/Washington_2019.png?width=80&height=80&mode=max"
+  },
+  {
    "id": "11113",
    "sport": "Women's Basketball",
    "home": true,
@@ -3987,6 +4003,18 @@
    "result": null,
    "logo": "https://santaclarabroncos.com/images/logos/San_Diego.png?width=80&height=80&mode=max",
    "abbr": "USD"
+  },
+  {
+   "id": "11353",
+   "sport": "Women's Water Polo",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Fresno Pacific",
+   "start": "2027-01-30T21:00:00+00:00",
+   "allDay": false,
+   "location": "Fresno, Calif.",
+   "result": null
   },
   {
    "id": "11114",
@@ -4017,6 +4045,18 @@
    "abbr": "SMC"
   },
   {
+   "id": "11354",
+   "sport": "Women's Water Polo",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "UC Merced",
+   "start": "2027-01-31T20:00:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Sullivan Aquatic Center",
+   "result": null
+  },
+  {
    "id": "11131",
    "sport": "Men's Basketball",
    "home": true,
@@ -4043,6 +4083,19 @@
    "result": null,
    "logo": "https://santaclarabroncos.com/images/logos/San_Francisco_Dons.png?width=80&height=80&mode=max",
    "abbr": "SF"
+  },
+  {
+   "id": "11348",
+   "sport": "Women's Water Polo",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Stanford",
+   "start": "2027-02-06T20:00:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Sullivan Aquatic Center",
+   "result": null,
+   "abbr": "STAN"
   },
   {
    "id": "11116",
@@ -4087,6 +4140,19 @@
    "abbr": "DEN"
   },
   {
+   "id": "11454",
+   "sport": "Women's Cross Country/Track",
+   "home": false,
+   "neutral": false,
+   "meet": true,
+   "opponent": "Husky Classic",
+   "start": "2027-02-12",
+   "allDay": true,
+   "location": "Seattle",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/Washington_2019.png?width=80&height=80&mode=max"
+  },
+  {
    "id": "11117",
    "sport": "Women's Basketball",
    "home": false,
@@ -4099,6 +4165,44 @@
    "result": null,
    "logo": "https://santaclarabroncos.com/images/logos/Seattle_U.png?width=80&height=80&mode=max",
    "abbr": "SEA"
+  },
+  {
+   "id": "11355",
+   "sport": "Women's Water Polo",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "CSUN",
+   "start": "2027-02-12T20:30:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Sullivan Aquatic Center",
+   "result": null,
+   "abbr": "CSUN"
+  },
+  {
+   "id": "11356",
+   "sport": "Women's Water Polo",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Michigan",
+   "start": "2027-02-13T19:30:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Sullivan Aquatic Center",
+   "result": null,
+   "abbr": "MICH"
+  },
+  {
+   "id": "11357",
+   "sport": "Women's Water Polo",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Pomona-Pitzer",
+   "start": "2027-02-14T00:00:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Sullivan Aquatic Center",
+   "result": null
   },
   {
    "id": "11118",
@@ -4129,6 +4233,18 @@
    "abbr": "PEPP"
   },
   {
+   "id": "11358",
+   "sport": "Women's Water Polo",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "McKendree",
+   "start": "2027-02-14T19:45:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Sullivan Aquatic Center",
+   "result": null
+  },
+  {
    "id": "11135",
    "sport": "Men's Basketball",
    "home": false,
@@ -4155,6 +4271,19 @@
    "result": null,
    "logo": "https://santaclarabroncos.com/images/logos/tiger_2hunnitby2hunnit.png?width=80&height=80&mode=max",
    "abbr": "PAC"
+  },
+  {
+   "id": "11359",
+   "sport": "Women's Water Polo",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "San Diego State",
+   "start": "2027-02-19T22:30:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Sullivan Aquatic Center",
+   "result": null,
+   "abbr": "SDSU"
   },
   {
    "id": "11121",
@@ -4213,6 +4342,19 @@
    "abbr": "LMU"
   },
   {
+   "id": "11360",
+   "sport": "Women's Water Polo",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "UC Davis",
+   "start": "2027-02-26T22:30:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Sullivan Aquatic Center",
+   "result": null,
+   "abbr": "UCD"
+  },
+  {
    "id": "11138",
    "sport": "Men's Basketball",
    "home": true,
@@ -4241,6 +4383,19 @@
    "abbr": "USD"
   },
   {
+   "id": "11361",
+   "sport": "Women's Water Polo",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Fresno State",
+   "start": "2027-02-28T21:00:00+00:00",
+   "allDay": false,
+   "location": "Fresno, Calif.",
+   "result": null,
+   "abbr": "FRES"
+  },
+  {
    "id": "11139",
    "sport": "Men's Basketball",
    "home": false,
@@ -4252,6 +4407,168 @@
    "location": "Las Vegas",
    "result": null,
    "logo": "https://santaclarabroncos.com/images/logos/WCC_2022.png?width=80&height=80&mode=max"
+  },
+  {
+   "id": "11362",
+   "sport": "Women's Water Polo",
+   "home": false,
+   "neutral": true,
+   "meet": false,
+   "opponent": "Cal State Fullerton",
+   "start": "2027-03-05T20:45:00+00:00",
+   "allDay": false,
+   "location": "Orange, Calif.",
+   "result": null,
+   "abbr": "CSUF"
+  },
+  {
+   "id": "11363",
+   "sport": "Women's Water Polo",
+   "home": false,
+   "neutral": true,
+   "meet": false,
+   "opponent": "Iona",
+   "start": "2027-03-06T01:45:00+00:00",
+   "allDay": false,
+   "location": "Orange, Calif.",
+   "result": null,
+   "abbr": "IONA"
+  },
+  {
+   "id": "11364",
+   "sport": "Women's Water Polo",
+   "home": false,
+   "neutral": true,
+   "meet": false,
+   "opponent": "Fresno Pacific",
+   "start": "2027-03-06T16:30:00+00:00",
+   "allDay": false,
+   "location": "Redlands, Calif.",
+   "result": null
+  },
+  {
+   "id": "11365",
+   "sport": "Women's Water Polo",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Redlands",
+   "start": "2027-03-06T20:15:00+00:00",
+   "allDay": false,
+   "location": "Redlands, Calif.",
+   "result": null
+  },
+  {
+   "id": "11366",
+   "sport": "Women's Water Polo",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Pacific",
+   "start": "2027-03-12T20:00:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Sullivan Aquatic Center",
+   "result": null,
+   "abbr": "PAC"
+  },
+  {
+   "id": "11367",
+   "sport": "Women's Water Polo",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Saint Mary's",
+   "start": "2027-03-14T20:00:00+00:00",
+   "allDay": false,
+   "location": "Moraga, Calif.",
+   "result": null,
+   "abbr": "SMC"
+  },
+  {
+   "id": "11368",
+   "sport": "Women's Water Polo",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Alumni Game",
+   "start": "2027-03-20T19:00:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Sullivan Aquatic Center",
+   "result": null
+  },
+  {
+   "id": "11370",
+   "sport": "Women's Water Polo",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "San Jose State",
+   "start": "2027-03-26T20:00:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Sullivan Aquatic Center",
+   "result": null,
+   "abbr": "SJSU"
+  },
+  {
+   "id": "11369",
+   "sport": "Women's Water Polo",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Azusa Pacific",
+   "start": "2027-04-03T00:00:00+00:00",
+   "allDay": false,
+   "location": "Azusa, Calif.",
+   "result": null
+  },
+  {
+   "id": "11371",
+   "sport": "Women's Water Polo",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "LMU",
+   "start": "2027-04-03T18:00:00+00:00",
+   "allDay": false,
+   "location": "Los Angeles",
+   "result": null,
+   "abbr": "LMU"
+  },
+  {
+   "id": "11374",
+   "sport": "Women's Water Polo",
+   "home": false,
+   "neutral": true,
+   "meet": false,
+   "opponent": "Golden Coast Conference",
+   "start": "2027-04-09",
+   "allDay": true,
+   "location": "San Diego",
+   "result": null
+  },
+  {
+   "id": "11373",
+   "sport": "Women's Water Polo",
+   "home": false,
+   "neutral": true,
+   "meet": false,
+   "opponent": "Golden Coast Conference",
+   "start": "2027-04-10",
+   "allDay": true,
+   "location": "San Diego",
+   "result": null
+  },
+  {
+   "id": "11372",
+   "sport": "Women's Water Polo",
+   "home": false,
+   "neutral": true,
+   "meet": false,
+   "opponent": "Golden Coast Conference",
+   "start": "2027-04-11",
+   "allDay": true,
+   "location": "San Diego",
+   "result": null
   }
  ]
 }
