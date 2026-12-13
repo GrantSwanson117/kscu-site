@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T04:17:04.695264+00:00",
+ "updated": "2026-12-13T08:40:31.159228+00:00",
  "games": [
   {
    "id": "11159",
@@ -3484,9 +3484,40 @@
    "start": "2026-12-13T05:00:00+00:00",
    "allDay": false,
    "location": "Henderson, Nev.",
-   "result": null,
+   "result": "L 65-83",
    "logo": "https://santaclarabroncos.com/images/logos/Large-new-logos7.png?width=80&height=80&mode=max",
-   "abbr": "MUR"
+   "boxscore": "https://santaclarabroncos.com/sports/mens-basketball/stats/2026-27/murray-state/boxscore/11100",
+   "recap": "https://santaclarabroncos.com/news/2026/12/12/mens-basketball-broncos-fall-to-murray-state-in-opening-game-of-jack-jones-classic.aspx",
+   "abbr": "MUR",
+   "box": {
+    "v": 2,
+    "cols": [
+     "1",
+     "2",
+     "T"
+    ],
+    "teams": [
+     {
+      "name": "Murray St.",
+      "abbr": "MUR",
+      "cells": [
+       "47",
+       "36",
+       "83"
+      ]
+     },
+     {
+      "name": "Santa Clara",
+      "abbr": "SCU",
+      "cells": [
+       "35",
+       "30",
+       "65"
+      ]
+     }
+    ],
+    "stats": []
+   }
   },
   {
    "id": "11047",
