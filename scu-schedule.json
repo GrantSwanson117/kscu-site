@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T08:40:31.159228+00:00",
+ "updated": "2026-12-14T01:02:12.928356+00:00",
  "games": [
   {
    "id": "11159",
@@ -3529,9 +3529,45 @@
    "start": "2026-12-13T21:00:00+00:00",
    "allDay": false,
    "location": "Boise, Idaho",
-   "result": null,
+   "result": "W 87-76",
    "logo": "https://santaclarabroncos.com/images/logos/Boise_State.png?width=80&height=80&mode=max",
-   "abbr": "BOIS"
+   "boxscore": "https://santaclarabroncos.com/sports/womens-basketball/stats/2026-27/boise-state/boxscore/11047",
+   "abbr": "BOIS",
+   "box": {
+    "v": 2,
+    "cols": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "T"
+    ],
+    "teams": [
+     {
+      "name": "Santa Clara",
+      "abbr": "SCU",
+      "cells": [
+       "24",
+       "15",
+       "25",
+       "23",
+       "87"
+      ]
+     },
+     {
+      "name": "Boise St.",
+      "abbr": "Boise",
+      "cells": [
+       "17",
+       "15",
+       "18",
+       "26",
+       "76"
+      ]
+     }
+    ],
+    "stats": []
+   }
   },
   {
    "id": "11101",
