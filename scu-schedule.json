@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T01:02:12.928356+00:00",
+ "updated": "2026-12-14T15:45:13.389802+00:00",
  "games": [
   {
    "id": "11159",
@@ -2112,57 +2112,6 @@
    "recap": "https://santaclarabroncos.com/news/2026/11/13/mens-cross-country-track-elite-pack-lifts-mens-cross-country-to-another-top-20-finish-at-west-regional.aspx"
   },
   {
-   "id": "11042",
-   "sport": "Women's Basketball",
-   "home": true,
-   "neutral": false,
-   "meet": false,
-   "opponent": "Stanford",
-   "start": "2026-11-14T03:00:00+00:00",
-   "allDay": false,
-   "location": "Santa Clara, Calif., Leavey Center",
-   "result": "L 55-66",
-   "logo": "https://santaclarabroncos.com/images/logos/Stanford_Updated_Logo.png?width=80&height=80&mode=max",
-   "boxscore": "https://santaclarabroncos.com/sports/womens-basketball/stats/2026-27/stanford/boxscore/11042",
-   "recap": "https://santaclarabroncos.com/news/2026/11/13/womens-basketball-falls-to-stanford-in-home-opener.aspx",
-   "abbr": "STAN",
-   "box": {
-    "v": 2,
-    "cols": [
-     "1",
-     "2",
-     "3",
-     "4",
-     "T"
-    ],
-    "teams": [
-     {
-      "name": "Stanford",
-      "abbr": "Stan",
-      "cells": [
-       "19",
-       "14",
-       "18",
-       "15",
-       "66"
-      ]
-     },
-     {
-      "name": "Santa Clara",
-      "abbr": "SCU",
-      "cells": [
-       "19",
-       "12",
-       "12",
-       "12",
-       "55"
-      ]
-     }
-    ],
-    "stats": []
-   }
-  },
-  {
    "id": "11032",
    "sport": "Women's Volleyball",
    "home": true,
@@ -3532,6 +3481,7 @@
    "result": "W 87-76",
    "logo": "https://santaclarabroncos.com/images/logos/Boise_State.png?width=80&height=80&mode=max",
    "boxscore": "https://santaclarabroncos.com/sports/womens-basketball/stats/2026-27/boise-state/boxscore/11047",
+   "recap": "https://santaclarabroncos.com/news/2026/12/13/womens-basketball-beats-boise-state-for-fifth-consecutive-win.aspx",
    "abbr": "BOIS",
    "box": {
     "v": 2,
