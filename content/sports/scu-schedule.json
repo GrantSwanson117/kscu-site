@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T11:40:28.623951+00:00",
+ "updated": "2026-12-15T10:20:02.560516+00:00",
  "games": [
   {
    "id": "11159",
@@ -1821,51 +1821,6 @@
    "recap": "https://santaclarabroncos.com/news/2026/11/8/mens-tennis-maskow-falls-in-consolation-bracket-singles-finals-at-ita-sectionals.aspx"
   },
   {
-   "id": "11091",
-   "sport": "Men's Basketball",
-   "home": true,
-   "neutral": false,
-   "meet": false,
-   "opponent": "Sacramento State",
-   "start": "2026-11-08T03:00:00+00:00",
-   "allDay": false,
-   "location": "Santa Clara, Calif., Leavey Center",
-   "result": "W 83-77",
-   "logo": "https://santaclarabroncos.com/images/logos/Sac-State.png?width=80&height=80&mode=max",
-   "boxscore": "https://santaclarabroncos.com/sports/mens-basketball/stats/2026-27/sacramento-state/boxscore/11091",
-   "recap": "https://santaclarabroncos.com/news/2026/11/7/mens-basketball-broncos-use-big-second-half-run-to-improve-to-3-0.aspx",
-   "abbr": "SAC",
-   "box": {
-    "v": 2,
-    "cols": [
-     "1",
-     "2",
-     "T"
-    ],
-    "teams": [
-     {
-      "name": "Sacramento St.",
-      "abbr": "SacSt",
-      "cells": [
-       "36",
-       "41",
-       "77"
-      ]
-     },
-     {
-      "name": "Santa Clara",
-      "abbr": "SCU",
-      "cells": [
-       "45",
-       "38",
-       "83"
-      ]
-     }
-    ],
-    "stats": []
-   }
-  },
-  {
    "id": "11184",
    "sport": "Women's Tennis",
    "home": false,
@@ -2155,57 +2110,6 @@
    "result": "17th of 30",
    "logo": "https://santaclarabroncos.com/images/logos/NCAALogoUpdated.png?width=80&height=80&mode=max",
    "recap": "https://santaclarabroncos.com/news/2026/11/13/mens-cross-country-track-elite-pack-lifts-mens-cross-country-to-another-top-20-finish-at-west-regional.aspx"
-  },
-  {
-   "id": "11042",
-   "sport": "Women's Basketball",
-   "home": true,
-   "neutral": false,
-   "meet": false,
-   "opponent": "Stanford",
-   "start": "2026-11-14T03:00:00+00:00",
-   "allDay": false,
-   "location": "Santa Clara, Calif., Leavey Center",
-   "result": "L 55-66",
-   "logo": "https://santaclarabroncos.com/images/logos/Stanford_Updated_Logo.png?width=80&height=80&mode=max",
-   "boxscore": "https://santaclarabroncos.com/sports/womens-basketball/stats/2026-27/stanford/boxscore/11042",
-   "recap": "https://santaclarabroncos.com/news/2026/11/13/womens-basketball-falls-to-stanford-in-home-opener.aspx",
-   "abbr": "STAN",
-   "box": {
-    "v": 2,
-    "cols": [
-     "1",
-     "2",
-     "3",
-     "4",
-     "T"
-    ],
-    "teams": [
-     {
-      "name": "Stanford",
-      "abbr": "Stan",
-      "cells": [
-       "19",
-       "14",
-       "18",
-       "15",
-       "66"
-      ]
-     },
-     {
-      "name": "Santa Clara",
-      "abbr": "SCU",
-      "cells": [
-       "19",
-       "12",
-       "12",
-       "12",
-       "55"
-      ]
-     }
-    ],
-    "stats": []
-   }
   },
   {
    "id": "11032",
@@ -3058,7 +2962,7 @@
    "allDay": false,
    "location": "Palm Desert, Calif.",
    "result": "L 66-85",
-   "logo": "https://santaclarabroncos.com/images/logos/NevadaAthletics_Navy.png?width=80&height=80&mode=max",
+   "logo": "https://santaclarabroncos.com/images/logos/nevada-site-logo.png?width=80&height=80&mode=max",
    "boxscore": "https://santaclarabroncos.com/sports/mens-basketball/stats/2026-27/nevada/boxscore/11096",
    "recap": "https://santaclarabroncos.com/news/2026/11/24/mens-basketball-broncos-fall-in-final-game-of-acrisure-invitational.aspx",
    "abbr": "NEV",
@@ -3529,9 +3433,40 @@
    "start": "2026-12-13T05:00:00+00:00",
    "allDay": false,
    "location": "Henderson, Nev.",
-   "result": null,
+   "result": "L 65-83",
    "logo": "https://santaclarabroncos.com/images/logos/Large-new-logos7.png?width=80&height=80&mode=max",
-   "abbr": "MUR"
+   "boxscore": "https://santaclarabroncos.com/sports/mens-basketball/stats/2026-27/murray-state/boxscore/11100",
+   "recap": "https://santaclarabroncos.com/news/2026/12/12/mens-basketball-broncos-fall-to-murray-state-in-opening-game-of-jack-jones-classic.aspx",
+   "abbr": "MUR",
+   "box": {
+    "v": 2,
+    "cols": [
+     "1",
+     "2",
+     "T"
+    ],
+    "teams": [
+     {
+      "name": "Murray St.",
+      "abbr": "MUR",
+      "cells": [
+       "47",
+       "36",
+       "83"
+      ]
+     },
+     {
+      "name": "Santa Clara",
+      "abbr": "SCU",
+      "cells": [
+       "35",
+       "30",
+       "65"
+      ]
+     }
+    ],
+    "stats": []
+   }
   },
   {
    "id": "11047",
@@ -3543,9 +3478,46 @@
    "start": "2026-12-13T21:00:00+00:00",
    "allDay": false,
    "location": "Boise, Idaho",
-   "result": null,
+   "result": "W 87-76",
    "logo": "https://santaclarabroncos.com/images/logos/Boise_State.png?width=80&height=80&mode=max",
-   "abbr": "BOIS"
+   "boxscore": "https://santaclarabroncos.com/sports/womens-basketball/stats/2026-27/boise-state/boxscore/11047",
+   "recap": "https://santaclarabroncos.com/news/2026/12/13/womens-basketball-beats-boise-state-for-fifth-consecutive-win.aspx",
+   "abbr": "BOIS",
+   "box": {
+    "v": 2,
+    "cols": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "T"
+    ],
+    "teams": [
+     {
+      "name": "Santa Clara",
+      "abbr": "SCU",
+      "cells": [
+       "24",
+       "15",
+       "25",
+       "23",
+       "87"
+      ]
+     },
+     {
+      "name": "Boise St.",
+      "abbr": "Boise",
+      "cells": [
+       "17",
+       "15",
+       "18",
+       "26",
+       "76"
+      ]
+     }
+    ],
+    "stats": []
+   }
   },
   {
    "id": "11101",
@@ -3557,9 +3529,40 @@
    "start": "2026-12-15T02:00:00+00:00",
    "allDay": false,
    "location": "Henderson, Nev.",
-   "result": null,
+   "result": "L 84-86",
    "logo": "https://santaclarabroncos.com/images/logos/mcneese_state_logo.png?width=80&height=80&mode=max",
-   "abbr": "MCN"
+   "boxscore": "https://santaclarabroncos.com/sports/mens-basketball/stats/2026-27/mcneese-state/boxscore/11101",
+   "recap": "https://santaclarabroncos.com/news/2026/12/14/mens-basketball-broncos-nearly-complete-comeback-against-mcneese.aspx",
+   "abbr": "MCN",
+   "box": {
+    "v": 2,
+    "cols": [
+     "1",
+     "2",
+     "T"
+    ],
+    "teams": [
+     {
+      "name": "McNeese",
+      "abbr": "McN",
+      "cells": [
+       "54",
+       "32",
+       "86"
+      ]
+     },
+     {
+      "name": "Santa Clara",
+      "abbr": "SCU",
+      "cells": [
+       "44",
+       "40",
+       "84"
+      ]
+     }
+    ],
+    "stats": []
+   }
   },
   {
    "id": "11048",
@@ -4286,6 +4289,34 @@
    "abbr": "SDSU"
   },
   {
+   "id": "11457",
+   "sport": "Baseball",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "UC Davis",
+   "start": "2027-02-20T02:00:00+00:00",
+   "allDay": false,
+   "location": "Davis, Calif.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/UC_DAVIS.png?width=80&height=80&mode=max",
+   "abbr": "UCD"
+  },
+  {
+   "id": "11458",
+   "sport": "Baseball",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "UC Davis",
+   "start": "2027-02-20T21:00:00+00:00",
+   "allDay": false,
+   "location": "Davis, Calif.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/UC_DAVIS.png?width=80&height=80&mode=max",
+   "abbr": "UCD"
+  },
+  {
    "id": "11121",
    "sport": "Women's Basketball",
    "home": true,
@@ -4300,6 +4331,20 @@
    "abbr": "PEPP"
   },
   {
+   "id": "11459",
+   "sport": "Baseball",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "UC Davis",
+   "start": "2027-02-21T00:30:00+00:00",
+   "allDay": false,
+   "location": "Davis, Calif.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/UC_DAVIS.png?width=80&height=80&mode=max",
+   "abbr": "UCD"
+  },
+  {
    "id": "11136",
    "sport": "Men's Basketball",
    "home": true,
@@ -4312,6 +4357,20 @@
    "result": null,
    "logo": "https://santaclarabroncos.com/images/logos/LMU_LogoUpdated.png?width=80&height=80&mode=max",
    "abbr": "LMU"
+  },
+  {
+   "id": "11460",
+   "sport": "Baseball",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "UC Davis",
+   "start": "2027-02-21T20:00:00+00:00",
+   "allDay": false,
+   "location": "Davis, Calif.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/UC_DAVIS.png?width=80&height=80&mode=max",
+   "abbr": "UCD"
   },
   {
    "id": "11137",
@@ -4369,6 +4428,20 @@
    "abbr": "SMC"
   },
   {
+   "id": "11461",
+   "sport": "Baseball",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "California",
+   "start": "2027-02-27T02:00:00+00:00",
+   "allDay": false,
+   "location": "Berkeley, Calif.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/cal_logo.png?width=80&height=80&mode=max",
+   "abbr": "CAL"
+  },
+  {
    "id": "11122",
    "sport": "Women's Basketball",
    "home": false,
@@ -4383,6 +4456,20 @@
    "abbr": "USD"
   },
   {
+   "id": "11462",
+   "sport": "Baseball",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "California",
+   "start": "2027-02-27T23:00:00+00:00",
+   "allDay": false,
+   "location": "Berkeley, Calif.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/cal_logo.png?width=80&height=80&mode=max",
+   "abbr": "CAL"
+  },
+  {
    "id": "11361",
    "sport": "Women's Water Polo",
    "home": false,
@@ -4394,6 +4481,34 @@
    "location": "Fresno, Calif.",
    "result": null,
    "abbr": "FRES"
+  },
+  {
+   "id": "11463",
+   "sport": "Baseball",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "California",
+   "start": "2027-02-28T22:05:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Stephen Schott Stadium",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/cal_logo.png?width=80&height=80&mode=max",
+   "abbr": "CAL"
+  },
+  {
+   "id": "11464",
+   "sport": "Baseball",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "California",
+   "start": "2027-03-02T02:05:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Stephen Schott Stadium",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/cal_logo.png?width=80&height=80&mode=max",
+   "abbr": "CAL"
   },
   {
    "id": "11139",
@@ -4422,6 +4537,20 @@
    "abbr": "CSUF"
   },
   {
+   "id": "11465",
+   "sport": "Baseball",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Arkansas",
+   "start": "2027-03-05T21:00:00+00:00",
+   "allDay": false,
+   "location": "Fayetteville, Ark.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/Arkansas.png?width=80&height=80&mode=max",
+   "abbr": "ARK"
+  },
+  {
    "id": "11363",
    "sport": "Women's Water Polo",
    "home": false,
@@ -4447,6 +4576,20 @@
    "result": null
   },
   {
+   "id": "11466",
+   "sport": "Baseball",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Arkansas",
+   "start": "2027-03-06T20:00:00+00:00",
+   "allDay": false,
+   "location": "Fayetteville, Ark.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/Arkansas.png?width=80&height=80&mode=max",
+   "abbr": "ARK"
+  },
+  {
    "id": "11365",
    "sport": "Women's Water Polo",
    "home": false,
@@ -4457,6 +4600,34 @@
    "allDay": false,
    "location": "Redlands, Calif.",
    "result": null
+  },
+  {
+   "id": "11467",
+   "sport": "Baseball",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Arkansas",
+   "start": "2027-03-07T19:00:00+00:00",
+   "allDay": false,
+   "location": "Fayetteville, Ark.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/Arkansas.png?width=80&height=80&mode=max",
+   "abbr": "ARK"
+  },
+  {
+   "id": "11468",
+   "sport": "Baseball",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Arkansas",
+   "start": "2027-03-08T18:00:00+00:00",
+   "allDay": false,
+   "location": "Fayetteville, Ark.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/Arkansas.png?width=80&height=80&mode=max",
+   "abbr": "ARK"
   },
   {
    "id": "11366",
@@ -4472,6 +4643,48 @@
    "abbr": "PAC"
   },
   {
+   "id": "11469",
+   "sport": "Baseball",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Utah Valley",
+   "start": "2027-03-13T02:05:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Stephen Schott Stadium",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/wolverine_green.png?width=80&height=80&mode=max",
+   "abbr": "UVU"
+  },
+  {
+   "id": "11470",
+   "sport": "Baseball",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Utah Valley",
+   "start": "2027-03-13T21:05:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Stephen Schott Stadium",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/wolverine_green.png?width=80&height=80&mode=max",
+   "abbr": "UVU"
+  },
+  {
+   "id": "11471",
+   "sport": "Baseball",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Utah Valley",
+   "start": "2027-03-14T19:05:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Stephen Schott Stadium",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/wolverine_green.png?width=80&height=80&mode=max",
+   "abbr": "UVU"
+  },
+  {
    "id": "11367",
    "sport": "Women's Water Polo",
    "home": false,
@@ -4485,6 +4698,48 @@
    "abbr": "SMC"
   },
   {
+   "id": "11472",
+   "sport": "Baseball",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Hawaii",
+   "start": "2027-03-17T01:05:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Stephen Schott Stadium",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/v13.png?width=80&height=80&mode=max",
+   "abbr": "HAW"
+  },
+  {
+   "id": "11473",
+   "sport": "Baseball",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Oregon",
+   "start": "2027-03-19",
+   "allDay": true,
+   "location": "Eugene, Ore.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/oregon.png?width=80&height=80&mode=max",
+   "abbr": "ORE"
+  },
+  {
+   "id": "11474",
+   "sport": "Baseball",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Oregon",
+   "start": "2027-03-20",
+   "allDay": true,
+   "location": "Eugene, Ore.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/oregon.png?width=80&height=80&mode=max",
+   "abbr": "ORE"
+  },
+  {
    "id": "11368",
    "sport": "Women's Water Polo",
    "home": true,
@@ -4495,6 +4750,48 @@
    "allDay": false,
    "location": "Santa Clara, Calif., Sullivan Aquatic Center",
    "result": null
+  },
+  {
+   "id": "11475",
+   "sport": "Baseball",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Oregon",
+   "start": "2027-03-21",
+   "allDay": true,
+   "location": "Eugene, Ore.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/oregon.png?width=80&height=80&mode=max",
+   "abbr": "ORE"
+  },
+  {
+   "id": "11476",
+   "sport": "Baseball",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Oregon",
+   "start": "2027-03-22",
+   "allDay": true,
+   "location": "Eugene, Ore.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/oregon.png?width=80&height=80&mode=max",
+   "abbr": "ORE"
+  },
+  {
+   "id": "11477",
+   "sport": "Baseball",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Pacific",
+   "start": "2027-03-26T01:05:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Stephen Schott Stadium",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/tiger_2hunnitby2hunnit.png?width=80&height=80&mode=max",
+   "abbr": "PAC"
   },
   {
    "id": "11370",
@@ -4510,6 +4807,48 @@
    "abbr": "SJSU"
   },
   {
+   "id": "11478",
+   "sport": "Baseball",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Pacific",
+   "start": "2027-03-27T01:05:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Stephen Schott Stadium",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/tiger_2hunnitby2hunnit.png?width=80&height=80&mode=max",
+   "abbr": "PAC"
+  },
+  {
+   "id": "11479",
+   "sport": "Baseball",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Pacific",
+   "start": "2027-03-27T20:05:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Stephen Schott Stadium",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/tiger_2hunnitby2hunnit.png?width=80&height=80&mode=max",
+   "abbr": "PAC"
+  },
+  {
+   "id": "11480",
+   "sport": "Baseball",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Stanford",
+   "start": "2027-04-01T01:05:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Stephen Schott Stadium",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/Stanford_Updated_Logo.png?width=80&height=80&mode=max",
+   "abbr": "STAN"
+  },
+  {
    "id": "11369",
    "sport": "Women's Water Polo",
    "home": false,
@@ -4520,6 +4859,20 @@
    "allDay": false,
    "location": "Azusa, Calif.",
    "result": null
+  },
+  {
+   "id": "11481",
+   "sport": "Baseball",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Portland",
+   "start": "2027-04-03T01:05:00+00:00",
+   "allDay": false,
+   "location": "Portland, Ore.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/PortlandUpdatedLogo2022.png?width=80&height=80&mode=max",
+   "abbr": "PORT"
   },
   {
    "id": "11371",
@@ -4533,6 +4886,34 @@
    "location": "Los Angeles",
    "result": null,
    "abbr": "LMU"
+  },
+  {
+   "id": "11482",
+   "sport": "Baseball",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Portland",
+   "start": "2027-04-03T22:05:00+00:00",
+   "allDay": false,
+   "location": "Portland, Ore.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/PortlandUpdatedLogo2022.png?width=80&height=80&mode=max",
+   "abbr": "PORT"
+  },
+  {
+   "id": "11483",
+   "sport": "Baseball",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Portland",
+   "start": "2027-04-04T19:05:00+00:00",
+   "allDay": false,
+   "location": "Portland, Ore.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/PortlandUpdatedLogo2022.png?width=80&height=80&mode=max",
+   "abbr": "PORT"
   },
   {
    "id": "11374",
@@ -4559,6 +4940,34 @@
    "result": null
   },
   {
+   "id": "11484",
+   "sport": "Baseball",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "San Francisco",
+   "start": "2027-04-10T01:05:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Stephen Schott Stadium",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/San_Francisco_Dons.png?width=80&height=80&mode=max",
+   "abbr": "SF"
+  },
+  {
+   "id": "11485",
+   "sport": "Baseball",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "San Francisco",
+   "start": "2027-04-10T20:05:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Stephen Schott Stadium",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/San_Francisco_Dons.png?width=80&height=80&mode=max",
+   "abbr": "SF"
+  },
+  {
    "id": "11372",
    "sport": "Women's Water Polo",
    "home": false,
@@ -4569,6 +4978,366 @@
    "allDay": true,
    "location": "San Diego",
    "result": null
+  },
+  {
+   "id": "11486",
+   "sport": "Baseball",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "San Francisco",
+   "start": "2027-04-11T19:05:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Stephen Schott Stadium",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/San_Francisco_Dons.png?width=80&height=80&mode=max",
+   "abbr": "SF"
+  },
+  {
+   "id": "11487",
+   "sport": "Baseball",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Stanford",
+   "start": "2027-04-15T01:05:00+00:00",
+   "allDay": false,
+   "location": "Stanford, Calif.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/Stanford_Updated_Logo.png?width=80&height=80&mode=max",
+   "abbr": "STAN"
+  },
+  {
+   "id": "11488",
+   "sport": "Baseball",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "San Diego",
+   "start": "2027-04-17T01:05:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Stephen Schott Stadium",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/San_Diego.png?width=80&height=80&mode=max",
+   "abbr": "USD"
+  },
+  {
+   "id": "11489",
+   "sport": "Baseball",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "San Diego",
+   "start": "2027-04-17T20:05:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Stephen Schott Stadium",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/San_Diego.png?width=80&height=80&mode=max",
+   "abbr": "USD"
+  },
+  {
+   "id": "11490",
+   "sport": "Baseball",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "San Diego",
+   "start": "2027-04-18T19:05:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Stephen Schott Stadium",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/San_Diego.png?width=80&height=80&mode=max",
+   "abbr": "USD"
+  },
+  {
+   "id": "11491",
+   "sport": "Baseball",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Saint Mary's",
+   "start": "2027-04-24T00:35:00+00:00",
+   "allDay": false,
+   "location": "Moraga, Calif.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/St_Mary_CA.png?width=80&height=80&mode=max",
+   "abbr": "SMC"
+  },
+  {
+   "id": "11492",
+   "sport": "Baseball",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Saint Mary's",
+   "start": "2027-04-24T23:35:00+00:00",
+   "allDay": false,
+   "location": "Moraga, Calif.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/St_Mary_CA.png?width=80&height=80&mode=max",
+   "abbr": "SMC"
+  },
+  {
+   "id": "11493",
+   "sport": "Baseball",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Saint Mary's",
+   "start": "2027-04-25T19:05:00+00:00",
+   "allDay": false,
+   "location": "Moraga, Calif.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/St_Mary_CA.png?width=80&height=80&mode=max",
+   "abbr": "SMC"
+  },
+  {
+   "id": "11494",
+   "sport": "Baseball",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Cal Poly",
+   "start": "2027-04-29T00:05:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Stephen Schott Stadium",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/CP-Mark_NEW.png?width=80&height=80&mode=max",
+   "abbr": "CP"
+  },
+  {
+   "id": "11495",
+   "sport": "Baseball",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Wake Forest",
+   "start": "2027-04-30T22:00:00+00:00",
+   "allDay": false,
+   "location": "Winston-Salem, N.C.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/WakeForest100419.png?width=80&height=80&mode=max",
+   "abbr": "WAKE"
+  },
+  {
+   "id": "11496",
+   "sport": "Baseball",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Wake Forest",
+   "start": "2027-05-01T22:00:00+00:00",
+   "allDay": false,
+   "location": "Winston-Salem, N.C.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/WakeForest100419.png?width=80&height=80&mode=max",
+   "abbr": "WAKE"
+  },
+  {
+   "id": "11497",
+   "sport": "Baseball",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Wake Forest",
+   "start": "2027-05-02T17:00:00+00:00",
+   "allDay": false,
+   "location": "Winston-Salem, N.C.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/WakeForest100419.png?width=80&height=80&mode=max",
+   "abbr": "WAKE"
+  },
+  {
+   "id": "11498",
+   "sport": "Baseball",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Cal Poly",
+   "start": "2027-05-05T23:00:00+00:00",
+   "allDay": false,
+   "location": "San Luis Obispo, Calif.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/CP-Mark_NEW.png?width=80&height=80&mode=max",
+   "abbr": "CP"
+  },
+  {
+   "id": "11499",
+   "sport": "Baseball",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Pepperdine",
+   "start": "2027-05-07T22:00:00+00:00",
+   "allDay": false,
+   "location": "Malibu, Calif.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/pepperdine_logo.png?width=80&height=80&mode=max",
+   "abbr": "PEPP"
+  },
+  {
+   "id": "11500",
+   "sport": "Baseball",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Pepperdine",
+   "start": "2027-05-08T21:00:00+00:00",
+   "allDay": false,
+   "location": "Malibu, Calif.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/pepperdine_logo.png?width=80&height=80&mode=max",
+   "abbr": "PEPP"
+  },
+  {
+   "id": "11501",
+   "sport": "Baseball",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Pepperdine",
+   "start": "2027-05-09T19:00:00+00:00",
+   "allDay": false,
+   "location": "Malibu, Calif.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/pepperdine_logo.png?width=80&height=80&mode=max",
+   "abbr": "PEPP"
+  },
+  {
+   "id": "11502",
+   "sport": "Baseball",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Seattle",
+   "start": "2027-05-15T01:05:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Stephen Schott Stadium",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/Seattle_U.png?width=80&height=80&mode=max",
+   "abbr": "SEA"
+  },
+  {
+   "id": "11503",
+   "sport": "Baseball",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Seattle",
+   "start": "2027-05-15T20:05:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Stephen Schott Stadium",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/Seattle_U.png?width=80&height=80&mode=max",
+   "abbr": "SEA"
+  },
+  {
+   "id": "11504",
+   "sport": "Baseball",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Seattle",
+   "start": "2027-05-16T19:05:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Stephen Schott Stadium",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/Seattle_U.png?width=80&height=80&mode=max",
+   "abbr": "SEA"
+  },
+  {
+   "id": "11505",
+   "sport": "Baseball",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "LMU",
+   "start": "2027-05-21T01:00:00+00:00",
+   "allDay": false,
+   "location": "Los Angeles",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/LMU_LogoUpdated.png?width=80&height=80&mode=max",
+   "abbr": "LMU"
+  },
+  {
+   "id": "11506",
+   "sport": "Baseball",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "LMU",
+   "start": "2027-05-22T01:00:00+00:00",
+   "allDay": false,
+   "location": "Los Angeles",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/LMU_LogoUpdated.png?width=80&height=80&mode=max",
+   "abbr": "LMU"
+  },
+  {
+   "id": "11507",
+   "sport": "Baseball",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "LMU",
+   "start": "2027-05-22T19:00:00+00:00",
+   "allDay": false,
+   "location": "Los Angeles",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/LMU_LogoUpdated.png?width=80&height=80&mode=max",
+   "abbr": "LMU"
+  },
+  {
+   "id": "11508",
+   "sport": "Baseball",
+   "home": false,
+   "neutral": true,
+   "meet": false,
+   "opponent": "Play-In Day",
+   "start": "2027-05-26",
+   "allDay": true,
+   "location": "Scottsdale, Ariz.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/WCC_2022.png?width=80&height=80&mode=max"
+  },
+  {
+   "id": "11509",
+   "sport": "Baseball",
+   "home": false,
+   "neutral": true,
+   "meet": false,
+   "opponent": "First Round",
+   "start": "2027-05-27",
+   "allDay": true,
+   "location": "Scottsdale, Ariz.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/WCC_2022.png?width=80&height=80&mode=max"
+  },
+  {
+   "id": "11510",
+   "sport": "Baseball",
+   "home": false,
+   "neutral": true,
+   "meet": false,
+   "opponent": "Semifinals",
+   "start": "2027-05-28",
+   "allDay": true,
+   "location": "Scottsdale, Ariz.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/WCC_2022.png?width=80&height=80&mode=max"
+  },
+  {
+   "id": "11511",
+   "sport": "Baseball",
+   "home": false,
+   "neutral": true,
+   "meet": false,
+   "opponent": "Championship Day",
+   "start": "2027-05-29",
+   "allDay": true,
+   "location": "Scottsdale, Ariz.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/WCC_2022.png?width=80&height=80&mode=max"
   }
  ]
 }
