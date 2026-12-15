@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T15:45:13.389802+00:00",
+ "updated": "2026-12-15T10:20:02.560516+00:00",
  "games": [
   {
    "id": "11159",
@@ -3529,9 +3529,40 @@
    "start": "2026-12-15T02:00:00+00:00",
    "allDay": false,
    "location": "Henderson, Nev.",
-   "result": null,
+   "result": "L 84-86",
    "logo": "https://santaclarabroncos.com/images/logos/mcneese_state_logo.png?width=80&height=80&mode=max",
-   "abbr": "MCN"
+   "boxscore": "https://santaclarabroncos.com/sports/mens-basketball/stats/2026-27/mcneese-state/boxscore/11101",
+   "recap": "https://santaclarabroncos.com/news/2026/12/14/mens-basketball-broncos-nearly-complete-comeback-against-mcneese.aspx",
+   "abbr": "MCN",
+   "box": {
+    "v": 2,
+    "cols": [
+     "1",
+     "2",
+     "T"
+    ],
+    "teams": [
+     {
+      "name": "McNeese",
+      "abbr": "McN",
+      "cells": [
+       "54",
+       "32",
+       "86"
+      ]
+     },
+     {
+      "name": "Santa Clara",
+      "abbr": "SCU",
+      "cells": [
+       "44",
+       "40",
+       "84"
+      ]
+     }
+    ],
+    "stats": []
+   }
   },
   {
    "id": "11048",
