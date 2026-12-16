@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T10:20:02.560516+00:00",
+ "updated": "2026-12-16T06:37:28.205746+00:00",
  "games": [
   {
    "id": "11159",
@@ -3731,6 +3731,20 @@
    "abbr": "LMU"
   },
   {
+   "id": "11250",
+   "sport": "Men's Tennis",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "UC Davis",
+   "start": "2027-01-13T21:00:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Degheri Tennis Center",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/UC_DAVIS.png?width=80&height=80&mode=max",
+   "abbr": "UCD"
+  },
+  {
    "id": "11125",
    "sport": "Men's Basketball",
    "home": false,
@@ -3820,6 +3834,20 @@
    "result": null
   },
   {
+   "id": "11195",
+   "sport": "Women's Tennis",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "UC Davis",
+   "start": "2027-01-16T19:00:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Degheri Tennis Center",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/UC_DAVIS.png?width=80&height=80&mode=max",
+   "abbr": "UCD"
+  },
+  {
    "id": "11347",
    "sport": "Women's Water Polo",
    "home": false,
@@ -3861,6 +3889,20 @@
    "abbr": "LMU"
   },
   {
+   "id": "11196",
+   "sport": "Women's Tennis",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Cal Poly",
+   "start": "2027-01-17T19:00:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Degheri Tennis Center",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/CP-Mark_NEW.png?width=80&height=80&mode=max",
+   "abbr": "CP"
+  },
+  {
    "id": "11127",
    "sport": "Men's Basketball",
    "home": true,
@@ -3887,6 +3929,34 @@
    "result": null,
    "logo": "https://santaclarabroncos.com/images/logos/Denver_2022.png?width=80&height=80&mode=max",
    "abbr": "DEN"
+  },
+  {
+   "id": "11251",
+   "sport": "Men's Tennis",
+   "home": false,
+   "neutral": true,
+   "meet": false,
+   "opponent": "California",
+   "start": "2027-01-23T17:30:00+00:00",
+   "allDay": false,
+   "location": "Tucson, Ariz.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/cal_logo.png?width=80&height=80&mode=max",
+   "abbr": "CAL"
+  },
+  {
+   "id": "11197",
+   "sport": "Women's Tennis",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "UC Riverside",
+   "start": "2027-01-23T19:00:00+00:00",
+   "allDay": false,
+   "location": "Riverside, Calif.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/UCRLogo2023.png?width=80&height=80&mode=max",
+   "abbr": "UCR"
   },
   {
    "id": "11349",
@@ -3928,6 +3998,18 @@
    "abbr": "PAC"
   },
   {
+   "id": "11252",
+   "sport": "Men's Tennis",
+   "home": false,
+   "neutral": true,
+   "meet": false,
+   "opponent": "Arizona/Utah State",
+   "start": "2027-01-24",
+   "allDay": true,
+   "location": "Tucson, Ariz.",
+   "result": null
+  },
+  {
    "id": "11128",
    "sport": "Men's Basketball",
    "home": true,
@@ -3953,6 +4035,20 @@
    "location": "San Jose, Calif.",
    "result": null,
    "abbr": "UCSB"
+  },
+  {
+   "id": "11198",
+   "sport": "Women's Tennis",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "CSUN",
+   "start": "2027-01-24T19:00:00+00:00",
+   "allDay": false,
+   "location": "Northridge, Calif.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/CSUN_2023.png?width=80&height=80&mode=max",
+   "abbr": "CSUN"
   },
   {
    "id": "11352",
@@ -4008,6 +4104,20 @@
    "abbr": "USD"
   },
   {
+   "id": "11253",
+   "sport": "Men's Tennis",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "UTSA",
+   "start": "2027-01-30T18:00:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Degheri Tennis Center",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/UTSARowdy.png?width=80&height=80&mode=max",
+   "abbr": "UTSA"
+  },
+  {
    "id": "11353",
    "sport": "Women's Water Polo",
    "home": false,
@@ -4034,6 +4144,20 @@
    "abbr": "PEPP"
   },
   {
+   "id": "11254",
+   "sport": "Men's Tennis",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Sacramento State",
+   "start": "2027-01-30T22:30:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Degheri Tennis Center",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/Sac-State.png?width=80&height=80&mode=max",
+   "abbr": "SAC"
+  },
+  {
    "id": "11130",
    "sport": "Men's Basketball",
    "home": false,
@@ -4046,6 +4170,20 @@
    "result": null,
    "logo": "https://santaclarabroncos.com/images/logos/St_Mary_CA.png?width=80&height=80&mode=max",
    "abbr": "SMC"
+  },
+  {
+   "id": "11255",
+   "sport": "Men's Tennis",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Washington",
+   "start": "2027-01-31T19:00:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Degheri Tennis Center",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/Washington_2019.png?width=80&height=80&mode=max",
+   "abbr": "WASH"
   },
   {
    "id": "11354",
@@ -4086,6 +4224,34 @@
    "result": null,
    "logo": "https://santaclarabroncos.com/images/logos/San_Francisco_Dons.png?width=80&height=80&mode=max",
    "abbr": "SF"
+  },
+  {
+   "id": "11199",
+   "sport": "Women's Tennis",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Fresno State",
+   "start": "2027-02-05T23:00:00+00:00",
+   "allDay": false,
+   "location": "Fresno, Calif.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/fresnostate_200x200.png?width=80&height=80&mode=max",
+   "abbr": "FRES"
+  },
+  {
+   "id": "11256",
+   "sport": "Men's Tennis",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Stanford",
+   "start": "2027-02-06T20:00:00+00:00",
+   "allDay": false,
+   "location": "Stanford, Calif.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/Stanford_Updated_Logo.png?width=80&height=80&mode=max",
+   "abbr": "STAN"
   },
   {
    "id": "11348",
@@ -4129,6 +4295,20 @@
    "abbr": "USD"
   },
   {
+   "id": "11257",
+   "sport": "Men's Tennis",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "South Florida",
+   "start": "2027-02-07T19:00:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Degheri Tennis Center",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/South_Florida.png?width=80&height=80&mode=max",
+   "abbr": "USF"
+  },
+  {
    "id": "11133",
    "sport": "Men's Basketball",
    "home": true,
@@ -4170,6 +4350,34 @@
    "abbr": "SEA"
   },
   {
+   "id": "11258",
+   "sport": "Men's Tennis",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "San Diego",
+   "start": "2027-02-12T18:00:00+00:00",
+   "allDay": false,
+   "location": "San Diego",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/San_Diego.png?width=80&height=80&mode=max",
+   "abbr": "USD"
+  },
+  {
+   "id": "11200",
+   "sport": "Women's Tennis",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "San Jose State",
+   "start": "2027-02-12T19:00:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Degheri Tennis Center",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/SJS_SpartanHead-MAIN.png?width=80&height=80&mode=max",
+   "abbr": "SJSU"
+  },
+  {
    "id": "11355",
    "sport": "Women's Water Polo",
    "home": true,
@@ -4181,6 +4389,20 @@
    "location": "Santa Clara, Calif., Sullivan Aquatic Center",
    "result": null,
    "abbr": "CSUN"
+  },
+  {
+   "id": "11259",
+   "sport": "Men's Tennis",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "San Diego State",
+   "start": "2027-02-13T19:00:00+00:00",
+   "allDay": false,
+   "location": "San Diego",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/SDSU.png?width=80&height=80&mode=max",
+   "abbr": "SDSU"
   },
   {
    "id": "11356",
@@ -4303,6 +4525,34 @@
    "abbr": "UCD"
   },
   {
+   "id": "11260",
+   "sport": "Men's Tennis",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "UC Irvine",
+   "start": "2027-02-20T19:00:00+00:00",
+   "allDay": false,
+   "location": "Irvine, Calif.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/UC-Irvine.png?width=80&height=80&mode=max",
+   "abbr": "UCI"
+  },
+  {
+   "id": "11201",
+   "sport": "Women's Tennis",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Cal State Fullerton",
+   "start": "2027-02-20T19:00:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Degheri Tennis Center",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/Fullerton.png?width=80&height=80&mode=max",
+   "abbr": "CSUF"
+  },
+  {
    "id": "11458",
    "sport": "Baseball",
    "home": false,
@@ -4373,6 +4623,20 @@
    "abbr": "UCD"
   },
   {
+   "id": "11261",
+   "sport": "Men's Tennis",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "UC Santa Barbara",
+   "start": "2027-02-21T21:30:00+00:00",
+   "allDay": false,
+   "location": "Santa Barbara, Calif.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/Santa_Barba.png?width=80&height=80&mode=max",
+   "abbr": "UCSB"
+  },
+  {
    "id": "11137",
    "sport": "Men's Basketball",
    "home": false,
@@ -4399,6 +4663,20 @@
    "result": null,
    "logo": "https://santaclarabroncos.com/images/logos/LMU_LogoUpdated.png?width=80&height=80&mode=max",
    "abbr": "LMU"
+  },
+  {
+   "id": "11202",
+   "sport": "Women's Tennis",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "UC San Diego",
+   "start": "2027-02-26T19:00:00+00:00",
+   "allDay": false,
+   "location": "La Jolla, Calif.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/UC-San-Diego.png?width=80&height=80&mode=max",
+   "abbr": "UCSD"
   },
   {
    "id": "11360",
@@ -4470,6 +4748,20 @@
    "abbr": "CAL"
   },
   {
+   "id": "11262",
+   "sport": "Men's Tennis",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Oregon",
+   "start": "2027-02-28T19:00:00+00:00",
+   "allDay": false,
+   "location": "Eugene, Ore.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/oregon.png?width=80&height=80&mode=max",
+   "abbr": "ORE"
+  },
+  {
    "id": "11361",
    "sport": "Women's Water Polo",
    "home": false,
@@ -4509,6 +4801,20 @@
    "result": null,
    "logo": "https://santaclarabroncos.com/images/logos/cal_logo.png?width=80&height=80&mode=max",
    "abbr": "CAL"
+  },
+  {
+   "id": "11203",
+   "sport": "Women's Tennis",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Saint Mary's",
+   "start": "2027-03-04T19:00:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Degheri Tennis Center",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/St_Mary_CA.png?width=80&height=80&mode=max",
+   "abbr": "SMC"
   },
   {
    "id": "11139",
@@ -4576,6 +4882,20 @@
    "result": null
   },
   {
+   "id": "11204",
+   "sport": "Women's Tennis",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Utah State",
+   "start": "2027-03-06T19:00:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Degheri Tennis Center",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/Utah-State.png?width=80&height=80&mode=max",
+   "abbr": "USU"
+  },
+  {
    "id": "11466",
    "sport": "Baseball",
    "home": false,
@@ -4614,6 +4934,20 @@
    "result": null,
    "logo": "https://santaclarabroncos.com/images/logos/Arkansas.png?width=80&height=80&mode=max",
    "abbr": "ARK"
+  },
+  {
+   "id": "11263",
+   "sport": "Men's Tennis",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Cal Poly",
+   "start": "2027-03-07T21:00:00+00:00",
+   "allDay": false,
+   "location": "San Luis Obispo, Calif.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/CP-Mark_NEW.png?width=80&height=80&mode=max",
+   "abbr": "CP"
   },
   {
    "id": "11468",
@@ -4657,6 +4991,20 @@
    "abbr": "UVU"
   },
   {
+   "id": "11264",
+   "sport": "Men's Tennis",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "BYU",
+   "start": "2027-03-13T18:00:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Degheri Tennis Center",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/BYU_logo.png?width=80&height=80&mode=max",
+   "abbr": "BYU"
+  },
+  {
    "id": "11470",
    "sport": "Baseball",
    "home": true,
@@ -4669,6 +5017,34 @@
    "result": null,
    "logo": "https://santaclarabroncos.com/images/logos/wolverine_green.png?width=80&height=80&mode=max",
    "abbr": "UVU"
+  },
+  {
+   "id": "11265",
+   "sport": "Men's Tennis",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Creighton",
+   "start": "2027-03-13T23:00:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Degheri Tennis Center",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/creighton_logo.png?width=80&height=80&mode=max",
+   "abbr": "CREI"
+  },
+  {
+   "id": "11205",
+   "sport": "Women's Tennis",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Montana State",
+   "start": "2027-03-14T18:00:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Degheri Tennis Center",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/montst.png?width=80&height=80&mode=max",
+   "abbr": "MTST"
   },
   {
    "id": "11471",
@@ -4712,6 +5088,20 @@
    "abbr": "HAW"
   },
   {
+   "id": "11206",
+   "sport": "Women's Tennis",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Idaho",
+   "start": "2027-03-17T18:00:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Degheri Tennis Center",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/Idaho_200x200.png?width=80&height=80&mode=max",
+   "abbr": "IDHO"
+  },
+  {
    "id": "11473",
    "sport": "Baseball",
    "home": false,
@@ -4738,6 +5128,20 @@
    "result": null,
    "logo": "https://santaclarabroncos.com/images/logos/oregon.png?width=80&height=80&mode=max",
    "abbr": "ORE"
+  },
+  {
+   "id": "11207",
+   "sport": "Women's Tennis",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Arkansas State",
+   "start": "2027-03-20T18:00:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Degheri Tennis Center",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/ArkansasState.png?width=80&height=80&mode=max",
+   "abbr": "ARST"
   },
   {
    "id": "11368",
@@ -4780,6 +5184,48 @@
    "abbr": "ORE"
   },
   {
+   "id": "11266",
+   "sport": "Men's Tennis",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "UNLV",
+   "start": "2027-03-24T18:00:00+00:00",
+   "allDay": false,
+   "location": "Las Vegas",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/UNLV_letters.png?width=80&height=80&mode=max",
+   "abbr": "UNLV"
+  },
+  {
+   "id": "11208",
+   "sport": "Women's Tennis",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Marquette",
+   "start": "2027-03-24T18:00:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Degheri Tennis Center",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/Marquette_.png?width=80&height=80&mode=max",
+   "abbr": "MARQ"
+  },
+  {
+   "id": "11209",
+   "sport": "Women's Tennis",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Pepperdine",
+   "start": "2027-03-26",
+   "allDay": true,
+   "location": "Malibu, Calif.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/pepperdine_logo.png?width=80&height=80&mode=max",
+   "abbr": "PEPP"
+  },
+  {
    "id": "11477",
    "sport": "Baseball",
    "home": true,
@@ -4805,6 +5251,20 @@
    "location": "Santa Clara, Calif., Sullivan Aquatic Center",
    "result": null,
    "abbr": "SJSU"
+  },
+  {
+   "id": "11210",
+   "sport": "Women's Tennis",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "San Diego",
+   "start": "2027-03-27",
+   "allDay": true,
+   "location": "San Diego",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/San_Diego.png?width=80&height=80&mode=max",
+   "abbr": "USD"
   },
   {
    "id": "11478",
@@ -4875,6 +5335,20 @@
    "abbr": "PORT"
   },
   {
+   "id": "11211",
+   "sport": "Women's Tennis",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Seattle U",
+   "start": "2027-04-03T18:00:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Degheri Tennis Center",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/Seattle_U.png?width=80&height=80&mode=max",
+   "abbr": "SEA"
+  },
+  {
    "id": "11371",
    "sport": "Women's Water Polo",
    "home": false,
@@ -4886,6 +5360,20 @@
    "location": "Los Angeles",
    "result": null,
    "abbr": "LMU"
+  },
+  {
+   "id": "11267",
+   "sport": "Men's Tennis",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Saint Mary's",
+   "start": "2027-04-03T20:00:00+00:00",
+   "allDay": false,
+   "location": "Moraga, Calif.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/St_Mary_CA.png?width=80&height=80&mode=max",
+   "abbr": "SMC"
   },
   {
    "id": "11482",
@@ -4900,6 +5388,34 @@
    "result": null,
    "logo": "https://santaclarabroncos.com/images/logos/PortlandUpdatedLogo2022.png?width=80&height=80&mode=max",
    "abbr": "PORT"
+  },
+  {
+   "id": "11212",
+   "sport": "Women's Tennis",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Portland",
+   "start": "2027-04-04T18:00:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Degheri Tennis Center",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/PortlandUpdatedLogo2022.png?width=80&height=80&mode=max",
+   "abbr": "PORT"
+  },
+  {
+   "id": "11268",
+   "sport": "Men's Tennis",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Pacific",
+   "start": "2027-04-04T19:00:00+00:00",
+   "allDay": false,
+   "location": "Stockton, Calif.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/tiger_2hunnitby2hunnit.png?width=80&height=80&mode=max",
+   "abbr": "PAC"
   },
   {
    "id": "11483",
@@ -4926,6 +5442,34 @@
    "allDay": true,
    "location": "San Diego",
    "result": null
+  },
+  {
+   "id": "11269",
+   "sport": "Men's Tennis",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Denver",
+   "start": "2027-04-09T18:00:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Degheri Tennis Center",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/Denver_2022.png?width=80&height=80&mode=max",
+   "abbr": "DEN"
+  },
+  {
+   "id": "11213",
+   "sport": "Women's Tennis",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Denver",
+   "start": "2027-04-10",
+   "allDay": true,
+   "location": "Denver",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/Denver_2022.png?width=80&height=80&mode=max",
+   "abbr": "DEN"
   },
   {
    "id": "11373",
@@ -4980,6 +5524,20 @@
    "result": null
   },
   {
+   "id": "11270",
+   "sport": "Men's Tennis",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Portland",
+   "start": "2027-04-11T18:00:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Degheri Tennis Center",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/PortlandUpdatedLogo2022.png?width=80&height=80&mode=max",
+   "abbr": "PORT"
+  },
+  {
    "id": "11486",
    "sport": "Baseball",
    "home": true,
@@ -4994,6 +5552,19 @@
    "abbr": "SF"
   },
   {
+   "id": "11305",
+   "sport": "Men's Tennis",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Menlo College",
+   "start": "2027-04-11T22:30:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Degheri Tennis Center",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/menlo.png?width=80&height=80&mode=max"
+  },
+  {
    "id": "11487",
    "sport": "Baseball",
    "home": false,
@@ -5006,6 +5577,34 @@
    "result": null,
    "logo": "https://santaclarabroncos.com/images/logos/Stanford_Updated_Logo.png?width=80&height=80&mode=max",
    "abbr": "STAN"
+  },
+  {
+   "id": "11214",
+   "sport": "Women's Tennis",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Pacific",
+   "start": "2027-04-16T18:00:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Degheri Tennis Center",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/tiger_2hunnitby2hunnit.png?width=80&height=80&mode=max",
+   "abbr": "PAC"
+  },
+  {
+   "id": "11271",
+   "sport": "Men's Tennis",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "LMU",
+   "start": "2027-04-16T19:00:00+00:00",
+   "allDay": false,
+   "location": "Los Angeles",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/LMU_LogoUpdated.png?width=80&height=80&mode=max",
+   "abbr": "LMU"
   },
   {
    "id": "11488",
@@ -5036,6 +5635,34 @@
    "abbr": "USD"
   },
   {
+   "id": "11272",
+   "sport": "Men's Tennis",
+   "home": true,
+   "neutral": false,
+   "meet": false,
+   "opponent": "Pepperdine",
+   "start": "2027-04-18T18:00:00+00:00",
+   "allDay": false,
+   "location": "Santa Clara, Calif., Degheri Tennis Center",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/pepperdine_logo.png?width=80&height=80&mode=max",
+   "abbr": "PEPP"
+  },
+  {
+   "id": "11215",
+   "sport": "Women's Tennis",
+   "home": false,
+   "neutral": false,
+   "meet": false,
+   "opponent": "LMU",
+   "start": "2027-04-18T18:00:00+00:00",
+   "allDay": false,
+   "location": "Los Angeles",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/LMU_LogoUpdated.png?width=80&height=80&mode=max",
+   "abbr": "LMU"
+  },
+  {
    "id": "11490",
    "sport": "Baseball",
    "home": true,
@@ -5050,6 +5677,71 @@
    "abbr": "USD"
   },
   {
+   "id": "11273",
+   "sport": "Men's Tennis",
+   "home": false,
+   "neutral": true,
+   "meet": false,
+   "opponent": "WCC Championship Tournament",
+   "start": "2027-04-22",
+   "allDay": true,
+   "location": "Ojai, Calif.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/WCC_2022.png?width=80&height=80&mode=max"
+  },
+  {
+   "id": "11219",
+   "sport": "Women's Tennis",
+   "home": false,
+   "neutral": true,
+   "meet": false,
+   "opponent": "WCC Championship Tournament",
+   "start": "2027-04-22T16:00:00+00:00",
+   "allDay": false,
+   "location": "Ojai, Calif.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/WCC_2022.png?width=80&height=80&mode=max"
+  },
+  {
+   "id": "11274",
+   "sport": "Men's Tennis",
+   "home": false,
+   "neutral": true,
+   "meet": false,
+   "opponent": "WCC Championship Tournament",
+   "start": "2027-04-23",
+   "allDay": true,
+   "location": "Ojai, Calif.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/WCC_2022.png?width=80&height=80&mode=max"
+  },
+  {
+   "id": "11220",
+   "sport": "Women's Tennis",
+   "home": false,
+   "neutral": true,
+   "meet": false,
+   "opponent": "WCC Championship Tournament",
+   "start": "2027-04-23T16:00:00+00:00",
+   "allDay": false,
+   "location": "Ojai, Calif.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/WCC_2022.png?width=80&height=80&mode=max"
+  },
+  {
+   "id": "11275",
+   "sport": "Men's Tennis",
+   "home": false,
+   "neutral": true,
+   "meet": false,
+   "opponent": "WCC Championship Tournament",
+   "start": "2027-04-24",
+   "allDay": true,
+   "location": "Ojai, Calif.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/WCC_2022.png?width=80&height=80&mode=max"
+  },
+  {
    "id": "11491",
    "sport": "Baseball",
    "home": false,
@@ -5062,6 +5754,19 @@
    "result": null,
    "logo": "https://santaclarabroncos.com/images/logos/St_Mary_CA.png?width=80&height=80&mode=max",
    "abbr": "SMC"
+  },
+  {
+   "id": "11221",
+   "sport": "Women's Tennis",
+   "home": false,
+   "neutral": true,
+   "meet": false,
+   "opponent": "WCC Championship Tournament",
+   "start": "2027-04-24T16:00:00+00:00",
+   "allDay": false,
+   "location": "Ojai, Calif.",
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/WCC_2022.png?width=80&height=80&mode=max"
   },
   {
    "id": "11492",
