@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T18:30:30.972996+00:00",
+ "updated": "2026-12-18T09:43:38.981654+00:00",
  "games": [
   {
    "id": "11159",
@@ -3574,9 +3574,46 @@
    "start": "2026-12-18T03:00:00+00:00",
    "allDay": false,
    "location": "Seattle",
-   "result": null,
+   "result": "L 47-96",
    "logo": "https://santaclarabroncos.com/images/logos/Washington_2019.png?width=80&height=80&mode=max",
-   "abbr": "WASH"
+   "boxscore": "https://santaclarabroncos.com/sports/womens-basketball/stats/2026-27/washington/boxscore/11048",
+   "recap": "https://santaclarabroncos.com/news/2026/12/17/womens-basketball-falls-at-no-15-washington.aspx",
+   "abbr": "WASH",
+   "box": {
+    "v": 2,
+    "cols": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "T"
+    ],
+    "teams": [
+     {
+      "name": "Santa Clara",
+      "abbr": "SCU",
+      "cells": [
+       "8",
+       "15",
+       "12",
+       "12",
+       "47"
+      ]
+     },
+     {
+      "name": "Washington",
+      "abbr": "UW",
+      "cells": [
+       "30",
+       "27",
+       "27",
+       "12",
+       "96"
+      ]
+     }
+    ],
+    "stats": []
+   }
   },
   {
    "id": "11049",
