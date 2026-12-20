@@ -89,18 +89,74 @@ function placeDesc(parentElement, descriptionElement, descriptionText) {
     parentElement.style.display = "block";
 }
 
-function placeImage(elem, image, category, start, title) {
-    // KSCU Autoplay (no DJ in the studio) gets its own cover: a pup asleep on the decks
-    const autoplay = /autoplay/i.test(title || "");
-    elem.src = autoplay ? "/genres/autoplay-nap.svg" : "/genres/Other.svg";
-    elem.alt = autoplay ? "A puppy asleep on a spinning record" : "";
+// Cover drawings: each card has its own. Live now is the microphone, on air; Next up is an alarm clock, ticking
+// and ringing now and then. KSCU Autoplay (no DJ in the studio) gets the pup asleep on the decks instead.
+const LIVE_COVER = { src: "/genres/ink-mic.svg", alt: "A microphone on air" };
+const NEXT_COVER = { src: "/genres/ink-clock.svg", alt: "An alarm clock ticking" };
+const NAP = { src: "/genres/autoplay-nap.svg", alt: "A puppy asleep on a spinning record" };
+const isAutoplay = title => /autoplay/i.test(title || "");
+const coverFor = (title, card) => isAutoplay(title) ? NAP : card;
+
+// Show times, in the listener's own time zone: a little "today" / "tomorrow" sticker, then "9am → 1pm".
+// The API's timeslot text varies ("9:00AM-1:00PM(cohost)", "1:00-4:00PM"), so this works from start_time/end_time:
+// minutes after midnight, Pacific. The sticker goes by the listener's calendar: a show starting after their midnight
+// is "tomorrow". Live now always says "today": it's on right now.
+const DAYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
+function pacificNow() {
+    const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", hourCycle: "h23",
+        year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", weekday: "long" })
+        .formatToParts(new Date()).map(p => [p.type, p.value]));
+    const asUTC = Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour, +parts.minute);
+    return { day: DAYS.indexOf(parts.weekday.toLowerCase()), mins: +parts.hour * 60 + +parts.minute,
+             offset: Math.round((asUTC - Date.now()) / 60000), y: +parts.year, m: +parts.month - 1, d: +parts.day };
+}
+function fmtClock(date) {
+    const h = date.getHours(), m = date.getMinutes();
+    return `${h % 12 || 12}${m ? ":" + String(m).padStart(2, "0") : ""}${h < 12 ? "am" : "pm"}`;
+}
+function showWhen(show, onAir) {
+    const start = show && show.start_time, end = show && show.end_time;
+    if (typeof start !== "number" || typeof end !== "number") return null;
+    const now = pacificNow();
+    let ahead = 0;
+    if (onAir) {
+        if (start > now.mins) ahead = -1;            // on air past Pacific midnight: it started yesterday
+    } else {
+        const day = DAYS.indexOf(String(show.day || "").toLowerCase());
+        ahead = day < 0 ? 0 : (day - now.day + 7) % 7;
+        if (ahead === 0 && start < now.mins) ahead = 7;
+    }
+    // the Pacific wall-clock time, shifted into the listener's zone
+    const at = mins => new Date(Date.UTC(now.y, now.m, now.d + ahead, 0, mins) - now.offset * 60000);
+    const from = at(start), to = at(end <= start ? end + 1440 : end);
+    const t = new Date();
+    const dayDiff = Math.round((new Date(from.getFullYear(), from.getMonth(), from.getDate()) - new Date(t.getFullYear(), t.getMonth(), t.getDate())) / 864e5);
+    const label = onAir || dayDiff <= 0 ? "today" : dayDiff === 1 ? "tomorrow" : from.toLocaleDateString("en-US", { weekday: "long" }).toLowerCase();
+    return { label, from: fmtClock(from), to: fmtClock(to) };
+}
+function placeTime(elem, show, onAir) {
+    const when = showWhen(show, onAir);
+    elem.replaceChildren();
+    if (!when) { elem.textContent = (show && typeof show.start_time === "string") ? show.start_time : ""; return; }   // e.g. Autoplay's "At This Hour!?"
+    const row = document.createElement("span"), pill = document.createElement("span"), time = document.createElement("span");
+    row.className = "when"; pill.className = "when-day"; time.className = "when-time";
+    pill.textContent = when.label;
+    time.textContent = `${when.from} → ${when.to}`;
+    row.append(pill, time);
+    elem.append(row);
+}
+
+function placeImage(elem, cover) {
+    const autoplay = cover === NAP;
+    elem.src = cover.src;
+    elem.alt = cover.alt;
 
     elem.style.objectFit = "contain";
-    elem.style.padding = autoplay ? "6%" : "15%";
-    elem.style.width = elem.style.height = autoplay ? "100%" : "";   // fill the square; the drawing is wider than tall
+    elem.style.padding = autoplay ? "6%" : "10%";
+    elem.style.width = elem.style.height = "100%";   // fill the square
 
     elem.onerror = function() {
-        console.error("Could not find the SVG at /static/genres/Other.svg");
+        console.error("Could not load the cover drawing", cover.src);
         elem.style.backgroundColor = "#222"; 
         elem.onerror = null; 
     };
@@ -165,42 +221,27 @@ if (!data) {
     rightHeader.innerHTML = "NEXT UP ON KSCU";
     
     const current = data; 
-    let displayTime = "";
-    const start = current['start_time'];
-    if (current["timeslot"]) {
-        displayTime = current["timeslot"];
-    }
-    else if (start) {
-        displayTime = start
-        current['day'] = ""
-    }
-
     const next = nextData
-    let nextDisplayTime = "";
-    if (next["timeslot"]) {
-        nextDisplayTime = next["timeslot"];
-    } else if (next["start_time"]) {
-        nextDisplayTime = next["start_time"];
-    }
+    const currentTitle = current.title || current.show_title;
 
     //Current show
     document.getElementById("left-show").textContent = current.title || current.show_title || "Unknown Show";
     document.getElementById("left-dj").innerHTML = DOMPurify.sanitize(`with ${current['dj_name']}`, { ALLOWED_TAGS: ['i'] });
-    document.getElementById("left-time").textContent = `${current['day']} ${displayTime}`.trim();
+    placeTime(document.getElementById("left-time"), current, true);
     document.getElementById("left-genre").textContent = current.category;
     
     placeDesc(document.getElementById("left-description-div"), document.getElementById("left-description"), current.description);
-    placeImage(document.getElementById("left-image"), current.image || current["show-0"]?.image, current.category, current.start, current.title || current.show_title);
+    placeImage(document.getElementById("left-image"), coverFor(currentTitle, LIVE_COVER));
 
     //Next show
     document.getElementById("right-show").textContent = next["show_title"];
     document.getElementById("right-dj").innerHTML = DOMPurify.sanitize(`with ${next['dj_name']}`, { ALLOWED_TAGS: ['i'] });
-    document.getElementById("right-time").textContent = `${next['day'] || ""} ${nextDisplayTime}`.trim();
+    placeTime(document.getElementById("right-time"), next, false);
     //document.getElementById("right-time").innerHTML = 'STUDENT SHOWS RETURN <br>MARCH 30TH!';
     document.getElementById("right-genre").textContent = next.category;
     
     placeDesc(document.getElementById("right-description-div"), document.getElementById("right-description"), next.description);
-    placeImage(document.getElementById("right-image"), next.image, next.category, next.start, next.show_title);
+    placeImage(document.getElementById("right-image"), coverFor(next.show_title, NEXT_COVER));
 
     const target = document.getElementById("show_title");
     if (target) {

@@ -178,6 +178,13 @@
         text-decoration-style: solid;
     }
 
+    /* show times: a little tilted "today" / "tomorrow" sticker, then "9am → 1pm" */
+    .when { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 9px; text-transform: none;
+            font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+    .when-day { display: inline-block; padding: 0 9px; border: 1.5px solid #111827; border-radius: 999px; background: #fff9ef;
+                font-size: 13px; font-weight: 700; line-height: 20px; transform: rotate(-3deg); }
+    .when-time { font-size: 15px; font-weight: 600; white-space: nowrap; }
+
     /* the listener count box: hidden until the station sends a count */
     div:has(> #view-count:empty) { display: none; }
 

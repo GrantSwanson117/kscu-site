@@ -8,3 +8,9 @@ HUGO_VERSION = "0.124.1"
 [dev]
 framework = "hugo"
 publish = "public"
+
+# The Shows page is archived for now; send old links to the Schedule
+[[redirects]]
+from = "/shows/*"
+to = "/schedule/"
+status = 302
