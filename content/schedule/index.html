@@ -158,7 +158,11 @@ showTableOfContents = true
 @media (prefers-reduced-motion: reduce) { .time-line, .time-line::before, .now-tag { animation: none; } }
 
 </style>
-<button type="button" id="recent-open" class="not-prose"><span class="rp-eq" aria-hidden="true"><i></i><i></i><i></i></span>RECENTLY PLAYED</button>
+<nav class="sched-links not-prose" aria-label="More from the schedule">
+    <button type="button" id="recent-open"><span class="rp-eq" aria-hidden="true"><i></i><i></i><i></i></span>RECENTLY PLAYED</button>
+    <a class="sched-link" href="/playlists/">SONG HISTORY <span aria-hidden="true">→</span></a>
+    <a class="sched-link" href="/shows/">ALL SHOWS <span aria-hidden="true">→</span></a>
+</nav>
 
 <dialog id="recent-dialog" class="not-prose" aria-labelledby="recent-title">
     <div class="rp-box">
@@ -276,6 +280,13 @@ showTableOfContents = true
     #recent-open { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 7px 12px; min-height: 40px; border: 1px solid var(--ink);
         background: transparent; color: var(--ink); font: 700 14px var(--sans); cursor: pointer; transition: background-color .15s, color .15s; }
     #recent-open:hover, #recent-open:focus-visible { background: var(--ink); color: var(--paper); outline: none; }
+    /* Recently played, Song history and All shows sit in one row of matching buttons */
+    .sched-links { --ink: rgb(17, 24, 39); --paper: rgb(237, 232, 224); display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+    .sched-links #recent-open { margin: 0; }
+    .sched-link { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; min-height: 40px; border: 1px solid var(--ink);
+        color: var(--ink); font: 700 14px ui-sans-serif, system-ui, -apple-system, "segoe ui", Roboto, "helvetica neue", Arial, sans-serif;
+        text-decoration: none; transition: background-color .15s, color .15s; }
+    .sched-link:hover, .sched-link:focus-visible { background: var(--ink); color: var(--paper); outline: none; }
     .rp-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 11px; }
     .rp-eq i { width: 3px; background: currentColor; transform-origin: bottom; animation: songs-eq 1s ease-in-out infinite alternate; }
     .rp-eq i:nth-child(1) { height: 60%; } .rp-eq i:nth-child(2) { height: 100%; animation-delay: -.4s; } .rp-eq i:nth-child(3) { height: 40%; animation-delay: -.7s; }
