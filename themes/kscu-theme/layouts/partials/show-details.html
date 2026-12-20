@@ -178,6 +178,16 @@
         text-decoration-style: solid;
     }
 
+    /* the listener count box: hidden until the station sends a count */
+    div:has(> #view-count:empty) { display: none; }
+
+    /* Live now / Next up cards: keep long show and DJ names off the picture's border */
+    #row-incl-image > .grow, #right-row-incl-image > .grow { min-width: 0; }
+    #left-show, #left-dj, #left-time, #left-genre, #right-show, #right-dj, #right-time, #right-genre {
+        margin-right: 0.5rem;
+        overflow-wrap: anywhere;
+    }
+
     #show-details-body {
         overflow: hidden !important;
         transition: height 0.3s ease-out !important;

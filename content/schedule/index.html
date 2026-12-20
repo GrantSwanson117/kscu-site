@@ -78,8 +78,9 @@ showTableOfContents = true
     left: 2px;
     right: 2px;
     background: #fff9ef;
-    border-left: 3px solid #e2bc01;
-    border-radius: 3px;
+    border: 1px solid #111827;
+    border-left-width: 3px;
+    border-radius: 0;
     padding: 3px 5px;
     overflow: hidden;
     display: flex;
@@ -91,7 +92,7 @@ showTableOfContents = true
 .schedule-block-title {
     font-size: 10px;
     font-weight: 500;
-    color: #211408;
+    color: #111827;
     line-height: 1.3;
     overflow: hidden;
     display: -webkit-box;
@@ -101,7 +102,7 @@ showTableOfContents = true
 
 .schedule-block-dj {
     font-size: 9px;
-    color: #553415;
+    color: #5f5a53;
     line-height: 1.3;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -109,7 +110,7 @@ showTableOfContents = true
 
 .schedule-block-time {
     font-size: 9px;
-    color: #995d26;
+    color: #5f5a53;
     line-height: 1.3;
 }
 
@@ -174,6 +175,21 @@ showTableOfContents = true
     </div>
 </dialog>
 
+<p class="sched-note not-prose" id="sched-note" hidden></p>
+{{< quarter >}}
+<script>
+    // between quarters, say when the next quarter's shows start (dates: [quarter] in config/_default/params.toml)
+    (() => {
+        const q = window.KSCU_QUARTER, el = document.getElementById("sched-note");
+        if (!q || !/^\d{4}-\d\d-\d\d$/.test(q.starts || "") || !/^\d{4}-\d\d-\d\d$/.test(q.ends || "")) return;
+        const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });   // YYYY-MM-DD, Pacific
+        const day = d => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { timeZone: "UTC", weekday: "long", month: "short", day: "numeric" });
+        if (today < q.starts) el.textContent = `${q.name || "Next quarter's"} shows start ${day(q.starts)}.`;
+        else if (today > q.ends) el.textContent = "This quarter's shows are over. The new schedule is coming soon.";
+        else return;
+        el.hidden = false;
+    })();
+</script>
 <div class="schedule-container">
     <div id="schedule-target"></div>
 </div>
@@ -181,7 +197,8 @@ showTableOfContents = true
 <dialog id="songs-dialog" class="not-prose" aria-labelledby="songs-title">
     <div class="songs-card">
         <div class="songs-head">
-            <div>
+            <span class="songs-ink" id="songs-art" aria-hidden="true"></span>
+            <div class="songs-headtext">
                 <p class="songs-kicker"><span class="songs-eq" aria-hidden="true"><i></i><i></i><i></i></span>KSCU 103.3 FM</p>
                 <h2 id="songs-title"></h2>
                 <p id="songs-sub"></p>
@@ -195,7 +212,7 @@ showTableOfContents = true
 <style>
     /* clickable shows + the songs dialog (static/recentSongs.js) */
     .schedule-block[role="button"] { cursor: pointer; transition: background-color .15s, box-shadow .15s; }
-    .schedule-block[role="button"]:hover, .schedule-block[role="button"]:focus-visible { background: #fff1d0; box-shadow: 2px 2px 0 #211408; outline: none; z-index: 2; }
+    .schedule-block[role="button"]:hover, .schedule-block[role="button"]:focus-visible { background: #ede8e0; box-shadow: 2px 2px 0 #111827; outline: none; z-index: 2; }
     /* the show on air right now (static/recentSongs.js keeps this current, every 30s) */
     .schedule-block.is-live { border-left-color: rgb(191, 81, 77); background: #fff0ea; box-shadow: inset 0 0 0 1px rgba(191, 81, 77, .55); }
     .schedule-live { position: absolute; top: 3px; right: 3px; display: inline-flex; align-items: center; gap: 4px; padding: 2px 5px 2px 4px;
@@ -204,9 +221,9 @@ showTableOfContents = true
     @keyframes songs-blink { 50% { opacity: .25; } }
     .schedule-block.is-live .schedule-block-title { padding-right: 34px; }
 
-    #songs-dialog { padding: 0; border: 2px solid #211408; background: #ede8e0; box-shadow: 6px 6px 0 #211408; width: min(520px, calc(100vw - 24px));
-        max-height: min(84vh, 780px); color: #211408; overflow: auto; overscroll-behavior: contain; }
-    #songs-dialog::backdrop { background: rgba(33, 20, 8, .45); }
+    #songs-dialog { padding: 0; border: 2px solid #111827; background: #ede8e0; box-shadow: 6px 6px 0 #111827; width: min(520px, calc(100vw - 24px));
+        max-height: min(84vh, 780px); color: #111827; overflow: auto; overscroll-behavior: contain; }
+    #songs-dialog::backdrop { background: rgba(17, 24, 39, .45); }
     .songs-card { font-family: 'IBM Plex Mono', monospace; }
     /* the dialog sits inside the article, so undo the article's text styles */
     #songs-dialog h2, #songs-dialog p, #songs-dialog img, #songs-dialog ol, #songs-dialog li { margin: 0; padding: 0; }
@@ -215,52 +232,73 @@ showTableOfContents = true
     #songs-dialog b { font-weight: 700; color: inherit; }
 
     .songs-head { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
-        padding: 16px 16px 14px 18px; background: #211408; color: #fff9ef; }
-    .songs-kicker { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #e2bc01; }
-    #songs-dialog .songs-head h2 { margin-top: 6px; font-size: 22px; line-height: 1.15; font-weight: 700; color: #fff9ef; }
-    #songs-dialog #songs-sub { margin-top: 6px; font-size: 12px; line-height: 1.45; color: #d6c7ad; }
-    #songs-close { width: 40px; height: 40px; flex: none; border: 1px solid #fff9ef; background: transparent; color: #fff9ef; font-size: 15px; cursor: pointer; }
-    #songs-close:hover, #songs-close:focus-visible { background: #fff9ef; color: #211408; outline: none; }
+        padding: 14px 14px 14px 14px; background: #ede8e0; color: #111827; border-bottom: 2px solid #111827; }
+    .songs-kicker { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #5f5a53; }
+    #songs-dialog .songs-head h2 { margin-top: 6px; font-size: 22px; line-height: 1.15; font-weight: 700; color: #111827; }
+    #songs-dialog #songs-sub { margin-top: 6px; font-size: 12px; line-height: 1.45; color: #5f5a53; }
+    #songs-close { width: 40px; height: 40px; flex: none; border: 1px solid #111827; background: transparent; color: #111827; font-size: 15px; cursor: pointer; }
+    #songs-close:hover, #songs-close:focus-visible { background: #111827; color: #ede8e0; outline: none; }
+    .songs-headtext { flex: 1; min-width: 0; padding-top: 4px; }
+    /* the hand-drawn picture: a spinning record, the radio tower or the mic (static/recentSongs.js picks one per show) */
+    .songs-ink { flex: none; width: 76px; height: 76px; margin: -4px 0 -6px -4px; color: #111827; }
+    .songs-ink svg { display: block; width: 100%; height: 100%; overflow: visible; animation: sg-boil .75s steps(1, end) infinite; }
+    .songs-ink path, .songs-ink circle { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    .songs-ink .sg-fill { fill: #111827; }
+    .songs-ink .sg-red { fill: rgb(191, 81, 77); stroke: none; }
+    .songs-ink .sg-hole { fill: #ede8e0; stroke: none; }
+    .songs-ink .sg-paper { fill: #ede8e0; }
+    .songs-ink .sg-groove { stroke: #ede8e0; stroke-width: 1.4; stroke-dasharray: 9 13; }
+    .songs-ink .sg-arm-under { stroke: #ede8e0; stroke-width: 6.5; }
+    .songs-ink .sg-spin { transform-box: fill-box; transform-origin: center; animation: sg-spin 1.6s steps(8, end) infinite; }
+    .songs-ink .sg-wave { opacity: 0; animation: sg-wave 1s steps(1, end) infinite; }
+    .songs-ink .sg-wave:nth-of-type(2) { animation-delay: .25s; }
+    .songs-ink .sg-wave:nth-of-type(3) { animation-delay: .5s; }
+    @keyframes sg-boil { 0% { filter: url(#sg-boil-a); } 33% { filter: url(#sg-boil-b); } 66% { filter: url(#sg-boil-c); } 100% { filter: url(#sg-boil-a); } }
+    @keyframes sg-spin { to { transform: rotate(360deg); } }
+    @keyframes sg-wave { 0% { opacity: 1; } 75% { opacity: 0; } }
+    .songs-foot-link { margin-top: 16px !important; text-align: center; }
+    .songs-more { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; min-height: 40px; border: 1px solid #111827; font-size: 13px; font-weight: 700; }
+    #songs-dialog a.songs-more:hover, #songs-dialog a.songs-more:focus-visible { background: #111827; color: #ede8e0; outline: none; }
     .songs-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 11px; }
-    .songs-eq i { width: 3px; background: #e2bc01; animation: songs-eq 1s ease-in-out infinite alternate; }
+    .songs-eq i { width: 3px; background: currentColor; animation: songs-eq 1s ease-in-out infinite alternate; }
     .songs-eq i:nth-child(1) { height: 60%; } .songs-eq i:nth-child(2) { height: 100%; animation-delay: -.4s; } .songs-eq i:nth-child(3) { height: 40%; animation-delay: -.7s; }
     @keyframes songs-eq { from { transform: scaleY(.35); } to { transform: scaleY(1); } }
     .songs-eq i { transform-origin: bottom; }
 
     #songs-body { padding: 18px 18px 16px; }
-    .songs-callout { display: flex; gap: 10px; margin-bottom: 18px !important; padding: 10px 12px !important; border: 1px dashed #211408; background: #fff9ef;
-        font-size: 12.5px; line-height: 1.5; color: #3a2610; }
-    .songs-callout > i { color: #995d26; margin-top: 3px; }
-    .songs-msg { padding: 24px 0 !important; text-align: center; font-size: 13px; color: #553415; }
+    .songs-callout { display: flex; gap: 10px; margin-bottom: 18px !important; padding: 10px 12px !important; border: 1px dashed #111827; background: #fff9ef;
+        font-size: 12.5px; line-height: 1.5; color: #111827; }
+    .songs-callout > i { color: #5f5a53; margin-top: 3px; }
+    .songs-msg { padding: 24px 0 !important; text-align: center; font-size: 13px; color: #5f5a53; }
 
     .songs-hero { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; align-items: center; margin-bottom: 22px; padding: 12px;
-        background: #fff9ef; border: 1px solid #211408; box-shadow: 4px 4px 0 #211408; transition: transform .1s, box-shadow .1s; }
-    a.songs-hero:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 #211408; }
-    a.songs-hero:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #211408; }
+        background: #fff9ef; border: 1px solid #111827; box-shadow: 4px 4px 0 #111827; transition: transform .1s, box-shadow .1s; }
+    a.songs-hero:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 #111827; }
+    a.songs-hero:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #111827; }
     .songs-hero .songs-art { width: 104px; height: 104px; }
     .songs-hero-text { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
-    .songs-tag { display: inline-flex; align-items: center; gap: 6px; padding: 2px 7px; background: #211408; color: #fff9ef; font-size: 10.5px; font-weight: 700; letter-spacing: .08em; }
+    .songs-tag { display: inline-flex; align-items: center; gap: 6px; padding: 2px 7px; background: #111827; color: #fff9ef; font-size: 10.5px; font-weight: 700; letter-spacing: .08em; }
     .songs-hero .songs-title { font-size: 16px; -webkit-line-clamp: 3; margin-top: 4px; }
     .songs-hero .songs-artist { font-size: 13px; }
     .songs-cta { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 12px; font-weight: 700; border-bottom: 1px solid currentColor; }
-    a.songs-hero:hover .songs-cta { color: #1a7f3c; }
+    a.songs-hero:hover .songs-cta { color: #111827; }
     .songs-live { width: 8px; height: 8px; border-radius: 50%; background: rgb(191, 81, 77); animation: pulse-red 3s infinite; }
 
-    .songs-label { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 6px !important; border-bottom: 2px solid #211408;
+    .songs-label { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 6px !important; border-bottom: 2px solid #111827;
         font-size: 11px; font-weight: 700; letter-spacing: .1em; }
-    .songs-label span { color: #995d26; font-weight: 500; letter-spacing: .04em; }
+    .songs-label span { color: #5f5a53; font-weight: 500; letter-spacing: .04em; }
     .songs-list { list-style: none; }
-    .songs-list li { border-bottom: 1px solid rgba(33, 20, 8, .15); }
+    .songs-list li { border-bottom: 1px solid rgba(17, 24, 39, .15); }
     .songs-row { display: grid; grid-template-columns: 58px 44px minmax(0, 1fr) 16px; gap: 12px; align-items: center; padding: 9px 6px; transition: background-color .12s; }
     a.songs-row:hover, a.songs-row:focus-visible { background: #fff9ef; outline: none; }
-    .songs-time { font-size: 12px; color: #995d26; font-variant-numeric: tabular-nums; }
-    .songs-art { display: block; width: 44px; height: 44px; object-fit: cover; border: 1px solid #211408; background: #d8d0c2; }
+    .songs-time { font-size: 12px; color: #5f5a53; font-variant-numeric: tabular-nums; }
+    .songs-art { display: block; width: 44px; height: 44px; object-fit: cover; border: 1px solid #111827; background: #fff9ef; }
     .songs-what { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
     .songs-title { font-size: 13px; line-height: 1.3; font-weight: 700; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-    .songs-artist { font-size: 12px; line-height: 1.35; color: #553415; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
-    .songs-go { font-size: 14px; color: #211408; opacity: .3; transition: opacity .12s, color .12s; }
-    a.songs-row:hover .songs-go { opacity: 1; color: #1a7f3c; }
-    .songs-foot { margin-top: 14px !important; font-size: 11px; text-align: center; color: #8a7a66; }
+    .songs-artist { font-size: 12px; line-height: 1.35; color: #5f5a53; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+    .songs-go { font-size: 14px; color: #111827; opacity: .3; transition: opacity .12s, color .12s; }
+    a.songs-row:hover .songs-go { opacity: 1; color: #111827; }
+    .songs-foot { margin-top: 14px !important; font-size: 11px; text-align: center; color: #5f5a53; }
 
     @media (max-width: 560px) {
         #songs-dialog { margin: auto 0 0; width: 100vw; max-width: 100vw; max-height: 88vh; border-width: 2px 0 0; box-shadow: none; }
@@ -283,6 +321,8 @@ showTableOfContents = true
     /* Recently played, Song history and All shows sit in one row of matching buttons */
     .sched-links { --ink: rgb(17, 24, 39); --paper: rgb(237, 232, 224); display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
     .sched-links #recent-open { margin: 0; }
+    .sched-note { margin: 0 0 14px; padding: 8px 12px; border: 1px solid rgb(17, 24, 39); background: #fff9ef;
+        font: 600 14px/1.4 'IBM Plex Mono', monospace; color: rgb(17, 24, 39); }
     .sched-link { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; min-height: 40px; border: 1px solid var(--ink);
         color: var(--ink); font: 700 14px ui-sans-serif, system-ui, -apple-system, "segoe ui", Roboto, "helvetica neue", Arial, sans-serif;
         text-decoration: none; transition: background-color .15s, color .15s; }
@@ -375,7 +415,7 @@ showTableOfContents = true
         #recent-dialog .rp-title { font-size: 15px; }
         .rp-by { font-size: 13px; }
     }
-    @media (prefers-reduced-motion: reduce) { .songs-eq i, .songs-live, .schedule-live i { animation: none; } .rp-item, .rp-nowmark { transition: none; } .rp-eq i, .rp-item.is-now > button, .rp-boil path, .rp-buzz, .rp-item.is-now .rp-dot, .rp-nowmark i { animation: none; } .rp-boil path:first-child { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .songs-eq i, .songs-live, .schedule-live i, .songs-ink svg, .songs-ink .sg-spin { animation: none; } .songs-ink .sg-wave { animation: none; opacity: 1; } .rp-item, .rp-nowmark { transition: none; } .rp-eq i, .rp-item.is-now > button, .rp-boil path, .rp-buzz, .rp-item.is-now .rp-dot, .rp-nowmark i { animation: none; } .rp-boil path:first-child { opacity: 1; } }
 </style>
 
 <script src="/loadSchedule.js"></script>

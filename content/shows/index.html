@@ -224,6 +224,7 @@ showTableOfContents = false
   <div id="sh-view" aria-live="polite"></div>
   <p class="sh-foot" id="sh-foot">Times in your time zone. Schedules vary. Next 10 weeks shown.</p>
 </div>
+{{< quarter >}}
 
 <script>
 (() => {
@@ -236,7 +237,8 @@ const DATA = (LOCAL && Q.get("data")) || "https://raw.githubusercontent.com/Gran
 const STATION_TZ = "America/Los_Angeles";
 const HOME_TZ = (LOCAL && Q.get("tz")) || (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || STATION_TZ; } catch (e) { return STATION_TZ; } })();
 const EPISODE_DAYS = 14;          // how far back "recent episodes" looks in the playlist log
-const CAL_WEEKS = 10;             // one quarter: schedules change each term
+const CAL_WEEKS = 10;             // one quarter: schedules change each term (used if the site has no [quarter] set)
+const QUARTER = window.KSCU_QUARTER && /^\d{4}-\d\d-\d\d$/.test(window.KSCU_QUARTER.starts || "") && /^\d{4}-\d\d-\d\d$/.test(window.KSCU_QUARTER.ends || "") ? window.KSCU_QUARTER : null;
 const DAYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
 const BYDAY = ["SU", "MO", "TU", "WE", "TH", "FR", "SA"];
 
@@ -263,6 +265,16 @@ function stationMoment(day, minutes) {
   return new Date(t);
 }
 function addDays(day, n) { const d = new Date(`${day}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+// the quarter (config/_default/params.toml): "before" it starts, "during", "after" it ends, or null if not set
+const qStart = () => stationMoment(QUARTER.starts, 0), qEnd = () => stationMoment(addDays(QUARTER.ends, 1), 0);
+const qPhase = (now = new Date()) => !QUARTER ? null : now < qStart() ? "before" : now >= qEnd() ? "after" : "during";
+const qDay = (day, opts) => new Date(`${day}T12:00:00Z`).toLocaleDateString("en-US", { timeZone: "UTC", ...opts });
+const qBreakLine = () => qPhase() === "before"
+  ? `${esc(QUARTER.name || "Next quarter's")} shows start <b>${esc(qDay(QUARTER.starts, { weekday: "long", month: "short", day: "numeric" }))}</b>.`
+  : "This quarter's shows are over. The new schedule is coming soon.";
+// calendar repeats: until the quarter's last day, or 10 weeks if no quarter is set
+const calRule = () => QUARTER ? `UNTIL=${icsDate(new Date(qEnd() - 1000))}` : `COUNT=${CAL_WEEKS}`;
+if (QUARTER) document.getElementById("sh-foot").textContent = `Times in your time zone. Schedules vary. Shown through ${qDay(QUARTER.ends, { month: "short", day: "numeric" })}.`;
 const clock = (d, tz = HOME_TZ) => d.toLocaleTimeString("en-US", { timeZone: tz, hour: "numeric", minute: "2-digit" }).replace(":00", "").replace(" ", "").toLowerCase();
 const wdShort = (d, tz = HOME_TZ) => d.toLocaleDateString("en-US", { timeZone: tz, weekday: "short" });
 const dateLong = (d, tz = HOME_TZ) => d.toLocaleDateString("en-US", { timeZone: tz, weekday: "long", month: "short", day: "numeric" });
@@ -345,7 +357,9 @@ function showIndex() {
   document.title = "Shows · KSCU 103.3 FM";
   $("sh-title").textContent = "Shows";
   $("sh-lede").hidden = false;
-  $("sh-meta").textContent = `${shows.length} shows this quarter · times in your time zone (${zoneAbbr(HOME_TZ)})`;
+  const phase = qPhase();
+  $("sh-meta").textContent = (phase === "before" ? `${QUARTER.name || "Next quarter"} starts ${qDay(QUARTER.starts, { weekday: "short", month: "short", day: "numeric" })}`
+    : phase === "after" ? "New schedule coming soon" : `${shows.length} shows this quarter`) + ` · times in your time zone (${zoneAbbr(HOME_TZ)})`;
   const now = new Date();
   const rows = q => shows.filter(s => !q || (s.name + " " + s.dj).toLowerCase().includes(q)).map((s, i) => {
     const a = airings(s, now)[0];
@@ -371,8 +385,10 @@ async function showOne(s) {
     const a = as.find(x => x.slot === t), l = slotLabel(a);
     return `<span class="sh-datewin" title="${esc(dateLong(a.start))}"><span>${l.day}</span><span>${l.time}</span></span>`;
   }).join("");
+  const onBreak = ["before", "after"].includes(qPhase());   // between quarters: no "next on air" or calendar
   const nextLine = live
     ? `<span class="sh-onair"><span class="k-live" aria-hidden="true"></span>On air now</span> until ${clock(live.end)}`
+    : onBreak ? qBreakLine()
     : `Next on air: <b>${esc(dateLong(next.start))} at ${clock(next.start)}</b> (${inWords(next.start - Date.now())})`;
   $("sh-view").innerHTML = `
     <a class="sh-back" href="#/">${IC("ki-left")}<span>All shows</span></a>
@@ -382,12 +398,12 @@ async function showOne(s) {
         <p class="sh-next">${nextLine}</p>
         <div class="sh-actions">
           ${live ? `<button class="k-btn k-btn--ink" type="button" data-listen>${IC("ki-play")}Listen live</button>` : ""}
-          <details class="sh-cal"><summary class="k-btn" role="button">${IC("ki-cal")}Add to calendar</summary>
+          ${onBreak ? "" : `<details class="sh-cal"><summary class="k-btn" role="button">${IC("ki-cal")}Add to calendar</summary>
             <div class="sh-cal__menu">
               <a href="#" data-ics>${IC("ki-cal")}Apple, Outlook, others (.ics)</a>
               <a href="${esc(googleLink(s))}" target="_blank" rel="noopener">${IC("ki-out")}Google Calendar</a>
-              <p>Repeats weekly for ${CAL_WEEKS} weeks, with a reminder 10 minutes before.</p>
-            </div></details>
+              <p>Repeats weekly ${QUARTER ? `through ${esc(qDay(QUARTER.ends, { month: "short", day: "numeric" }))}` : `for ${CAL_WEEKS} weeks`}, with a reminder 10 minutes before.</p>
+            </div></details>`}
         </div>
       </div></div>
     <div class="sh-section"><div class="k-tabbox__tabs"><h2 class="k-tabbox__tab">Recent episodes</h2><span class="k-tabbox__tab k-tabbox__tab--quiet">last ${EPISODE_DAYS} days</span></div>
@@ -419,7 +435,7 @@ function ics(show) {
   for (const a of airings(show)) {
     lines.push("BEGIN:VEVENT", `UID:${show.slug}-${a.slot.wd}-${a.slot.start}@kscu.org`, `DTSTAMP:${icsDate(new Date())}`,
       `DTSTART;TZID=America/Los_Angeles:${wall(a.start, STATION_TZ)}`, `DTEND;TZID=America/Los_Angeles:${wall(a.end, STATION_TZ)}`,
-      `RRULE:FREQ=WEEKLY;COUNT=${CAL_WEEKS}`, `SUMMARY:${icsText(`${show.name} on KSCU 103.3 FM`)}`,
+      `RRULE:FREQ=WEEKLY;${calRule()}`, `SUMMARY:${icsText(`${show.name} on KSCU 103.3 FM`)}`,
       `DESCRIPTION:${icsText(`${show.dj ? `With ${show.dj}. ` : ""}Listen live at https://kscu.org or on 103.3 FM in the South Bay.`)}`,
       `LOCATION:${icsText("KSCU 103.3 FM · kscu.org")}`, `URL:${url}`,
       "BEGIN:VALARM", "ACTION:DISPLAY", "TRIGGER:-PT10M", `DESCRIPTION:${icsText(`${show.name} starts in 10 minutes`)}`, "END:VALARM", "END:VEVENT");
@@ -432,7 +448,7 @@ function googleLink(show) {
   const a = airings(show)[0];
   const days = [...new Set(show.slots.filter(t => t.start === a.slot.start && t.end === a.slot.end).map(t => BYDAY[t.wd]))].join(",");
   const p = new URLSearchParams({ action: "TEMPLATE", text: `${show.name} on KSCU 103.3 FM`, dates: `${wall(a.start, STATION_TZ)}/${wall(a.end, STATION_TZ)}`, ctz: STATION_TZ,
-    recur: `RRULE:FREQ=WEEKLY;BYDAY=${days};COUNT=${CAL_WEEKS}`, details: `${show.dj ? `With ${show.dj}. ` : ""}Listen live at https://kscu.org`, location: "KSCU 103.3 FM" });
+    recur: `RRULE:FREQ=WEEKLY;BYDAY=${days};${calRule()}`, details: `${show.dj ? `With ${show.dj}. ` : ""}Listen live at https://kscu.org`, location: "KSCU 103.3 FM" });
   return `https://calendar.google.com/calendar/render?${p}`;
 }
 

@@ -67,3 +67,11 @@ enableCodeCopy = false
   # bing = ""
   # pinterest = ""
   # yandex = ""
+
+# The quarter KSCU's schedule is for. Update these three lines each quarter (Pacific dates).
+# Before `starts` and after `ends`, the Shows and Schedule pages say when the next quarter's shows begin and hide
+# "Add to calendar"; calendar events stop repeating after `ends`.
+[quarter]
+name = "Winter 2027"
+starts = "2027-01-04"
+ends = "2027-03-19"
