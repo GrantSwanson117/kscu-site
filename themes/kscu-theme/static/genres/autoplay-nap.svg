@@ -15,9 +15,11 @@
   @keyframes boil { 0% { filter: url(#a); } 33% { filter: url(#b); } 66% { filter: url(#c); } }
   .groove { fill: none; stroke: #ede8e0; stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 10 14; animation: spin 1.6s steps(8, end) infinite; }
   @keyframes spin { to { stroke-dashoffset: -48; } }
-  .z { opacity: 0; animation: z 3s steps(6, end) infinite; }
-  .z2 { animation-delay: 1s; } .z3 { animation-delay: 2s; }
-  @keyframes z { 0% { opacity: 1; transform: translate(0, 0) scale(.8); } 85% { opacity: 1; } 100% { opacity: 0; transform: translate(10px, -18px) scale(1.1); } }
+  .z { opacity: 0; animation: z1 3s steps(1, end) infinite; }
+  .z2 { animation-name: z2; } .z3 { animation-name: z3; }
+  @keyframes z1 { 0% { opacity: 1; } 80% { opacity: 0; } }
+  @keyframes z2 { 0% { opacity: 0; } 25% { opacity: 1; } 80% { opacity: 0; } }
+  @keyframes z3 { 0% { opacity: 0; } 50% { opacity: 1; } 80% { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
   .breathe { transform-origin: 60px 88px; animation: breathe 2.4s steps(4, end) infinite alternate; }
   @keyframes breathe { from { transform: scaleY(1); } to { transform: scaleY(1.06); } }
@@ -49,8 +51,8 @@
   <path class="ink" d="M24 74.5 Q27 77 30 74.5"/>
   <ellipse class="fill" cx="16.5" cy="78.5" rx="3" ry="2.4"/>
   <path class="ink thin" d="M19 86.5 Q23 82.5 28 86.5 M28 86.5 Q32 82.5 37 86.5"/>
-  <g class="z"><path class="ink thin" d="M28 52 L34 52 L28 58 L34 58"/></g>
-  <g class="z z2"><path class="ink thin" d="M36 44 L41 44 L36 49 L41 49"/></g>
-  <g class="z z3"><path class="ink thin" d="M20 46 L24 46 L20 50 L24 50"/></g>
+  <g class="z"><path class="ink thin" d="M24 51 L28 51 L24 55 L28 55"/></g>
+  <g class="z z2"><path class="ink thin" d="M32.5 43 L38 43 L32.5 48.5 L38 48.5"/></g>
+  <g class="z z3"><path class="ink thin" d="M43.5 35.5 L50.5 35.5 L43.5 42.5 L50.5 42.5"/></g>
 </g>
 </svg>

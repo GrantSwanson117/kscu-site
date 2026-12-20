@@ -1,10 +1,10 @@
 // Songs on the Schedule page.
 //
-// Click a show in the schedule to see what it has played. The station API (kscuapi.org/tracks/recent) only gives
-// the last 10 songs, each with the time it played, so:
-//   - the show on air now lists the songs played since it started (up to the last 10)
-//   - a show that ended recently lists whichever of its songs are still among the last 10
-//   - any other show says full playlists are coming, and shows the last 10 songs on KSCU instead
+// Click a show in the schedule to see its playlist: every song from its latest show, read from the playlist log that
+// the "Record KSCU playlists" GitHub Action keeps (the playlist-data branch, the same files as kscu.org/playlists/),
+// plus the station API's last 10 songs (kscuapi.org/tracks/recent), since the log trails the radio by up to 10 minutes.
+//   - the show on air now lists the songs played since it started
+//   - any other show lists its last show; if that one has no songs logged, the week before, up to 3 weeks back
 // "Recently played" above the schedule opens a pop-up timeline: the song on air now, then the ones before it.
 // The show on air right now gets a LIVE tag on its block. Both work from the schedule the API returns, so they follow
 // new quarters' schedules on their own.
@@ -78,52 +78,115 @@
     }
 
     const label = (text, n) => `<p class="songs-label">${esc(text)}<span>${n} song${n === 1 ? '' : 's'}</span></p>`;
-    const callout = (icon, text) => `<p class="songs-callout"><i class="fa fa-${icon}" aria-hidden="true"></i><span>${text}</span></p>`;
-    // newest song as a card, the rest as a list
-    const latest = (list, tag, rest = 'EARLIER') => hero(list[0], tag) + (list.length > 1 ? label(rest, list.length - 1) + songList(list.slice(1)) : '');
     const airDate = start => new Date(start * 6e4).toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric' }).toUpperCase();
 
-    function body(show, list) {
-        if (!list.length) return `<p class="songs-msg">No songs logged yet. Check back once something's on air.</p>`;
+    // ---------- the playlist log ----------
+    const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+    const LOG = (LOCAL && new URLSearchParams(location.search).get('data')) || 'https://raw.githubusercontent.com/GrantSwanson117/kscu-site/playlist-data/';
+    const fromLog = t => ({ name: t.n, artists: t.a, at: new Date(t.t), played_at: t.t,
+        image: /^[0-9a-f]{20,64}$/.test(t.i || '') ? `https://i.scdn.co/image/${t.i}` : '',
+        link: /^[0-9A-Za-z]{22}$/.test(t.s || '') ? `https://open.spotify.com/track/${t.s}` : '' });
+    const logDays = {};
+    let logIndex = null;
+    const loadIndex = () => logIndex || (logIndex = fetch(LOG + 'index.json', { cache: 'no-cache' })
+        .then(r => r.ok ? r.json() : null).catch(() => { logIndex = null; return null; }));
+    const loadDay = day => logDays[day] || (logDays[day] = fetch(`${LOG}days/${day}.json`, { cache: 'no-cache' })
+        .then(r => r.ok ? r.json() : { tracks: [] }).then(d => (d.tracks || []).map(fromLog)).catch(() => []));
+    const dayOf = mins => new Date(mins * 6e4).toISOString().slice(0, 10); // Pacific minutes -> Pacific date
+    const minsOf = day => Date.UTC(+day.slice(0, 4), +day.slice(5, 7) - 1, +day.slice(8, 10)) / 6e4;
+
+    // the songs from a show's latest airing that has any logged (this week's, or up to 3 weeks back)
+    async function showSongs(show) {
         const now = pacific(new Date());
         const [start, end] = lastAiring(show, now);
         const onAir = now.mins < end;
-        const mine = list.filter(t => { const m = pacific(t.at).mins; return m >= start && m < end; });
-        const oldest = pacific(list[list.length - 1].at).mins;
-        const cutOff = mine.length && oldest > start; // some of this show's earlier songs aren't in the recent list
-        const later = cutOff ? callout('info-circle', 'Only the most recent songs are shown. Earlier songs from this show will appear once full playlists are added.') : '';
-        if (!mine.length) {
-            return callout('clock-o', onAir
-                ? 'This show is on now, but no songs are logged yet. They show up here as they play.'
-                : 'Full playlists for every show are coming soon. Until then, here’s what just played on KSCU.')
-                + latest(list, 'LATEST ON KSCU');
+        const [recent, index] = await Promise.all([loadTracks().catch(() => []), loadIndex()]);
+        const first = index && /^\d{4}-\d\d-\d\d$/.test(index.first || '') ? minsOf(index.first) : null;
+        for (let week = 0; week < 4; week++) {
+            const s = start - week * 10080, e = end - week * 10080;
+            if (week && first !== null && e <= first) break;
+            const logged = (await Promise.all([...new Set([dayOf(s), dayOf(e - 1)])].map(loadDay))).flat();
+            const seen = new Set(), list = [];
+            for (const t of [...recent, ...logged]) {
+                const m = pacific(t.at).mins, key = `${Math.floor(t.at / 1000)}|${t.name}`;
+                if (m >= s && m < e && !seen.has(key)) { seen.add(key); list.push(t); }
+            }
+            list.sort((x, y) => y.at - x.at);
+            if (list.length || (!week && onAir)) return { list, start: s, onAir: !week && onAir };
         }
-        if (onAir) return `<div>${hero(mine[0], 'ON AIR NOW', true)}</div>`
-            + (mine.length > 1 ? label('EARLIER IN THIS SHOW', mine.length - 1) + songList(mine.slice(1)) : '') + later;
-        return label(`LAST SHOW · ${airDate(start)}`, mine.length) + songList(mine) + later;
+        return { list: [], start, onAir: false, firstDay: index && index.first };
+    }
+
+    // a link to that hour on the Song history page (in the listener's own time zone, like that page)
+    function historyLink(list) {
+        const t = list[list.length - 1].at;
+        const day = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+        return `<a class="songs-more" href="/playlists/#/${day}/${t.getHours()}">See it in Song history <span aria-hidden="true">→</span></a>`;
+    }
+
+    function body(show, r) {
+        const { list, start, onAir } = r;
+        if (onAir && !list.length) return `<p class="songs-msg">This show is on now. Songs show up here as they play.</p>`;
+        if (onAir) return `<div>${hero(list[0], 'ON AIR NOW', true)}</div>`
+            + (list.length > 1 ? label('EARLIER IN THIS SHOW', list.length - 1) + songList(list.slice(1)) : '');
+        if (!list.length) {
+            const since = r.firstDay ? new Date(`${r.firstDay}T12:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' }) : '';
+            return `<p class="songs-msg">No songs logged for this show yet.${since ? ` Playlists go back to ${esc(since)},` : ''} so check back after its next show.</p>
+                <p class="songs-foot-link"><a class="songs-more" href="/playlists/">Browse Song history <span aria-hidden="true">→</span></a></p>`;
+        }
+        return label(`LAST SHOW · ${airDate(start)}`, list.length) + songList(list)
+            + `<p class="songs-foot-link">${historyLink(list)}</p>`;
     }
 
     async function render() {
         const box = document.getElementById('songs-body');
         try {
-            box.innerHTML = body(current, await loadTracks())
+            box.innerHTML = body(current, await showSongs(current))
                 + `<p class="songs-foot">Updated ${esc(clock(new Date()))} · refreshes every minute</p>`;
         } catch (e) {
             box.innerHTML = `<p class="songs-msg">Couldn't load songs right now. Try again in a minute.</p>`;
         }
     }
 
+    // ---------- the hand-drawn picture in the corner: one of three, picked by the show's name ----------
+    const INK = [
+        // a record, spinning
+        `<svg viewBox="0 0 96 96"><path class="sg-fill" d="M48 9.6 C70.2 9.3 86.7 26.1 86.4 48.2 C86.1 70.2 69.7 86.6 47.7 86.4 C25.8 86.2 9.5 69.5 9.7 47.7 C9.9 26 26.2 9.9 48 9.6 Z"/>
+            <g class="sg-spin"><circle class="sg-groove" cx="48" cy="48" r="31"/><circle class="sg-groove" cx="48" cy="48" r="23.5"/><circle class="sg-groove" cx="48" cy="48" r="16.5"/></g>
+            <circle class="sg-red" cx="48" cy="48" r="9"/><circle class="sg-hole" cx="48" cy="48" r="1.9"/>
+            <path class="sg-arm-under" d="M84.5 11.5 C85.2 20 82.6 33 74.8 45.2 L67.6 52.4"/><path d="M84.5 11.5 C85.2 20 82.6 33 74.8 45.2 L67.6 52.4"/>
+            <circle class="sg-paper" cx="84.3" cy="11.3" r="4.6"/></svg>`,
+        // the radio tower, broadcasting (from the Song history page)
+        `<svg viewBox="0 0 96 96"><path d="M47 88 L48.6 40.5 L50.2 88.4"/><path d="M46.6 78 L50.9 70.2 M50.8 78.3 L46.9 70 M47.3 62 L50.4 54.3 M50.2 61.8 L47.5 54"/>
+            <path d="M39.6 89.2 Q48 87.4 57.3 89.4"/><circle class="sg-red" cx="48.6" cy="36.8" r="3.4"/>
+            <g class="sg-wave"><path d="M42.2 30.8 Q38.4 37.2 42.4 43.6"/><path d="M55 30.6 Q58.9 37 55.3 43.5"/></g>
+            <g class="sg-wave"><path d="M37.1 25.6 Q30.3 37.4 37.5 48.2"/><path d="M60.1 25.8 Q67 37.1 59.8 48.4"/></g>
+            <g class="sg-wave"><path d="M31.4 20.8 Q21.8 37.2 31.9 53.4"/><path d="M65.7 20.6 Q75.2 37 65.2 53.3"/></g></svg>`,
+        // the microphone, on air (from the Shows page)
+        `<svg viewBox="0 0 96 96"><path d="M36.5 18.6 C36.7 11.4 42.3 7.4 48.3 7.6 C54.4 7.8 59.6 12.1 59.4 18.9 L59.3 41.6 C59.2 48.2 54.3 52.6 48.1 52.4 C41.8 52.3 36.6 47.9 36.6 41.4 Z"/>
+            <path d="M36.9 22.6 L43.6 22.4 M36.8 29.4 L43.4 29.6 M36.9 36.2 L43.5 36 M52.7 22.5 L59.2 22.7 M52.6 29.5 L59.1 29.3 M52.8 36.1 L59.2 36.3"/>
+            <path d="M28.4 38.6 C28.6 52.4 37.2 60.8 48.2 60.9 C59.4 61 67.8 52.2 67.9 38.4"/><path d="M48.1 61.2 L48.4 79.6"/><path d="M34.3 80.4 Q48.2 78.4 62.6 80.6"/>
+            <g class="sg-wave"><path d="M73 22.6 Q77.4 29.8 73.2 37.4"/><path d="M23 22.6 Q18.6 29.8 22.8 37.4"/></g>
+            <g class="sg-wave"><path d="M79.6 17.4 Q86.6 29.6 79.8 42.4"/><path d="M16.4 17.4 Q9.4 29.6 16.2 42.4"/></g></svg>`,
+    ];
+    const pick = title => { let h = 0; for (const c of String(title || '')) h = (h * 31 + c.codePointAt(0)) >>> 0; return INK[h % INK.length]; };
+    // the three slightly different wobbles the drawing cycles through
+    if (!document.getElementById('sg-boil-a')) document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        ${['a', 'b', 'c'].map((id, i) => `<filter id="sg-boil-${id}"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="${i + 1}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5" xChannelSelector="R" yChannelSelector="G"/></filter>`).join('')}</svg>`);
+
     function open(show) {
         const dlg = document.getElementById('songs-dialog');
         current = show;
+        const art = document.getElementById('songs-art');
+        if (art) art.innerHTML = pick(show.title);
         document.getElementById('songs-title').textContent = show.title || 'KSCU';
         document.getElementById('songs-sub').textContent =
             [show.dj ? `with ${show.dj}` : '', `${show.day[0].toUpperCase() + show.day.slice(1)}s ${fmtMins(show.start)}–${fmtMins(show.end)}`].filter(Boolean).join(' · ');
-        document.getElementById('songs-body').innerHTML = `<p class="songs-msg">Loading songs…</p>`;
+        document.getElementById('songs-body').innerHTML = `<p class="songs-msg">Flipping through the playlist log…</p>`;
         if (!dlg.open) dlg.showModal();
         render();
         clearInterval(timer);
-        timer = setInterval(() => { tracks = null; render(); }, 60e3); // keeps an on-air list current while it's open
+        timer = setInterval(() => { tracks = null; Object.keys(logDays).forEach(k => delete logDays[k]); render(); }, 60e3); // keeps an on-air list current while it's open
     }
 
     function showFrom(block) {

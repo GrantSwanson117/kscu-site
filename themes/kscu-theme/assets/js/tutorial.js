@@ -1,72 +1,58 @@
+// The homepage tutorial, the homepage's "Previously spun" box, and the (i) button that opens the Live now / Next up
+// panel in the header. Everything that depends on which page you're on is in setupPage(), which runs on load and
+// again whenever the player swaps in a new page without reloading (the "kscu:page" event), so the header panel always
+// matches the page: open on the homepage (unless you closed it), shut everywhere else.
 let show_details, show_tracks;
+const onHome = () => window.location.pathname == '/';
 
 function resizeFunction() {
-    if (window.location.pathname == '/') {
-        if (window.innerWidth < 1077) {
-            // Check if #training has class lower-class
-            if (!document.getElementById('training').classList.contains("lower-class")) {
-                // Move to-move to move-lower
-                const target = document.getElementById('to-move');
-                // Change position to static so that it can be appended to move-lower
-                // target.style.position = "static";
-                document.getElementById('move-lower').appendChild(target)
-                document.getElementById('training').classList.add("lower-class")
-                document.getElementById('top-recent-and-next-2').classList.add("lower-class")
-                // document.getElementById('training').style.position = "static";
-                // document.getElementById('top-recent-and-next-2').style.position = "static";
-            }
-        } else {
-            if (document.getElementById('training').classList.contains("lower-class")) {
-                // Move to-move to move-upper
-                const target = document.getElementById('to-move');
-                // Change position to relative so that it can be appended to move-upper
-                // target.style.position = "relative";
-                document.getElementById('move-upper').appendChild(target)
-                document.getElementById('training').classList.remove("lower-class")
-                document.getElementById('top-recent-and-next-2').classList.remove("lower-class")
-            }
+    if (!onHome() || !document.getElementById('training')) return;
+    if (window.innerWidth < 1077) {
+        // Check if #training has class lower-class
+        if (!document.getElementById('training').classList.contains("lower-class")) {
+            // Move to-move to move-lower
+            const target = document.getElementById('to-move');
+            document.getElementById('move-lower').appendChild(target)
+            document.getElementById('training').classList.add("lower-class")
+            document.getElementById('top-recent-and-next-2').classList.add("lower-class")
+        }
+    } else {
+        if (document.getElementById('training').classList.contains("lower-class")) {
+            // Move to-move to move-upper
+            const target = document.getElementById('to-move');
+            document.getElementById('move-upper').appendChild(target)
+            document.getElementById('training').classList.remove("lower-class")
+            document.getElementById('top-recent-and-next-2').classList.remove("lower-class")
         }
     }
 }
 
 // On resize, check to see if the window is large enough to show the details section
-window.addEventListener("resize", function () {
-    resizeFunction();
-});
+window.addEventListener("resize", resizeFunction);
 
-resizeFunction();
-
-
-// First add add support for toggling the button to show and hide show details
 const infoButton = document.querySelector("#info");
 const infoSVG = document.querySelector("#info-img");
-var infoButton2, infoSVG2;
-if (window.location.pathname == '/') {
-    infoButton2 = document.querySelector("#info-2");
-    infoSVG2 = document.querySelector("#info-img-2");
+
+// the (i) icons: filled while the panel is open
+function setInfoIcons(open) {
+    const src = open ? "/info-filled.svg" : "/info.svg";
+    infoSVG.setAttribute("src", src);
+    if (onHome()) {
+        document.querySelector("#info-img-2")?.setAttribute("src", src);
+        document.querySelector("#tutorial-info-svg")?.setAttribute("src", src);
+    }
 }
 
 function toggleButton(show) {
+    const show_details_body = document.querySelector("#show-details-body");
     if (show) {
-        const show_details_body = document.querySelector("#show-details-body");
         collapseSection(show_details_body);
-        // document.querySelector("#show-details-body").style.display = "none";
-        infoSVG.setAttribute("src", "/info.svg");
-        if (window.location.pathname == '/') {
-            infoSVG2.setAttribute("src", "/info.svg");
-            document.querySelector("#tutorial-info-svg").setAttribute("src", "/info.svg");
-        }
+        setInfoIcons(false);
         store('show_details', false)
         return false
     } else {
-        const show_details_body = document.querySelector("#show-details-body");
         expandSection(show_details_body);
-        // document.querySelector("#show-details-body").style.display = "block";
-        infoSVG.setAttribute("src", "/info-filled.svg")
-        if (window.location.pathname == '/') {
-            infoSVG2.setAttribute("src", "/info-filled.svg")
-            document.querySelector("#tutorial-info-svg").setAttribute("src", "/info-filled.svg");
-        }
+        setInfoIcons(true);
         store('show_details', true)
         return true
     }
@@ -124,80 +110,76 @@ function expandSection(element) {
 }
 
 
-try {
-    show_tracks = store.get("show_tracks");
-    if (show_tracks == null) {
-        show_tracks = true      
-        // tracklist on by default
-    }
-    show_details = store.get("show_details");
-    if (show_details == null) {
-        show_details = true     
-        // detailed show info on by default
-        store('show_details', true)
-    }
-} catch {
-    show_details = true
-    show_tracks = true
-}
 
-if (window.location.pathname == '/') {
-    if (!show_details) {
-        document.getElementById("show-details-body").style.height = "0px";
-        infoSVG.setAttribute("src", "/info.svg");
-        infoSVG2.setAttribute("src", "/info.svg");
-        document.querySelector("#tutorial-info-svg").setAttribute("src", "/info.svg")
-    }
-    if (show_tracks) {
-        document.getElementById("training").style.display = "none";
-        document.getElementById("top-recent-and-next-2").style.display = "block";
-    }
-
-    // Add support for toggling detailed show info using tutorial-show-details button
-    const tutorial_show_details = document.getElementById('tutorial-show-details');
-    tutorial_show_details.addEventListener('click', () => {
-        show_details = toggleButton(show_details);
-    });
-
-    // Add support for toggling the button to show and hide show tracks
-    const complete_tutorial_button = document.getElementById('complete-tutorial');
-    // Start fade out animation and once complete, set display to none
-    complete_tutorial_button.addEventListener('click', () => {
-        document.getElementById('training').style.animation = 'fade-out 0.4s';
-        setTimeout(() => {
-            document.getElementById('training').style.display = 'none';
-        }, 400);
-        document.getElementById("top-recent-and-next-2").style.display = "block";
-        document.getElementById("top-recent-and-next-2").style.animation = "fade-in 0.4s";
-        store('show_tracks', true)
-    });
-
-    const close_tracks = document.getElementById('close-tracks');
-    close_tracks.addEventListener('click', () => {
-        document.getElementById('top-recent-and-next-2').style.animation = 'fade-out 0.4s';
-        setTimeout(() => {
-            document.getElementById('top-recent-and-next-2').style.display = 'none';
-        }, 400);
-        document.getElementById("training").style.display = "block";
-        document.getElementById("training").style.animation = "fade-in 0.4s";
-        store('show_tracks', false)
-    });
-} else {
-    show_details = false;
-    document.getElementById("show-details-body").style.height = "0px";
-    infoSVG.setAttribute("src", "/info.svg");
-    if (window.location.pathname == '/') {
-        infoSVG2.setAttribute("src", "/info.svg");
+function readPrefs() {
+    try {
+        show_tracks = store.get("show_tracks");
+        if (show_tracks == null) {
+            show_tracks = true      // tracklist on by default
+        }
+        show_details = store.get("show_details");
+        if (show_details == null) {
+            show_details = true     // detailed show info on by default
+            store('show_details', true)
+        }
+    } catch {
+        show_details = true
+        show_tracks = true
     }
 }
 
+function setupPage() {
+    readPrefs();
+    const panel = document.getElementById("show-details-body");
+    if (onHome()) {
+        resizeFunction();
+        panel.style.height = show_details ? null : "0px";
+        setInfoIcons(show_details);
+        if (show_tracks) {
+            document.getElementById("training").style.display = "none";
+            document.getElementById("top-recent-and-next-2").style.display = "block";
+        }
+
+        // Add support for toggling detailed show info using tutorial-show-details button
+        document.getElementById('tutorial-show-details').addEventListener('click', () => {
+            show_details = toggleButton(show_details);
+        });
+
+        // Add support for toggling the button to show and hide show tracks
+        // Start fade out animation and once complete, set display to none
+        document.getElementById('complete-tutorial').addEventListener('click', () => {
+            document.getElementById('training').style.animation = 'fade-out 0.4s';
+            setTimeout(() => {
+                document.getElementById('training').style.display = 'none';
+            }, 400);
+            document.getElementById("top-recent-and-next-2").style.display = "block";
+            document.getElementById("top-recent-and-next-2").style.animation = "fade-in 0.4s";
+            store('show_tracks', true)
+        });
+
+        document.getElementById('close-tracks').addEventListener('click', () => {
+            document.getElementById('top-recent-and-next-2').style.animation = 'fade-out 0.4s';
+            setTimeout(() => {
+                document.getElementById('top-recent-and-next-2').style.display = 'none';
+            }, 400);
+            document.getElementById("training").style.display = "block";
+            document.getElementById("training").style.animation = "fade-in 0.4s";
+            store('show_tracks', false)
+        });
+
+        document.querySelector("#info-2")?.addEventListener("click", () => {
+            show_details = toggleButton(show_details);
+        });
+    } else {
+        show_details = false;
+        panel.style.height = "0px";
+        setInfoIcons(false);
+    }
+}
 
 infoButton.addEventListener("click", () => {
     show_details = toggleButton(show_details);
 });
 
-if (window.location.pathname == '/') {
-    infoButton2.addEventListener("click", () => {
-        show_details = toggleButton(show_details);
-    });
-}
+setupPage();
+window.addEventListener("kscu:page", setupPage);

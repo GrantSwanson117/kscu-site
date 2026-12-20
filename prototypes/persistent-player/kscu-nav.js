@@ -75,6 +75,7 @@
       const a = document.head.querySelector(sel), b = doc.head.querySelector(sel);
       if (a && b) a.replaceWith(b.cloneNode(true));
     }
+    syncShell(doc);
     here.className = next.className;
     here.replaceChildren(...[...next.childNodes].map(n => document.importNode(n, true)));
     await runScripts(here);
@@ -90,6 +91,29 @@
     if (typeof placeTracks === "function") placeTracks();                                // the home page's recently played list
     dispatchEvent(new CustomEvent("kscu:page", { detail: { url } }));                    // for show2.js etc. to refill their boxes
     announce(doc.title);
+  }
+
+  // Everything outside <main> that differs between pages: the announcement banner (not on Sports), the page-width
+  // style, the site footer (Sports has its own), and anything the old page added to <body>. Pieces with an id match
+  // by id, so the player header (#nav, #show-details-body, ...) and its live state stay put; the rest match by their
+  // text. Missing pieces are added next to their neighbours in the incoming page, extra ones are removed.
+  function syncShell(doc) {
+    const main = document.getElementById(MAIN);
+    const key = el => el.id ? `#${el.id}` : `${el.tagName}|${el.className}|${el.textContent.replace(/\s+/g, " ").trim().slice(0, 400)}`;
+    const fixed = el => /^(SCRIPT|LINK|NOSCRIPT|CANVAS)$/.test(el.tagName) || el.classList.contains("kscu-sr");
+    const mine = [...document.body.children].filter(el => !fixed(el) && !el.contains(main));
+    const theirs = [...doc.body.children].filter(el => !fixed(el) && el.id !== MAIN && !el.querySelector(`#${MAIN}`));
+    const want = new Set(theirs.map(key)), have = new Map(mine.map(el => [key(el), el]));
+    for (const [k, el] of have) if (!want.has(k)) { el.remove(); have.delete(k); }
+    theirs.forEach((el, i) => {
+      if (have.has(key(el))) return;
+      const copy = document.importNode(el, true);
+      const after = theirs.slice(i + 1).map(n => have.get(key(n))).find(Boolean);
+      if (after) after.before(copy);
+      else if (theirs.slice(0, i).some(n => have.has(key(n))) || !main) document.body.append(copy);   // after the page, e.g. the footer
+      else main.closest("body > *").before(copy);
+      have.set(key(el), copy);
+    });
   }
 
   // back/forward: the page may still be building (fetching its data), so keep trying until it's tall enough
