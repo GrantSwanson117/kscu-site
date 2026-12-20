@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+<defs>
+  <filter id="a"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="b"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="c"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs>
+<style>
+  .ink { fill: none; stroke: #111827; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .thin { stroke-width: 1.8; }
+  .fill { fill: #111827; stroke: none; }
+  .paper { fill: #fff9ef; }
+  .red { fill: #bf514d; }
+  .gold { fill: #e2bc01; }
+  .boil { animation: boil .75s steps(1, end) infinite; }
+  @keyframes boil { 0% { filter: url(#a); } 33% { filter: url(#b); } 66% { filter: url(#c); } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  .bob { transform-origin: 60px 74px; animation: bob 1s steps(1, end) infinite; }
+  @keyframes bob { 0% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+  .wag { transform-origin: 77px 96px; animation: wag .5s steps(1, end) infinite; }
+  @keyframes wag { 0% { transform: rotate(-14deg); } 50% { transform: rotate(10deg); } }
+  .note { opacity: 0; animation: note 2s steps(6, end) infinite; }
+  .note2 { animation-delay: 1s; }
+  @keyframes note { 0% { opacity: 1; transform: translate(0, 0); } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(6px, -16px); } }
+</style>
+<g class="boil">
+  <path class="ink thin" d="M24 103 Q60 100.5 98 103"/>
+  <!-- tail -->
+  <g class="wag"><path class="ink" d="M77 96 C85 95 90 90 92 83 M88 85 L92 82.5 L93.5 87"/></g>
+  <!-- body, sitting -->
+  <path class="ink paper" d="M47 70 C42 79 40 90 42 101.5 L78 101.5 C80 90 78 79 73 70"/>
+  <path class="ink" d="M53 86 C52.5 91 52.8 96 53.2 101 M67 86 C67.4 91 67.2 96 66.8 101"/>
+  <path class="ink thin" d="M48 101.5 Q50.5 98.5 53.2 101.5 M66.8 101.5 Q69.5 98.5 72 101.5"/>
+  <path class="ink thin" d="M55 74 L57 77 L59 74.5 L61 77.5 L63 74.5 L65 77"/>
+  <g class="bob">
+    <!-- floppy ears -->
+    <path class="fill" d="M41 41 C32 41 27.5 53 30 64 C31.5 69 37.5 67.5 39 60 C40 54 41.5 47 41 41 Z"/>
+    <path class="fill" d="M79 41 C88 41 92.5 53 90 64 C88.5 69 82.5 67.5 81 60 C80 54 78.5 47 79 41 Z"/>
+    <!-- scruffy head -->
+    <path class="ink paper" d="M38.5 53 C37 40 44 29.5 54.5 27.5 L56 22.5 L59 27 L61.5 21.5 L64 27 L67.5 23.5 L68 28.5 C77.5 31.5 83.5 40.5 81.5 53 C80 65 71.5 72 60 72 C48.5 72 40 65 38.5 53 Z"/>
+    <path class="ink thin" d="M46.5 43.5 L44.5 45 M74 43.5 L76 45"/>
+    <!-- happy closed eyes, nose, tongue -->
+    <path class="ink" d="M49.5 50 Q52.5 46.5 55.5 50 M64.5 50 Q67.5 46.5 70.5 50"/>
+    <ellipse class="fill" cx="60" cy="57" rx="4.2" ry="3"/>
+    <path class="ink thin" d="M60 60 Q57 64.5 53.5 62 M60 60 Q63 64.5 66.5 62"/>
+    <path class="red" d="M57.5 63.5 Q60 70 62.5 63.5 Z"/>
+    <!-- headphones -->
+    <path class="ink" style="stroke-width:3.4" d="M35 47 C33 18 87 18 85 47"/>
+    <path class="ink red" d="M30.5 43 C30 39 38 38.5 39.5 42 L40.5 56 C41 60 33 61 32 57 Z"/>
+    <path class="ink red" d="M89.5 43 C90 39 82 38.5 80.5 42 L79.5 56 C79 60 87 61 88 57 Z"/>
+  </g>
+  <!-- notes -->
+  <g class="note"><path class="ink thin" d="M95 40 L95 29 L101 27.5 L101 38"/><ellipse class="fill" cx="93" cy="40.5" rx="2.6" ry="2"/><ellipse class="fill" cx="99" cy="38.5" rx="2.6" ry="2"/></g>
+  <g class="note note2"><path class="ink thin" d="M20 34 L20 24"/><ellipse class="fill" cx="18" cy="34.5" rx="2.6" ry="2"/><path class="ink thin" d="M20 24 Q24 26 23 30"/></g>
+</g>
+</svg>

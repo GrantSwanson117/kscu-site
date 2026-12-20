@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 34 108 76" width="108" height="76">
+<defs>
+  <filter id="a"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="b"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="c"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs>
+<style>
+  .ink { fill: none; stroke: #111827; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .thin { stroke-width: 1.8; }
+  .fill { fill: #111827; stroke: none; }
+  .paper { fill: #fff9ef; }
+  .red { fill: #bf514d; }
+  .gold { fill: #e2bc01; }
+  .boil { animation: boil .75s steps(1, end) infinite; }
+  @keyframes boil { 0% { filter: url(#a); } 33% { filter: url(#b); } 66% { filter: url(#c); } }
+  .groove { fill: none; stroke: #ede8e0; stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 10 14; animation: spin 1.6s steps(8, end) infinite; }
+  @keyframes spin { to { stroke-dashoffset: -48; } }
+  .z { opacity: 0; animation: z 3s steps(6, end) infinite; }
+  .z2 { animation-delay: 1s; } .z3 { animation-delay: 2s; }
+  @keyframes z { 0% { opacity: 1; transform: translate(0, 0) scale(.8); } 85% { opacity: 1; } 100% { opacity: 0; transform: translate(10px, -18px) scale(1.1); } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  .breathe { transform-origin: 60px 88px; animation: breathe 2.4s steps(4, end) infinite alternate; }
+  @keyframes breathe { from { transform: scaleY(1); } to { transform: scaleY(1.06); } }
+  .twitch { transform-origin: 34px 64px; animation: twitch 4s steps(1, end) infinite; }
+  @keyframes twitch { 0%, 88%, 96% { transform: rotate(0); } 92% { transform: rotate(-12deg); } }
+  .tail { transform-origin: 90px 82px; animation: thump 4s steps(1, end) infinite; }
+  @keyframes thump { 0%, 60%, 70% { transform: rotate(0); } 65% { transform: rotate(-14deg); } }
+</style>
+<g class="boil">
+  <path class="ink paper" d="M10 92 L10 104 C10 108 110 108 110 104 L110 92"/>
+  <ellipse class="ink fill" cx="60" cy="91" rx="46" ry="10.5"/>
+  <ellipse class="groove" cx="60" cy="91" rx="36" ry="7.5"/>
+  <ellipse class="groove" style="animation-delay:-.4s" cx="60" cy="91" rx="26" ry="5.2"/>
+  <ellipse class="gold" cx="60" cy="91" rx="9" ry="2.6"/>
+  <circle class="ink paper" cx="104" cy="60" r="4"/>
+  <path class="ink" d="M104 64 L103 76 L95 85 M92.5 83.5 L97.5 87.5"/>
+  <g class="breathe">
+    <g class="tail"><path class="ink" d="M90 84 C97 82 99.5 74 94 70.5 C91 69 88.5 72 90 74"/></g>
+    <path class="ink paper" d="M34 86 C33 72 46 64.5 62 64.5 C78 64.5 90 71 90.5 86 Z"/>
+    <path class="ink thin" d="M58 66.5 L60 63.5 L62 66.5 L64.5 63.8 L66 67 M72 68 L75 65.5 L75.5 69"/>
+    <path class="ink" d="M72 86 C72.5 80 77 77.5 81 79"/>
+  </g>
+  <path class="ink paper" d="M16 84.5 C14 72 22 63.5 34 63.5 C44.5 63.5 50.5 71 49.5 80 C49 84 46.5 86 42 86 L20 86.5 C18 86.5 16.5 85.8 16 84.5 Z"/>
+  <path class="ink thin" d="M27 64.5 L28.5 61 L31 64 L33.5 60.5 L35 64"/>
+  <!-- headphones slipped down round the neck -->
+  <path class="ink" style="stroke-width:3" d="M42 85.5 C40 78 44 72 49.5 74"/>
+  <path class="ink red" d="M45.5 78 C44 74.5 50.5 72 52.5 75.5 L54.5 82 C55.5 85.5 49 87.5 48 84 Z"/>
+  <g class="twitch"><path class="fill" d="M34 64 C42 63 46 71 43.5 79 C42 83 37 82 36.5 77 C36 72 35.5 68 34 64 Z"/></g>
+  <path class="ink" d="M24 74.5 Q27 77 30 74.5"/>
+  <ellipse class="fill" cx="16.5" cy="78.5" rx="3" ry="2.4"/>
+  <path class="ink thin" d="M19 86.5 Q23 82.5 28 86.5 M28 86.5 Q32 82.5 37 86.5"/>
+  <g class="z"><path class="ink thin" d="M28 52 L34 52 L28 58 L34 58"/></g>
+  <g class="z z2"><path class="ink thin" d="M36 44 L41 44 L36 49 L41 49"/></g>
+  <g class="z z3"><path class="ink thin" d="M20 46 L24 46 L20 50 L24 50"/></g>
+</g>
+</svg>

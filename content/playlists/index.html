@@ -1,0 +1,1112 @@
++++
+title = 'Playlists'
+description = 'Every song played on KSCU 103.3 FM, logged a few minutes after it airs. Look up a day, an hour or a song.'
+date = 2026-12-20
+showDate = false
+showAuthor = false
+showReadingTime = false
+showEdit = false
+showPagination = false
+showTableOfContents = false
+
++++
+<!--
+  KSCU playlist archive (kscu.org/playlists/).
+  Data: the `playlist-data` branch on GitHub, written every 10 minutes by the "Record KSCU playlists" Action
+  (prototypes/record_tracks.py), plus the station API's last 10 songs for the freshest minutes of today.
+  Look and motion follow the KSCU design system (ink on paper, tab boxes, stop-motion doodles).
+  Everything below is scoped to #kscu-playlists so it can't affect the rest of the site.
+-->
+<style>
+  /* page-level layout, same as the Sports page: these only apply on /playlists/ */
+  #metadata { display: none; }
+  article>header.max-w-prose { max-width: 100%; }
+  #main-content { max-width: 80rem !important; width: 90%; padding-left: 0 !important; padding-right: 0 !important; margin-top: 0 !important; padding-top: 0 !important; }
+  #content-wrapper { max-width: 100% !important; width: 100%; }
+  #article-header h1 { display: none; }
+</style>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&display=swap");
+
+/* ---------- KSCU design tokens (from the KSCU design system) */
+#kscu-playlists {
+  --paper: #ede8e0; --paper-card: #fff9ef; --ink: #111827; --ink-muted: #5f5a53; --hairline: #d8d1c6;
+  --show-title: #211408; --show-host: #553415; --show-time: #995d26; --gold: #e2bc01; --signal: #bf514d;
+  --sky: #bfe3ff; --navy: #0b3a5a;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px; --space-8: 32px;
+  --line-hair: 1px; --line-pen: 2.5px;
+  --k-frame: 250ms; --k-boil: 750ms;
+  color: var(--ink); font-family: var(--font-sans); margin: 0 0 var(--space-8);
+}
+#kscu-playlists *, #kscu-playlists *::before, #kscu-playlists *::after { box-sizing: border-box; }
+#kscu-playlists p { margin: 0; }
+#kscu-playlists button { font: inherit; }
+#kscu-playlists a { color: inherit; }
+#kscu-playlists .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- ink kit (KSCU design system: bundle.css, scoped) */
+#kscu-playlists .k-tabbox__tabs { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-2); }
+#kscu-playlists .k-tabbox__tab { display: inline-flex; align-items: center; gap: 6px; border: var(--line-hair) solid var(--ink); border-bottom: 0;
+  padding: var(--space-1) var(--space-2); font: 700 14px/1.5 var(--font-sans); text-transform: uppercase; background: var(--paper); color: var(--ink); min-width: 0; }
+#kscu-playlists .k-tabbox__tab--quiet { font: 500 13px/1.6 var(--font-mono); text-transform: none; white-space: nowrap; }
+#kscu-playlists .k-tabbox__body { border: var(--line-hair) solid var(--ink); }
+#kscu-playlists .k-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; font: 700 14px/1.5 var(--font-sans);
+  text-transform: uppercase; color: var(--ink); background: transparent; border: var(--line-hair) solid var(--ink); border-radius: 0; padding: var(--space-1) var(--space-2); }
+#kscu-playlists .k-btn:hover { background: var(--ink); color: var(--paper); }
+#kscu-playlists .k-btn:focus-visible, #kscu-playlists input:focus-visible, #kscu-playlists a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+#kscu-playlists .k-btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+#kscu-playlists .k-btn:disabled { opacity: .45; cursor: default; background: transparent; color: var(--ink); }
+#kscu-playlists .k-btn--mono { font-family: var(--font-mono); font-weight: 500; text-transform: none; }
+#kscu-playlists .k-track { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; min-height: 56px; border-bottom: var(--line-hair) solid var(--ink); }
+#kscu-playlists .k-track:last-child { border-bottom: 0; }
+#kscu-playlists .k-track__art { width: 56px; height: 56px; object-fit: cover; display: block; border-right: var(--line-hair) solid var(--ink); background: var(--paper-card); }
+#kscu-playlists .k-track__text { min-width: 0; padding: var(--space-1) var(--space-2); }
+#kscu-playlists .k-track__title { font: 500 16px/1.35 var(--font-sans); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  text-decoration: underline; text-decoration-color: var(--ink-muted); text-underline-offset: 3px; }
+#kscu-playlists a.k-track__title { display: flex; align-items: center; gap: 5px; max-width: 100%; text-decoration: none; }
+#kscu-playlists a.k-track__title span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  text-decoration: underline; text-decoration-color: var(--ink-muted); text-underline-offset: 3px; }
+#kscu-playlists a.k-track__title:hover span { text-decoration-color: var(--ink); text-decoration-thickness: 2px; }
+#kscu-playlists a.k-track__title .k-ico { width: 14px; height: 14px; color: var(--ink-muted); }
+#kscu-playlists a.k-track__title:hover .k-ico { color: var(--ink); }
+#kscu-playlists a.k-track__when { display: inline-flex; align-items: center; gap: 4px; color: var(--ink); text-decoration: underline; text-decoration-color: var(--ink-muted); text-underline-offset: 3px; }
+#kscu-playlists a.k-track__when:hover { text-decoration-thickness: 2px; text-decoration-color: var(--ink); }
+#kscu-playlists a.k-track__when .k-ico { width: 14px; height: 14px; }
+#kscu-playlists .k-track__artist { font: 400 14px/1.4 var(--font-sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#kscu-playlists .k-track__aside { font: 500 13px/1.4 var(--font-mono); color: var(--ink-muted); padding: 0 var(--space-3) 0 var(--space-2); white-space: nowrap; text-align: right; display: flex; align-items: center; gap: 8px; }
+#kscu-playlists .k-live { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 9999px; background: var(--signal); animation: ks-pulse 3s infinite; }
+@keyframes ks-pulse { 0% { transform: scale(.95); box-shadow: 0 0 0 0 rgba(191,81,77,.7); } 70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(191,81,77,0); } 100% { transform: scale(.95); box-shadow: 0 0 0 0 rgba(191,81,77,0); } }
+#kscu-playlists ::selection { background: var(--gold); color: var(--ink); }
+#kscu-playlists h1, #kscu-playlists h2 { margin: 0; }
+/* hand-drawn icons (sprite above): same pen as the doodles, wobble on hover */
+#kscu-playlists .k-ico { width: 20px; height: 20px; flex: none; display: block; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2.1;
+  stroke-linecap: round; stroke-linejoin: round; }
+#kscu-playlists .k-ico .k-ink__fill { fill: currentColor; stroke: none; }
+#kscu-playlists :is(.k-btn, .pl-step, .pl-clear, .pl-date, a):hover .k-ico { animation: ks-boil var(--k-boil) steps(1, end) infinite; }
+#kscu-playlists .k-mark { background: linear-gradient(transparent 55%, var(--gold) 55%, var(--gold) 88%, transparent 88%); color: inherit; padding: 0 1px; }
+
+/* hand-drawn doodles */
+#kscu-playlists .k-ink { display: block; overflow: visible; color: var(--ink); }
+#kscu-playlists .k-ink path, #kscu-playlists .k-ink circle, #kscu-playlists .k-ink line { fill: none; stroke: currentColor; stroke-width: var(--line-pen); stroke-linecap: round; stroke-linejoin: round; }
+#kscu-playlists .k-ink .k-ink__fill { fill: currentColor; stroke: none; }
+#kscu-playlists .k-ink .k-ink__signal { fill: var(--signal); stroke: none; }
+#kscu-playlists .k-ink--boil { animation: ks-boil var(--k-boil) steps(1, end) infinite; }
+@keyframes ks-boil { 0% { filter: url(#ks-boil-a); } 33% { filter: url(#ks-boil-b); } 66% { filter: url(#ks-boil-c); } 100% { filter: url(#ks-boil-a); } }
+#kscu-playlists .k-ink--draw [pathLength] { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ks-draw 1.2s steps(12, end) forwards; }
+#kscu-playlists .k-ink--draw [pathLength]:nth-of-type(2) { animation-delay: .15s; }
+#kscu-playlists .k-ink--draw [pathLength]:nth-of-type(3) { animation-delay: .3s; }
+@keyframes ks-draw { to { stroke-dashoffset: 0; } }
+#kscu-playlists .k-ink__wave { opacity: 0; animation: ks-wave calc(var(--k-frame) * 4) steps(1, end) infinite; }
+#kscu-playlists .k-ink__wave:nth-of-type(2) { animation-delay: var(--k-frame); }
+#kscu-playlists .k-ink__wave:nth-of-type(3) { animation-delay: calc(var(--k-frame) * 2); }
+@keyframes ks-wave { 0% { opacity: 1; } 75% { opacity: 0; } }
+#kscu-playlists .k-ink__travel { offset-rotate: 0deg; animation: ks-travel 3s steps(24, end) infinite; }
+@keyframes ks-travel { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+#kscu-playlists .k-ink__spin { transform-box: fill-box; transform-origin: center; animation: ks-spin 2s steps(8, end) infinite; }
+@keyframes ks-spin { to { transform: rotate(360deg); } }
+#kscu-playlists .k-enter { animation: ks-enter calc(var(--k-frame) * 2) steps(2, end) both; animation-delay: calc(var(--i, 0) * 60ms); }
+@keyframes ks-enter { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* ---------- page */
+#kscu-playlists .pl-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-6); align-items: end; margin: var(--space-6) 0 var(--space-6); }
+#kscu-playlists .pl-head .k-ink { width: 112px; height: 112px; }
+#kscu-playlists .pl-title { font: 800 36px/1.1 var(--font-sans); margin: 0 0 var(--space-2); letter-spacing: 0; text-transform: uppercase; }
+#kscu-playlists .pl-lede { font: 400 17px/1.5 var(--font-sans); max-width: 46rem; }
+#kscu-playlists .pl-stats { font: 500 13px/1.5 var(--font-mono); color: var(--ink-muted); margin-top: var(--space-2); }
+
+#kscu-playlists .pl-find .k-tabbox__body { padding: var(--space-3); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+#kscu-playlists .pl-search { display: flex; gap: var(--space-2); align-items: stretch; }
+#kscu-playlists .pl-search label { display: flex; align-items: center; gap: var(--space-2); flex: 1; min-width: 0; border: var(--line-hair) solid var(--ink); background: var(--paper-card); padding: 0 var(--space-2); }
+#kscu-playlists .pl-search svg { width: 26px; height: 26px; flex: none; }
+#kscu-playlists .pl-search input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--ink); font: 500 15px/1.5 var(--font-mono); padding: 8px 0; }
+#kscu-playlists .pl-search input::placeholder { color: var(--ink-muted); opacity: 1; }
+#kscu-playlists .pl-search input:focus { outline: none; }
+#kscu-playlists .pl-search input::-webkit-search-cancel-button { display: none; }
+#kscu-playlists .pl-search label:focus-within { box-shadow: inset 0 0 0 1px var(--ink); }
+#kscu-playlists .pl-clear { flex: none; display: grid; place-items: center; width: 36px; height: 36px; margin-right: -6px; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
+#kscu-playlists .pl-clear:hover { background: var(--ink); color: var(--paper); }
+#kscu-playlists .pl-clear[hidden] { display: none; }
+#kscu-playlists .pl-days { display: flex; gap: var(--space-2); align-items: center; overflow-x: auto; padding-bottom: 2px; scrollbar-width: thin; }
+#kscu-playlists .pl-days .k-btn { flex: none; min-width: 74px; flex-direction: column; gap: 0; line-height: 1.25; padding: 6px var(--space-2); }
+#kscu-playlists .pl-days .k-btn small { font: 500 11px/1.3 var(--font-mono); text-transform: none; }
+/* time-zone switch: two little clocks, each showing the real time in that zone (dark face at night) */
+#kscu-playlists .pl-date { position: relative; flex: none; display: flex; align-items: center; gap: 6px; height: 46px; padding: 0 var(--space-2);
+  border: var(--line-hair) solid var(--ink); background: var(--paper-card); cursor: pointer; }
+#kscu-playlists .pl-date:hover, #kscu-playlists .pl-date:focus-within { box-shadow: inset 0 -3px 0 var(--ink); }
+#kscu-playlists .pl-date input[type="date"] { border: 0 !important; padding: 0 !important; height: auto !important; background: transparent !important; cursor: pointer; }
+#kscu-playlists .pl-date input::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: auto; height: auto; opacity: 0; cursor: pointer; }
+#kscu-playlists .pl-days input[type="date"] { flex: none; font: 500 14px/1.5 var(--font-mono); color: var(--ink); background: var(--paper-card); border: var(--line-hair) solid var(--ink); border-radius: 0; padding: 6px var(--space-2); height: 46px; }
+
+/* jump-to-hour strip: sticks to the top of the window while you scroll a day, and lights up the hour you're looking at */
+#kscu-playlists .pl-hours { position: sticky; top: 0; z-index: 5; display: flex; align-items: stretch; margin-top: -1px;
+  border: var(--line-hair) solid var(--ink); background: var(--paper); }
+#kscu-playlists .pl-hours.is-stuck { box-shadow: 0 3px 0 rgba(17,24,39,.08); }
+#kscu-playlists .pl-hours__day { flex: none; display: flex; align-items: stretch; border-right: var(--line-hair) solid var(--ink); }
+#kscu-playlists .pl-hours__day span { display: flex; align-items: center; padding: 0 4px; font: 700 12px/1.2 var(--font-sans); text-transform: uppercase; white-space: nowrap; }
+#kscu-playlists .pl-step { appearance: none; display: grid; place-items: center; width: 34px; padding: 0; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
+#kscu-playlists .pl-step:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
+#kscu-playlists .pl-step:disabled { color: var(--ink-muted); opacity: .35; cursor: default; }
+#kscu-playlists .pl-step:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
+/* the hours as a radio tuning dial: the red needle stays put in the middle, and the scale (ticks, hours,
+   a thin colour band per show) slides underneath it with a little spring when you scroll, click or drag. */
+#kscu-playlists .pl-hours__list { --cell: 58px; position: relative; flex: 1; min-width: 0; overflow: clip; background: var(--paper-card); touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+#kscu-playlists .pl-hours__list.is-dragging { cursor: grabbing; }
+#kscu-playlists .pl-dial { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(var(--n, 24), var(--cell)); width: calc(var(--n, 24) * var(--cell)); height: 100%;
+  transform: translateX(var(--x, 0px));
+  transition: transform .75s linear(0, .25 9%, .7 20%, 1.06 33%, 1.1 40%, 1.04 52%, .985 64%, 1.003 80%, 1); }
+#kscu-playlists .pl-hours__list.is-dragging .pl-dial, #kscu-playlists .pl-dial.no-anim { transition: none; }
+/* the whole dial is one surface you grab; the hours are just numbers printed on the scale (tap one to tune to it) */
+#kscu-playlists .pl-hour { appearance: none; position: relative; z-index: 1; border: 0; background: transparent; color: var(--ink); cursor: inherit; min-width: 0; height: 58px;
+  padding: 12px 0 0; font: 600 12px/1 var(--font-mono); display: flex; align-items: flex-start; justify-content: center; -webkit-tap-highlight-color: transparent; }
+/* dial scale: a tall tick on the hour, short ticks every quarter hour */
+#kscu-playlists .pl-hour::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 9px; pointer-events: none;
+  background: linear-gradient(var(--ink), var(--ink)) 0 0 / 1px 9px no-repeat,
+              repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), var(--ink-muted) calc(25% - 1px) 25%) 0 0 / 100% 5px no-repeat; opacity: .55; }
+#kscu-playlists .pl-hour.is-midnight::before { background: linear-gradient(var(--ink), var(--ink)) 0 0 / 2px 44px no-repeat; opacity: .8; }
+#kscu-playlists .pl-hour__win { display: inline-grid; place-items: center; height: 28px; padding: 0 4px; white-space: nowrap; }
+#kscu-playlists .pl-hour[aria-current="true"] .pl-hour__win { font-weight: 800; }
+/* midnight is printed as the date, in a small ink tag, so you can see where one day turns into the next */
+#kscu-playlists .pl-hour.is-midnight .pl-hour__win { height: 22px; margin-top: 3px; padding: 0 6px; background: var(--ink); color: var(--paper); font: 700 11px/1 var(--font-sans); text-transform: uppercase;
+  border-radius: 4px 3px 5px 3px / 3px 5px 3px 4px; }
+#kscu-playlists .pl-hour:disabled { color: var(--ink-muted); }
+#kscu-playlists .pl-hour:disabled .pl-hour__win { opacity: .5; }
+#kscu-playlists .pl-hour.is-midnight:disabled .pl-hour__win { background: var(--ink-muted); color: var(--paper); }
+#kscu-playlists .pl-hour:focus-visible { outline: none; }
+#kscu-playlists .pl-hour:focus-visible .pl-hour__win { outline: 2px solid var(--ink); outline-offset: 1px; border-radius: 3px; }
+/* the grip: a ridged thumbwheel along the bottom, coloured by show (same colour as the dot by that show's name) */
+#kscu-playlists .pl-band { position: absolute; left: 0; right: 0; bottom: 0; height: 13px; border-top: 1.5px solid var(--ink);
+  background: repeating-linear-gradient(90deg, rgba(17,24,39,.42) 0 1.5px, transparent 1.5px 5px), var(--band, transparent); }
+#kscu-playlists .pl-band[style*="transparent"] { background-color: var(--paper); }
+/* the tuner window: fixed in the middle, the numbers roll behind it like the date on a watch */
+#kscu-playlists .pl-window { position: absolute; z-index: 0; left: 50%; top: 11px; height: 30px; width: calc(var(--cell) - 8px); translate: -50% 0; pointer-events: none;
+  background: var(--gold); border: 2px solid var(--ink); border-radius: 6px 5px 7px 5px / 5px 7px 5px 6px; box-shadow: inset 0 3px 0 rgba(17,24,39,.18); }
+/* the needle: a tip over the ticks and a stem over the show band, with a gap so the window under it stays readable.
+   When the scale lands it gets a small nudge and sways back. */
+#kscu-playlists .pl-needle { position: absolute; z-index: 3; left: 50%; top: -1px; bottom: 0; width: 14px; margin-left: -7px; pointer-events: none; transform-origin: 50% 0; }
+#kscu-playlists .pl-needle svg { width: 100%; height: 100%; overflow: visible; display: block; }
+#kscu-playlists .pl-needle path { fill: none; stroke: var(--signal); stroke-width: 2.2; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+#kscu-playlists .pl-needle .tip { fill: var(--signal); stroke: none; }
+#kscu-playlists .pl-needle.is-sway { animation: pl-sway .9s ease-out 1; }
+@keyframes pl-sway { 0% { transform: rotate(0); } 18% { transform: rotate(var(--lean, 5deg)); } 40% { transform: rotate(calc(var(--lean, 5deg) * -.55)); }
+  62% { transform: rotate(calc(var(--lean, 5deg) * .25)); } 82% { transform: rotate(calc(var(--lean, 5deg) * -.08)); } 100% { transform: rotate(0); } }
+/* the end of the dial: the scale fades out after the current hour and stops at a NOW tag with notes drifting out of it */
+#kscu-playlists .pl-future { position: absolute; top: 0; bottom: 0; right: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--paper-card) 55%, transparent), var(--paper-card) 70px); }
+#kscu-playlists .pl-now { position: absolute; z-index: 2; top: 0; bottom: 0; width: 0; pointer-events: none; }
+#kscu-playlists .pl-now::before { content: ""; position: absolute; left: -1px; top: 3px; bottom: 15px; width: 2px; background: var(--ink); border-radius: 2px; }
+#kscu-playlists .pl-now b { position: absolute; left: 7px; top: 13px; height: 26px; display: grid; place-items: center; padding: 0 8px; background: var(--ink); color: var(--paper);
+  font: 800 11px/1 var(--font-sans); letter-spacing: .06em; border-radius: 6px 5px 7px 5px / 5px 7px 5px 6px; }
+/* two notes float up out of the tag into the empty space ahead, one after the other */
+#kscu-playlists .pl-now svg { position: absolute; left: 52px; top: 8px; width: 22px; height: 30px; overflow: visible; }
+#kscu-playlists .pl-now .note { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; opacity: 0;
+  animation: pl-note 3.2s cubic-bezier(.2, .7, .3, 1) infinite; }
+#kscu-playlists .pl-now .note .head { fill: var(--ink); stroke: none; }
+#kscu-playlists .pl-now .note:nth-child(2) { animation-delay: 1.6s; }
+@keyframes pl-note { 0% { transform: translate(0, 10px); opacity: 0; } 20% { opacity: .9; } 65% { opacity: .9; } 100% { transform: translate(10px, -8px); opacity: 0; } }
+/* show colour dot next to a show's name in the list, drawn a little lumpy */
+#kscu-playlists .pl-chip { flex: none; width: 12px; height: 12px; background: var(--c); border: 1.5px solid var(--ink); border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%; }
+/* one block per day; the list keeps going into older days as you scroll */
+#kscu-playlists .pl-dayblock + .pl-dayblock { margin-top: var(--space-8); }
+#kscu-playlists .pl-dayblock h2.pl-dayhead { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0 0 var(--space-4); font: 700 15px/1.2 var(--font-sans); text-transform: uppercase; }
+/* the day heading: one day-date window like on a watch (an ink bezel with two recessed apertures), Sundays in red like a watch's day wheel */
+#kscu-playlists .pl-datewin { display: inline-flex; gap: 3px; padding: 3px; background: var(--ink); border-radius: 9px 7px 10px 7px / 7px 10px 7px 9px; }
+#kscu-playlists .pl-datewin > span { display: grid; place-items: center; height: 28px; padding: 0 9px; background: var(--paper-card); color: var(--ink); font: 700 15px/1 var(--font-mono);
+  box-shadow: inset 0 3px 3px rgba(17,24,39,.3), inset 0 -1px 0 rgba(255,255,255,.7); }
+#kscu-playlists .pl-datewin > span:first-child { border-radius: 6px 2px 2px 6px; }
+#kscu-playlists .pl-datewin > span:last-child { border-radius: 2px 6px 6px 2px; min-width: 38px; }
+#kscu-playlists .pl-datewin.is-sun > span:first-child { color: var(--signal); }
+/* newest-first rail down the left edge: a line with a label that rides along under the strip */
+#kscu-playlists .pl-timeline { position: relative; overflow-anchor: none; }
+#kscu-playlists .pl-rail { display: none; }
+@media (min-width: 900px) {
+  #kscu-playlists .pl-rail { display: block; position: absolute; top: 6px; bottom: 0; left: -34px; width: 20px; pointer-events: none; }
+  #kscu-playlists .pl-rail::before { content: ""; position: absolute; left: 9px; top: 0; bottom: 0; width: 2px; border-radius: 2px;
+    background: linear-gradient(var(--ink) 0 60%, color-mix(in srgb, var(--ink) 0%, transparent)); opacity: .5; }
+  #kscu-playlists .pl-rail__tag { position: sticky; top: 84px; display: grid; justify-items: center; gap: 4px; padding: 6px 0; background: var(--paper);
+    font: 700 11px/1 var(--font-sans); text-transform: uppercase; letter-spacing: .06em; color: var(--ink); }
+  #kscu-playlists .pl-rail__tag span { writing-mode: vertical-rl; }
+  #kscu-playlists .pl-rail__tag .k-ico { width: 16px; height: 16px; rotate: 90deg; }
+  #kscu-playlists .pl-dayhead .pl-order { display: none; }
+}
+#kscu-playlists .pl-order { display: inline-flex; align-items: center; gap: 2px; }
+#kscu-playlists .pl-order .k-ico { width: 14px; height: 14px; rotate: 90deg; }
+/* back to the top: appears once you've scrolled into the list */
+#kscu-playlists .pl-top { position: fixed; z-index: 20; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); display: grid; place-items: center;
+  width: 48px; height: 48px; padding: 0; border: 2px solid var(--ink); background: var(--paper-card); color: var(--ink); cursor: pointer;
+  border-radius: 52% 48% 50% 50% / 50% 52% 48% 50%; box-shadow: 0 3px 0 var(--ink); transition: translate .2s steps(3, end), opacity .2s steps(3, end); }
+#kscu-playlists .pl-top[hidden] { display: grid; opacity: 0; translate: 0 12px; pointer-events: none; visibility: hidden; }
+#kscu-playlists .pl-top:hover { background: var(--gold); }
+#kscu-playlists .pl-top:active { translate: 0 2px; box-shadow: 0 1px 0 var(--ink); }
+#kscu-playlists .pl-top:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+#kscu-playlists .pl-top .k-ico { rotate: -90deg; width: 22px; height: 22px; }
+#kscu-playlists .pl-top:hover .k-ico { animation: ks-boil var(--k-boil) steps(1, end) infinite; }
+#kscu-playlists .pl-dayhead small { font: 500 13px/1.3 var(--font-mono); color: var(--ink-muted); text-transform: none; }
+#kscu-playlists .pl-dayempty { padding: var(--space-3) var(--space-4); border: var(--line-hair) dashed var(--ink-muted); font: 500 13px/1.5 var(--font-mono); color: var(--ink-muted); }
+#kscu-playlists .pl-laterbtn { margin-bottom: var(--space-4); gap: var(--space-2); }
+#kscu-playlists .pl-laterbtn .k-ico { rotate: -90deg; }
+#kscu-playlists .pl-tail .pl-empty { margin-top: var(--space-6); }
+#kscu-playlists .pl-hours[hidden] { display: none; }
+
+#kscu-playlists .pl-status { min-height: 1.5em; margin: var(--space-4) 0 var(--space-2); font: 500 13px/1.5 var(--font-mono); color: var(--ink-muted); display: flex; gap: var(--space-3); align-items: center; flex-wrap: wrap; }
+#kscu-playlists .pl-shows { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+#kscu-playlists .pl-show { min-width: 0; }
+#kscu-playlists .pl-show .k-tabbox__tab:first-child { max-width: 75%; }
+#kscu-playlists .pl-show .pl-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#kscu-playlists .pl-show .pl-dj { font: 500 13px/1.5 var(--font-mono); text-transform: none; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#kscu-playlists .pl-gap { display: flex; gap: var(--space-2); align-items: center; padding: var(--space-2) var(--space-3); border-bottom: var(--line-hair) dashed var(--ink-muted);
+  font: 500 13px/1.4 var(--font-mono); color: var(--ink-muted); background: var(--paper); }
+#kscu-playlists .pl-gap .k-ico { width: 18px; height: 18px; color: var(--ink); }
+#kscu-playlists .pl-gap:last-child { border-bottom: 0; }
+#kscu-playlists .pl-dayhead { font: 700 14px/1.5 var(--font-sans); text-transform: uppercase; margin: var(--space-2) 0 calc(-1 * var(--space-4)); }
+
+#kscu-playlists .pl-empty { display: grid; justify-items: center; gap: var(--space-3); text-align: center; padding: var(--space-8) var(--space-4); border: var(--line-hair) solid var(--ink); }
+#kscu-playlists .pl-empty .k-ink { width: 96px; height: 96px; }
+#kscu-playlists .pl-empty p { font: 500 14px/1.5 var(--font-mono); max-width: 34rem; }
+#kscu-playlists .pl-loading .k-ink { width: 220px; height: 70px; }
+#kscu-playlists .pl-more { display: flex; justify-content: center; margin-top: var(--space-4); }
+#kscu-playlists .pl-daynav { display: flex; justify-content: space-between; gap: var(--space-2); margin-top: var(--space-4); }
+#kscu-playlists .pl-daynav .k-btn { min-height: 44px; padding: 6px var(--space-3); }
+#kscu-playlists .pl-daynav .pl-later { margin-left: auto; text-align: right; }
+#kscu-playlists .pl-daynav small { font: 500 12px/1.3 var(--font-mono); text-transform: none; }
+#kscu-playlists :is(h2, h3).k-tabbox__tab { font: 700 14px/1.5 var(--font-sans); margin: 0; }
+#kscu-playlists .pl-foot { margin-top: var(--space-8); font: 500 12px/1.6 var(--font-mono); color: var(--ink-muted); border-top: var(--line-hair) solid var(--ink); padding-top: var(--space-2); }
+
+@media (max-width: 760px) {
+  #kscu-playlists .pl-head { grid-template-columns: 1fr; gap: var(--space-2); }
+  #kscu-playlists .pl-head .k-ink { width: 80px; height: 80px; }
+  #kscu-playlists .pl-title { font-size: 30px; }
+  #kscu-playlists .k-track__whenday { display: none; }   /* the group heading already says the day */
+  /* phones: one row you can swipe sideways, with finger-sized hours */
+  #kscu-playlists .pl-hours__list { --cell: 52px; }
+  #kscu-playlists .pl-hour { font-size: 13px; }
+  #kscu-playlists .pl-dayhead small { flex-basis: 100%; }
+  #kscu-playlists .pl-hours__day span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }   /* the day heading below says it; the dial gets the room */
+  #kscu-playlists .pl-step { width: 36px; }
+  #kscu-playlists .k-track { grid-template-columns: 48px minmax(0, 1fr) auto; min-height: 48px; }
+  #kscu-playlists .k-track__art { width: 48px; height: 48px; }
+  #kscu-playlists .k-track__aside { padding-right: var(--space-2); }
+  #kscu-playlists .pl-show .k-tabbox__tab:first-child { max-width: none; flex: 0 1 auto; }
+  #kscu-playlists .pl-show .k-tabbox__tab--quiet { flex: none; font-size: 11.5px; padding: 4px 6px; }
+  #kscu-playlists .pl-show .pl-name { flex: 0 1 auto; min-width: 3em; }
+  #kscu-playlists .pl-show .pl-dj { flex: 0 3 auto; min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #kscu-playlists .k-live, #kscu-playlists .k-ink--boil, #kscu-playlists .k-ink__wave, #kscu-playlists .k-ink__travel,
+  #kscu-playlists .k-ink__spin, #kscu-playlists .k-enter, #kscu-playlists .k-ink--draw [pathLength] { animation: none; }
+  #kscu-playlists .k-ink__wave { opacity: 1; }
+  #kscu-playlists .k-ink--draw [pathLength] { stroke-dashoffset: 0; }
+  #kscu-playlists .k-ink--boil { filter: none; }
+  #kscu-playlists .pl-dial { transition: none; }
+  #kscu-playlists .pl-needle.is-sway { animation: none; }
+  #kscu-playlists .pl-now .note { animation: none; opacity: 1; }
+  #kscu-playlists .pl-now .note:nth-child(2) { display: none; }
+}
+</style>
+
+<div id="kscu-playlists" class="not-prose">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="ks-boil-a"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="ks-boil-b"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="ks-boil-c"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <!-- navigation icons: drawn by hand on a 24-unit grid, one pen weight; they wobble (boil) on hover like the homepage doodles -->
+    <symbol id="ki-left" viewBox="0 0 24 24"><path d="M19.6 12.3 C14.9 12.1 9.7 11.8 4.9 12.1"/><path d="M10.3 6.3 C8.4 8.3 6.7 10.1 4.7 12.1 C6.8 13.9 8.6 15.8 10.5 17.8"/></symbol>
+    <symbol id="ki-right" viewBox="0 0 24 24"><path d="M4.4 11.8 C9.1 12 14.3 12.3 19.1 12"/><path d="M13.7 6.2 C15.6 8.2 17.3 10 19.3 11.9 C17.2 13.8 15.4 15.6 13.5 17.7"/></symbol>
+    <symbol id="ki-cal" viewBox="0 0 24 24"><path d="M4.2 6.3 C9.4 5.9 14.6 6.1 19.8 6.2 C19.9 10.6 20.1 15.2 19.7 19.8 C14.5 20.1 9.3 19.9 4.3 19.7 C4 15.1 4.1 10.7 4.2 6.3 Z"/><path d="M4.4 10.3 C9.5 10 14.6 10.4 19.6 10.1"/><path d="M8.3 3.5 L8.4 7.9 M15.7 3.6 L15.6 8"/><circle class="k-ink__fill" cx="8.6" cy="14.1" r="1.15"/><circle class="k-ink__fill" cx="12.1" cy="14.2" r="1.15"/><circle class="k-ink__fill" cx="15.6" cy="14" r="1.15"/><circle class="k-ink__fill" cx="8.7" cy="17.1" r="1.15"/></symbol>
+    <symbol id="ki-globe" viewBox="0 0 24 24"><path d="M12 3.4 C16.9 3.3 20.7 7.2 20.6 12.1 C20.5 16.9 16.8 20.7 11.9 20.6 C7.1 20.5 3.3 16.8 3.4 11.9 C3.5 7.2 7.2 3.5 12 3.4 Z"/><path d="M12.1 3.7 C8.5 7.8 8.4 16.3 12 20.4 M12 3.7 C15.5 7.9 15.6 16.2 12.1 20.4"/><path d="M3.8 12.1 C9.2 11.8 14.8 12.3 20.3 11.9"/></symbol>
+    <symbol id="ki-x" viewBox="0 0 24 24"><path d="M6.2 6.4 C10.1 10.3 14 14.1 17.8 17.9 M17.6 6.1 C13.9 10 10.1 13.9 6.3 17.7"/></symbol>
+    <symbol id="ki-out" viewBox="0 0 24 24"><path d="M13.4 4.6 C15.4 4.5 17.4 4.6 19.4 4.5 C19.5 6.5 19.4 8.4 19.5 10.4"/><path d="M19.2 4.8 C16.2 7.8 13.3 10.7 10.4 13.6"/><path d="M10.6 5.6 C8.5 5.5 6.4 5.7 4.6 5.6 C4.5 10.1 4.4 14.8 4.6 19.4 C9.2 19.5 13.9 19.6 18.5 19.4 C18.6 17.3 18.4 15.3 18.5 13.4"/></symbol>
+    <symbol id="ki-cut" viewBox="0 0 24 24"><path d="M6.4 3.9 C8 3.8 9.2 5.1 9.1 6.6 C9 8.1 7.8 9.3 6.3 9.2 C4.8 9.1 3.7 7.9 3.8 6.4 C3.9 5 5 3.9 6.4 3.9 Z"/><path d="M6.4 14.8 C8 14.7 9.2 16 9.1 17.5 C9 19 7.8 20.2 6.3 20.1 C4.8 20 3.7 18.8 3.8 17.3 C3.9 15.9 5 14.8 6.4 14.8 Z"/><path d="M8.7 8.2 C12.7 11.1 16.6 14.1 20.4 17.5 M8.6 15.9 C12.6 12.9 16.5 9.8 20.3 6.6"/></symbol>
+  </svg>
+
+  <header class="pl-head">
+    <svg class="k-ink k-ink--boil" viewBox="0 0 96 96" aria-hidden="true">
+      <path d="M47 88 L48.6 40.5 L50.2 88.4"/><path d="M46.6 78 L50.9 70.2 M50.8 78.3 L46.9 70 M47.3 62 L50.4 54.3 M50.2 61.8 L47.5 54"/>
+      <path d="M39.6 89.2 Q48 87.4 57.3 89.4"/><circle class="k-ink__signal" cx="48.6" cy="36.8" r="3.4"/>
+      <g><g class="k-ink__wave"><path d="M42.2 30.8 Q38.4 37.2 42.4 43.6"/><path d="M55 30.6 Q58.9 37 55.3 43.5"/></g>
+         <g class="k-ink__wave"><path d="M37.1 25.6 Q30.3 37.4 37.5 48.2"/><path d="M60.1 25.8 Q67 37.1 59.8 48.4"/></g>
+         <g class="k-ink__wave"><path d="M31.4 20.8 Q21.8 37.2 31.9 53.4"/><path d="M65.7 20.6 Q75.2 37 65.2 53.3"/></g></g>
+    </svg>
+    <div>
+      <h1 class="pl-title">Playlists</h1>
+      <p class="pl-lede">Every song played on KSCU 103.3 FM, logged a few minutes after it airs. Pick a day, tap an hour, or search for that song you heard.</p>
+      <p class="pl-stats" id="pl-stats">&nbsp;</p>
+    </div>
+  </header>
+
+  <section class="pl-find" aria-label="Find a song">
+    <div class="k-tabbox__tabs"><span class="k-tabbox__tab">Find a song</span><span class="k-tabbox__tab k-tabbox__tab--quiet" aria-hidden="true">(&#x2310;&#x25A0;_&#x25A0;)</span></div>
+    <div class="k-tabbox__body">
+      <form class="pl-search" id="pl-search" role="search">
+        <label>
+          <svg class="k-ink k-ink--draw" viewBox="0 0 96 96" aria-hidden="true">
+            <path pathLength="1" d="M40 14 C55.2 13.6 66.1 25 65.7 39.6 C65.3 53.9 54 64.4 40.2 64.1 C26 63.8 15.4 52.6 15.8 38.8 C16.2 25.4 26.5 14.3 40 14 Z" style="stroke-width:7"/>
+            <path pathLength="1" d="M58.4 57.2 L80.6 80.1" style="stroke-width:11"/>
+          </svg>
+          <span class="sr">Search songs and artists</span>
+          <input id="pl-q" type="search" placeholder="song or artist" autocomplete="off" enterkeyhint="search">
+          <button class="pl-clear" id="pl-clear" type="button" aria-label="Clear search and go back to today" hidden><svg class="k-ico" aria-hidden="true"><use href="#ki-x"/></svg></button>
+        </label>
+        <button class="k-btn" type="submit">Search</button>
+      </form>
+      <div class="pl-days" id="pl-days" aria-label="Pick a day"></div>
+    </div>
+  </section>
+  <nav class="pl-hours" id="pl-hours" aria-label="Jump to an hour" hidden></nav>
+
+  <p class="pl-status" id="pl-status" role="status" aria-live="polite"></p>
+  <div id="pl-view"></div>
+  <button class="pl-top" id="pl-top" type="button" hidden aria-label="Back to the top" title="Back to the top"><svg class="k-ico" aria-hidden="true"><use href="#ki-right"/></svg></button>
+  <p class="pl-foot"><span id="pl-stale"></span><span id="pl-foot">Times are Pacific.</span> Songs come from the station's now-playing feed and are saved every 10 minutes. Song links open in Spotify.</p>
+</div>
+
+<script>
+(() => {
+"use strict";
+const ROOT = document.getElementById("kscu-playlists");
+if (!ROOT) return;
+
+// ------------------------------------------------------------------ data sources
+const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+const DATA = (LOCAL && new URLSearchParams(location.search).get("data")) ||
+  "https://raw.githubusercontent.com/GrantSwanson117/kscu-site/playlist-data/";
+const LIVE_API = "https://kscuapi.org/tracks/recent";   // the last 10 songs; only answers kscu.org
+const STATION_TZ = "America/Los_Angeles";              // the log's files are station (Pacific) days
+const HOME_TZ = (LOCAL && new URLSearchParams(location.search).get("tz")) ||   // ?tz= is for testing on a local copy only
+  (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || STATION_TZ; } catch (e) { return STATION_TZ; } })();
+const SEARCH_STEP = 14;                                 // days searched per "search further back"
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+// ------------------------------------------------------------------ time zones
+// Days, hours and clock times follow the listener's own time zone, so "Today" and "9pm" mean their today and their
+// 9pm. They can switch to station time (Pacific) instead; the choice is remembered on this device.
+const fmtCache = {};
+function partsIn(tz, d) {
+  const f = fmtCache[tz] || (fmtCache[tz] = new Intl.DateTimeFormat("en-US", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }));
+  const p = Object.fromEntries(f.formatToParts(d).map(x => [x.type, x.value]));
+  return { day: `${p.year}-${p.month}-${p.day}`, hour: +p.hour % 24, minute: +p.minute };
+}
+// does the listener's zone keep different hours from the station's? (checked over the next year, for daylight saving)
+const AWAY = HOME_TZ !== STATION_TZ && [0, 91, 182, 273].some(k => {
+  const d = new Date(Date.now() + k * 864e5); const a = partsIn(HOME_TZ, d), b = partsIn(STATION_TZ, d);
+  return a.hour !== b.hour || a.minute !== b.minute || a.day !== b.day;
+});
+const viewTZ = HOME_TZ;                                   // times always read on the listener's own clock
+const local = d => partsIn(viewTZ, d);                  // a moment, on the clock the listener is reading
+const stationDay = d => partsIn(STATION_TZ, d).day;     // which log file a moment is in
+const placeName = tz => (tz.split("/").pop() || tz).replace(/_/g, " ");
+const zoneAbbr = tz => { try { return new Intl.DateTimeFormat("en-US", { timeZone: tz, timeZoneName: "short" }).formatToParts(new Date()).find(x => x.type === "timeZoneName").value; } catch (e) { return ""; } };
+const clock = d => d.toLocaleTimeString("en-US", { timeZone: viewTZ, hour: "numeric", minute: "2-digit" }).replace(" ", "").toLowerCase();
+const hourLabel = h => `${h % 12 || 12}${h < 12 ? "a" : "p"}`;
+const hourLong = h => `${h % 12 || 12}${h < 12 ? "am" : "pm"}`;
+// a calendar day ("2026-12-19") as a Date at noon UTC, for labels and date math only
+const dayDate = day => new Date(`${day}T12:00:00Z`);
+const dayLabel = (day, opts) => dayDate(day).toLocaleDateString("en-US", Object.assign({ timeZone: "UTC" }, opts));
+function addDays(day, n) { const d = dayDate(day); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+const today = () => local(new Date()).day;
+function ago(iso) {
+  const m = Math.round((Date.now() - Date.parse(iso)) / 60000);
+  if (m < 1) return "just now"; if (m < 60) return `${m} min ago`;
+  const h = Math.round(m / 60); return h < 48 ? `${h} hr ago` : `${Math.round(h / 24)} days ago`;
+}
+
+// ------------------------------------------------------------------ fetching
+let index = null;                  // {updated, first, last, days: {day: count}}
+const dayCache = new Map();        // day -> Promise<{tracks, gaps}>
+async function getJSON(url, fresh) {
+  const r = await fetch(url, { cache: fresh ? "no-cache" : "default" });
+  if (!r.ok) throw new Error(`${r.status} for ${url}`);
+  return r.json();
+}
+// one station day's file (Pacific), fetched once
+function loadFile(sday) {
+  if (!dayCache.has(sday)) {
+    const fresh = sday >= addDays(partsIn(STATION_TZ, new Date()).day, -1);
+    dayCache.set(sday, (index && index.days[sday]) ? getJSON(`${DATA}days/${sday}.json`, fresh).catch(() => ({ tracks: [], gaps: [] }))
+      : Promise.resolve({ tracks: [], gaps: [] }));
+  }
+  return dayCache.get(sday);
+}
+// one day on the listener's clock: the songs from the (up to 3) station days it overlaps
+async function loadDay(day) {
+  if (viewTZ === STATION_TZ) return loadFile(day);
+  const files = await Promise.all([addDays(day, -1), day, addDays(day, 1)].map(loadFile));
+  const tracks = [], gaps = [], seen = new Set();
+  for (const f of files) {
+    for (const t of f.tracks) if (local(new Date(t.t)).day === day) tracks.push(t);
+    for (const g of f.gaps || []) {
+      const k = g.from + g.to;
+      if (!seen.has(k) && (local(new Date(g.from)).day === day || local(new Date(g.to)).day === day)) { seen.add(k); gaps.push(g); }
+    }
+  }
+  return { tracks, gaps };
+}
+// the station API's last 10 songs, so today's view is current to the minute (only works on kscu.org)
+let liveTracks = [];
+async function loadLive() {
+  try {
+    const r = await fetch(LIVE_API, { cache: "no-store" });
+    if (!r.ok) return;
+    const list = await r.json();
+    liveTracks = (Array.isArray(list) ? list : []).filter(x => x && x.played_at && x.name).map(x => ({
+      t: new Date(x.played_at).toISOString().replace(/\.\d{3}Z$/, "Z"), n: String(x.name), a: String(x.artists || ""),
+      s: /^[0-9A-Za-z]{22}$/.test(x.id || "") ? x.id : undefined,
+      i: (/^https:\/\/i\.scdn\.co\/image\/([0-9a-f]{20,64})$/.exec(x.image || "") || [])[1],
+      y: /^\d{4}/.test(x.release_date || "") ? +String(x.release_date).slice(0, 4) : undefined }));
+  } catch (e) { /* off kscu.org, or the API is down: the archive still works */ }
+}
+function withLive(day, data) {
+  if (day !== today() || !liveTracks.length) return data;
+  const have = new Set(data.tracks.map(t => t.t + (t.s || t.n)));
+  // the newest songs aren't in the log yet: borrow the show name from the song before them if it's the same hour-ish
+  const prev = data.tracks.length ? data.tracks[data.tracks.length - 1] : null;
+  const extra = liveTracks.filter(t => local(new Date(t.t)).day === day && !have.has(t.t + (t.s || t.n)))
+    .map(t => Object.assign({}, t, prev && prev.show && Date.parse(t.t) - Date.parse(prev.t) < 20 * 60000 ? { show: prev.show, dj: prev.dj } : {}));
+  if (!extra.length) return data;
+  return { tracks: data.tracks.concat(extra).sort((a, b) => a.t < b.t ? -1 : 1), gaps: data.gaps };
+}
+
+// ------------------------------------------------------------------ pieces
+const ART = id => {
+  if (!id) return "/vinyl.svg";
+  const small = id.startsWith("ab67616d0000b273") ? "ab67616d00001e02" + id.slice(16) : id;   // 300px instead of 640px
+  return `https://i.scdn.co/image/${small}`;
+};
+function trackRow(t, i, opts = {}) {
+  const d = new Date(t.t);
+  const title = opts.q ? mark(t.n, opts.q) : esc(t.n);
+  const artist = opts.q ? mark(t.a, opts.q) : esc(t.a);
+  const link = t.s ? `https://open.spotify.com/track/${t.s}` : "";
+  const isNow = opts.nowKey && opts.nowKey === t.t;
+  const at = local(d);
+  const when = opts.q   // search results: the time is a link to that hour of that day, to see what played around it
+    ? `<a class="k-track__when" href="#/${at.day}/${at.hour}" title="See what played around it"><span class="k-track__whenday">${esc(dayLabel(at.day, { month: "short", day: "numeric" }))} </span>${clock(d)}<svg class="k-ico" aria-hidden="true"><use href="#ki-right"/></svg></a>`
+    : clock(d);
+  return `<div class="k-track k-enter" style="--i:${Math.min(i, 16)}" data-slot="${slotOf(at.day, at.hour)}">
+    <img class="k-track__art" src="${esc(ART(t.i))}" alt="" loading="lazy" width="56" height="56">
+    <div class="k-track__text">
+      ${link ? `<a class="k-track__title" href="${link}" target="_blank" rel="noopener" title="${esc(t.n)} (opens in Spotify)"><span>${title}</span><svg class="k-ico" aria-hidden="true"><use href="#ki-out"/></svg><span class="sr">(opens in Spotify)</span></a>` : `<span class="k-track__title" title="${esc(t.n)}">${title}</span>`}
+      <div class="k-track__artist" title="${esc(t.a)}">${artist}${t.y ? ` <span style="color:var(--ink-muted)">&middot; ${t.y}</span>` : ""}</div>
+    </div>
+    <div class="k-track__aside">${isNow ? `<span class="k-live" title="On air now"></span><span class="sr">On air now,</span>` : ""}${when}</div>
+  </div>`;
+}
+function mark(text, q) {
+  const s = String(text || ""), lo = s.toLowerCase(), needle = q.toLowerCase();
+  let out = "", from = 0, at;
+  while (needle && (at = lo.indexOf(needle, from)) !== -1) { out += esc(s.slice(from, at)) + `<mark class="k-mark">${esc(s.slice(at, at + needle.length))}</mark>`; from = at + needle.length; }
+  return out + esc(s.slice(from));
+}
+function gapRow(g) {
+  return `<div class="pl-gap"><svg class="k-ico" aria-hidden="true"><use href="#ki-cut"/></svg>A few songs between ${clock(new Date(g.from))} and ${clock(new Date(g.to))} weren't logged.</div>`;
+}
+const doodleRecord = `<svg class="k-ink" viewBox="0 0 96 96" aria-hidden="true"><g class="k-ink__spin">
+  <path d="M48 12 C68.2 11.6 84.5 27.2 84.1 48.4 C83.7 68.1 68.4 84.4 47.6 84 C27.4 83.6 12.1 68.3 12.4 47.6 C12.7 27.5 28.1 12.3 48 12 Z"/>
+  <path d="M48.2 21.8 C62.7 22.1 74.1 33.7 73.8 48.1"/><path d="M30.2 58.5 C26.9 52.1 26.7 43.2 31.6 36.4"/><path d="M60.4 66.5 C56.8 68.9 52.4 70.1 48 70"/>
+  <circle class="k-ink__fill" cx="48" cy="48" r="10.5"/><circle cx="51.5" cy="44.5" r="1.6" style="stroke:var(--paper);stroke-width:1.6"/></g></svg>`;
+const CABLE = "M6 40 C30 39 34 12 62 12.5 S 104 56 132 55.4 S 178 20 214 21";
+const doodleCable = `<svg class="k-ink" viewBox="0 0 220 70" aria-hidden="true"><path d="${CABLE}"/>
+  <circle class="k-ink__signal k-ink__travel" r="4.5" style="offset-path:path('${CABLE}')"/></svg>`;
+function emptyBox(text) { return `<div class="pl-empty">${doodleRecord}<p>${text}</p></div>`; }
+function loading(text) { return `<div class="pl-empty pl-loading">${doodleCable}<p>${esc(text)}</p></div>`; }
+
+// group a day's songs (oldest first) into show blocks, newest block first
+function showBlocks(tracks) {
+  const blocks = [];
+  for (const t of tracks) {
+    const name = t.show || "";
+    const last = blocks[blocks.length - 1];
+    const gapMin = last ? (Date.parse(t.t) - Date.parse(last.tracks[last.tracks.length - 1].t)) / 60000 : 0;
+    if (last && last.name === name && last.dj === (t.dj || "") && gapMin < 90) last.tracks.push(t);
+    else blocks.push({ name, dj: t.dj || "", tracks: [t] });
+  }
+  return blocks.reverse();
+}
+
+// ------------------------------------------------------------------ views
+let route = { kind: "day", day: null, hour: null, q: "" };
+let searchDays = SEARCH_STEP;
+
+function renderDays(active) {
+  const t = today();
+  const first = index ? index.first : t;
+  // left to right reads like a calendar: anything older (the date picker), then the last week, ending on Today
+  let html = `<label class="pl-date" title="Pick any day since ${dayLabel(first, { month: "short", day: "numeric", year: "numeric" })}"><svg class="k-ico" aria-hidden="true"><use href="#ki-cal"/></svg><span class="sr">Any day</span><input id="pl-date" type="date" min="${first}" max="${t}" value="${active || t}"></label>`;
+  for (let n = 6; n >= 0; n--) {
+    const day = addDays(t, -n);
+    if (day < first && n > 0) continue;
+    const count = viewTZ === STATION_TZ && index && index.days[day] || 0;   // the log counts station days
+    const name = n === 0 ? "Today" : n === 1 ? "Yesterday" : dayLabel(day, { weekday: "short" });
+    html += `<button class="k-btn" type="button" data-day="${day}" aria-pressed="${day === active}">${name}<small>${dayLabel(day, { month: "short", day: "numeric" })}${count ? ` &middot; ${count}` : ""}</small></button>`;
+  }
+  const row = $("pl-days");
+  row.innerHTML = html;
+  // on narrow screens the row scrolls: start at the right end (Today), or wherever the picked day is
+  const pick = row.querySelector('[aria-pressed="true"]');
+  row.scrollLeft = row.scrollWidth;
+  if (pick) { const over = row.getBoundingClientRect().left - pick.getBoundingClientRect().left + 8; if (over > 0) row.scrollLeft -= over; }
+}
+
+// ------------------------------------------------------------------ the timeline: days run into each other
+// every hour has one number (days since 1970 x 24 + hour), so the list and the dial can carry on across midnight
+const dayNum = day => Math.round(Date.parse(`${day}T00:00:00Z`) / 86400000);
+const numDay = n => new Date(n * 86400000).toISOString().slice(0, 10);
+const slotOf = (day, h) => dayNum(day) * 24 + h;
+const slotDay = s => numDay(Math.floor(s / 24));
+const slotHour = s => ((s % 24) + 24) % 24;
+const firstDay = () => index ? index.first : today();
+const nowSlot = () => { const n = local(new Date()); return slotOf(n.day, n.hour); };
+
+// show colours: each show name always gets the same colour (so you can learn them), unless the show before it has it too
+const BANDS = ["var(--gold)", "var(--sky)", "var(--signal)", "var(--navy)", "var(--show-time)"];
+const hashName = s => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+
+// a day, ready to draw: its songs, show blocks (with colours) and a summary per hour for the dial
+const dayInfo = new Map(), dayReady = new Map();
+function getDayInfo(day, fresh) {
+  if (fresh || !dayInfo.has(day)) {
+    dayInfo.set(day, (async () => {
+      let data = await loadDay(day);
+      if (day === today()) { await liveReady; data = withLive(day, data); }
+      const blocks = showBlocks(data.tracks);            // newest first
+      let prev = -1;
+      for (const b of blocks.slice().reverse()) {        // colour oldest first, so neighbours can differ
+        if (!b.name) { b.color = "var(--hairline)"; prev = -1; continue; }
+        let c = hashName(b.name) % BANDS.length;
+        if (c === prev) c = (c + 1) % BANDS.length;
+        b.color = BANDS[c]; prev = c;
+      }
+      const hours = Array.from({ length: 24 }, () => ({ n: 0, count: {}, color: {} }));
+      for (const b of blocks) for (const t of b.tracks) {
+        const h = hours[local(new Date(t.t)).hour], k = b.name || "";
+        h.n++; h.count[k] = (h.count[k] || 0) + 1; h.color[k] = b.color;
+      }
+      for (const h of hours) { const top = Object.keys(h.count).sort((a, b) => h.count[b] - h.count[a])[0]; h.show = top || ""; h.band = top != null ? h.color[top] : ""; }
+      const info = { day, data, blocks, hours };
+      dayReady.set(day, info);
+      return info;
+    })());
+  }
+  return dayInfo.get(day);
+}
+
+// ------------------------------------------------------------------ drawing a day
+function dayBlock(info) {
+  const { day, data, blocks } = info;
+  const n = data.tracks.length;
+  const sun = dayDate(day).getUTCDay() === 0;
+  const head = `<h2 class="pl-dayhead" data-day="${day}"><span class="pl-datewin${sun ? " is-sun" : ""}"><span>${esc(dayLabel(day, { weekday: "short" }))}</span><span>${esc(dayLabel(day, { day: "numeric" }))}</span></span>
+    <span>${esc(dayLabel(day, { month: "long", year: "numeric" }))}</span><small>${day === today() ? "today &middot; " : ""}${n} song${n === 1 ? "" : "s"}${n > 1 ? ` <span class="pl-order">&middot; newest first<svg class="k-ico" aria-hidden="true"><use href="#ki-right"/></svg></span>` : ""}</small></h2>`;
+  if (!n) {
+    return `<section class="pl-dayblock" data-day="${day}">${head}<p class="pl-dayempty">${day === today()
+      ? "Nothing spun yet today. Songs show up here a few minutes after they play." : "Nothing was logged on this day."}</p></section>`;
+  }
+  const newest = data.tracks[n - 1];
+  const nowKey = (day === today() && Date.now() - Date.parse(newest.t) < 12 * 60000) ? newest.t : null;
+  const gaps = (data.gaps || []).slice();
+  let i = 0;
+  const shows = blocks.map(b => {
+    const first = new Date(b.tracks[0].t), last = new Date(b.tracks[b.tracks.length - 1].t);
+    const rows = [];
+    for (const t of b.tracks.slice().reverse()) {
+      rows.push(trackRow(t, i++, { nowKey }));
+      const g = gaps.findIndex(g => g.to === t.t);       // a gap that ended right where this song starts goes just above it
+      if (g !== -1) rows.push(gapRow(gaps.splice(g, 1)[0]));
+    }
+    return `<section class="pl-show">
+      <div class="k-tabbox__tabs"><h3 class="k-tabbox__tab">${b.name ? `<i class="pl-chip" style="--c:${b.color}" aria-hidden="true"></i>` : ""}<span class="pl-name">${b.name ? esc(b.name) : "Between shows"}</span>${b.dj ? `<span class="pl-dj">with ${esc(b.dj)}</span>` : ""}</h3>
+      <span class="k-tabbox__tab k-tabbox__tab--quiet">${clock(first)}&ndash;${clock(last)}</span></div>
+      <div class="k-tabbox__body">${rows.join("")}</div></section>`;
+  }).join("");
+  return `<section class="pl-dayblock" data-day="${day}">${head}<div class="pl-shows">${shows}</div>${gaps.length ? `<div class="k-tabbox__body" style="margin-top:var(--space-4)">${gaps.map(gapRow).join("")}</div>` : ""}</section>`;
+}
+
+// ------------------------------------------------------------------ the day view
+let loaded = [];          // days in the list, newest first
+let filling = false;
+async function showDay(day, hour) {
+  route = { kind: "day", day, hour, q: "" };
+  $("pl-q").value = "";
+  $("pl-clear").hidden = true;
+  renderDays(day);
+  const view = $("pl-view");
+  view.innerHTML = loading("Fetching the log…");
+  $("pl-status").textContent = "";
+  const info = await getDayInfo(day);
+  if (route.kind !== "day" || route.day !== day) return;           // the visitor moved on meanwhile
+  loaded = [day];
+  view.innerHTML = `<div id="pl-later"></div><div class="pl-timeline"><div class="pl-rail" aria-hidden="true"><span class="pl-rail__tag"><span>Newest</span><svg class="k-ico"><use href="#ki-right"/></svg><span>Older</span></span></div>${dayBlock(info)}</div><div class="pl-tail" id="pl-tail"></div>`;
+  renderLater();
+  activeSlot = undefined; dialAt = null;              // a fresh start: the dial appears in place rather than flying in
+  renderStrip(day, hour != null ? slotOf(day, hour) : homeSlot(day));
+  if (hour != null) jumpToSlot(slotOf(day, hour), false); else spy();
+  fill();
+}
+// the button above the list for the day after the first one shown
+function renderLater() {
+  const next = addDays(loaded[0], 1);
+  $("pl-later").innerHTML = next <= today() ? `<button class="k-btn pl-laterbtn" type="button" data-later><svg class="k-ico" aria-hidden="true"><use href="#ki-right"/></svg><span>Later: ${esc(dayLabel(next, { weekday: "long", month: "short", day: "numeric" }))}</span></button>` : "";
+}
+async function addNewer() {
+  const next = addDays(loaded[0], 1);
+  if (next > today()) return false;
+  const info = await getDayInfo(next);
+  const tl = ROOT.querySelector(".pl-timeline");
+  if (!tl || loaded[0] !== addDays(next, -1)) return false;
+  tl.querySelector(".pl-rail").insertAdjacentHTML("afterend", dayBlock(info));
+  loaded.unshift(next);
+  renderLater();
+  return true;
+}
+// keep adding older days under the list while you scroll toward its end
+async function addOlder(force) {
+  const tl = ROOT.querySelector(".pl-timeline");
+  if (!tl || filling || route.kind !== "day") return false;
+  const oldest = loaded[loaded.length - 1], next = addDays(oldest, -1);
+  if (next < firstDay()) {
+    if (!$("pl-tail").firstChild) $("pl-tail").innerHTML = emptyBox(`That's the start of the log: ${esc(dayLabel(firstDay(), { month: "long", day: "numeric", year: "numeric" }))}. Nothing was saved before then.`);
+    return false;
+  }
+  if (!force && tl.getBoundingClientRect().bottom - innerHeight > 1600) return false;
+  filling = true;
+  $("pl-tail").innerHTML = loading(`Rewinding to ${dayLabel(next, { weekday: "long" })}…`);
+  const info = await getDayInfo(next);
+  filling = false;
+  $("pl-tail").innerHTML = "";
+  if (!tl.isConnected || route.kind !== "day" || loaded[loaded.length - 1] !== oldest) return false;
+  tl.insertAdjacentHTML("beforeend", dayBlock(info));
+  loaded.push(next);
+  return true;
+}
+async function fill() { while (await addOlder(false)) { /* until the list reaches past the screen */ } }
+
+// go to an hour anywhere on the timeline: adds the days in between if they're close, otherwise starts over on that day
+async function goSlot(s, smooth = true) {
+  const day = slotDay(s), h = slotHour(s);
+  if (day < firstDay() || s > nowSlot()) return;
+  if (!loaded.includes(day)) {
+    const gapOld = dayNum(loaded[loaded.length - 1]) - dayNum(day), gapNew = dayNum(day) - dayNum(loaded[0]);
+    if (gapOld > 0 && gapOld <= 3) { while (loaded[loaded.length - 1] > day) if (!await addOlder(true)) break; }
+    else if (gapNew > 0 && gapNew <= 3) { while (loaded[0] < day) if (!await addNewer()) break; }
+    if (!loaded.includes(day)) { location.hash = `#/${day}/${h}`; return; }
+  }
+  jumpToSlot(s, smooth);                                 // (moves the strip to that day first, if it's another one)
+  history.replaceState(null, "", `#/${day}/${h}`);
+  route.hour = h;
+}
+function jumpToSlot(s, smooth = true) {
+  setActive(s);
+  const target = scrollToSlot(s, smooth);
+  target && !reduceMotion.matches && target.animate([{ background: "var(--gold)" }, { background: "transparent" }], { duration: 1000, easing: "steps(4, end)" });
+}
+// where the page sits when an hour's first (newest) song is at the top, just under the strip
+function anchorY(target) {
+  const strip = $("pl-hours").getBoundingClientRect().height;
+  const show = target.closest(".pl-show"), block = target.closest(".pl-dayblock");
+  let anchor = target;
+  if (show && show.querySelector(".k-track") === target) anchor = block.querySelector(".pl-show") === show ? block : show;   // keep the show's (and day's) name in view
+  return anchor.getBoundingClientRect().top + scrollY - strip - 12;
+}
+// scrubbing: a dial position between two hours maps to a point between those hours in the list, so the list
+// slides along with your finger instead of jumping an hour at a time. The map is measured once per set of loaded days.
+let yMap = null, yKey = "";
+function scrollYFor(pos) {
+  const key = loaded.join() + "|" + ROOT.querySelectorAll(".pl-timeline .k-track[data-slot]").length;
+  if (!yMap || yKey !== key) {
+    yKey = key; yMap = new Map();
+    for (const r of ROOT.querySelectorAll(".pl-timeline .k-track[data-slot]")) { const s = +r.dataset.slot; if (!yMap.has(s)) yMap.set(s, anchorY(r)); }
+    yMap.keys_ = [...yMap.keys()].sort((a, b) => a - b);
+  }
+  const ks = yMap.keys_;
+  if (!ks.length) return null;
+  if (pos <= ks[0]) return yMap.get(ks[0]);
+  if (pos >= ks[ks.length - 1]) return yMap.get(ks[ks.length - 1]);
+  let lo = 0, hi = ks.length - 1;
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (ks[m] <= pos) lo = m; else hi = m; }
+  const a = ks[lo], b = ks[hi], t = (pos - a) / (b - a);
+  return yMap.get(a) + (yMap.get(b) - yMap.get(a)) * t;
+}
+function scrollToSlot(s, smooth) {
+  const rows = [...ROOT.querySelectorAll(".pl-timeline .k-track[data-slot]")];
+  // rows run newest first: land on the hour's latest song and read down through the hour
+  const target = rows.find(r => +r.dataset.slot === s) || rows.find(r => +r.dataset.slot < s);
+  if (!target) return null;
+  const y = Math.max(0, Math.min(anchorY(target), document.documentElement.scrollHeight - innerHeight));
+  const glideTo = smooth && !reduceMotion.matches;
+  // while the page glides to the hour you picked, the dial stays on it instead of ticking through every hour on the way
+  cruise = glideTo && Math.abs(y - scrollY) > 4 ? { y, until: performance.now() + 4000 } : null;
+  scrollTo({ top: y, behavior: glideTo ? "smooth" : "instant" });
+  return target;
+}
+let cruise = null;
+const cruising = () => {
+  if (cruise && (Math.abs(scrollY - cruise.y) < 2 || performance.now() > cruise.until)) cruise = null;
+  return !!cruise;
+};
+// taking over the scroll yourself ends the glide
+for (const type of ["wheel", "touchstart", "keydown"]) addEventListener(type, () => { cruise = null; }, { passive: true });
+
+// ------------------------------------------------------------------ the strip: day stepper + tuning dial (3 days wide, re-centred as you cross midnight)
+let dialDay = null, dialStart = 0, dialEnd = 0, dialAt = null, activeSlot;
+function homeSlot(day) {
+  const info = dayReady.get(day);
+  if (day === today()) {   // today rests on the newest hour that has songs (the hour on air may not have any yet)
+    const last = info ? info.hours.reduce((m, x, i) => x.n ? i : m, -1) : -1;
+    return last >= 0 ? slotOf(day, last) : nowSlot();
+  }
+  const h = info ? info.hours.findIndex(x => x.n) : 0;
+  return slotOf(day, h < 0 ? 0 : h);
+}
+function renderStrip(day, at) {
+  dialDay = day;
+  const lo = addDays(day, -1) < firstDay() ? day : addDays(day, -1);
+  const hi = addDays(day, 1) > today() ? day : addDays(day, 1);
+  dialStart = slotOf(lo, 0); dialEnd = slotOf(hi, 23);
+  const now = nowSlot(), prev = addDays(day, -1), next = addDays(day, 1), short = d => dayLabel(d, { weekday: "short", month: "short", day: "numeric" });
+  let html = `<div class="pl-hours__day">
+    <button class="pl-step" type="button" data-step="-1" ${prev >= firstDay() ? "" : "disabled"} aria-label="Earlier day: ${esc(short(prev))}" title="${esc(short(prev))}"><svg class="k-ico" aria-hidden="true"><use href="#ki-left"/></svg></button>
+    <span aria-live="polite">${esc(dayLabel(day, { weekday: "short", month: "numeric", day: "numeric" }))}</span>
+    <button class="pl-step" type="button" data-step="1" ${next <= today() ? "" : "disabled"} aria-label="Later day: ${esc(short(next))}" title="${esc(short(next))}"><svg class="k-ico" aria-hidden="true"><use href="#ki-right"/></svg></button>
+  </div><div class="pl-hours__list" role="group" aria-label="Hours: arrow keys move, drag or swipe to tune"><i class="pl-window" aria-hidden="true"></i><div class="pl-dial" style="--n:${dialEnd - dialStart + 1}">`;
+  const waiting = new Set();
+  for (let s = dialStart; s <= dialEnd; s++) {
+    const d = slotDay(s), h = slotHour(s), info = dayReady.get(d);
+    if (!info) waiting.add(d);
+    const cell = info ? info.hours[h] : null;
+    const future = s > now, empty = cell && !cell.n;
+    const when = `${hourLong(h)}, ${dayLabel(d, { weekday: "short", month: "short", day: "numeric" })}`;
+    const tip = future ? `${when} · not yet` : !cell ? when : cell.n ? `${when}${cell.show ? ` · ${cell.show}` : ""} · ${cell.n} song${cell.n === 1 ? "" : "s"}` : `${when} · nothing logged`;
+    const label = h === 0 ? `${dayLabel(d, { weekday: "short" })} ${dayLabel(d, { day: "numeric" })}` : hourLabel(h);
+    html += `<button class="pl-hour${h === 0 ? " is-midnight" : ""}" type="button" data-slot="${s}" tabindex="-1" ${future || empty ? "disabled" : ""} aria-current="false" aria-label="${esc(tip)}" title="${esc(tip)}"><span class="pl-hour__win">${esc(label)}</span><i class="pl-band" style="--band:${cell && cell.band ? cell.band : "transparent"}" aria-hidden="true"></i></button>`;
+  }
+  if (now >= dialStart && now <= dialEnd) {
+    const k = now + 1 - dialStart;   // the stop sits right after the hour that's on air
+    html += `<i class="pl-future" style="left:calc(${k} * var(--cell))" aria-hidden="true"></i>
+      <span class="pl-now" style="left:calc(${k} * var(--cell))" aria-hidden="true"><b>NOW</b><svg viewBox="0 0 30 30">
+        <g class="note"><ellipse class="head" cx="4.5" cy="22" rx="3" ry="2.2" transform="rotate(-20 4.5 22)"/><path d="M7.3 21.3 V10 C9.4 11 11 12.6 11.3 15"/></g>
+        <g class="note"><ellipse class="head" cx="4.5" cy="22" rx="2.7" ry="2" transform="rotate(-20 4.5 22)"/><ellipse class="head" cx="13.5" cy="20.5" rx="2.7" ry="2" transform="rotate(-20 13.5 20.5)"/><path d="M7 21.6 V11.6 L16 9.8 V20"/></g>
+      </svg></span>`;
+  }
+  html += `</div><span class="pl-needle" aria-hidden="true"><svg viewBox="0 0 14 58" preserveAspectRatio="none"><path class="tip" d="M2.6 1.2 L11.4 1 L7.1 8.4 Z"/><path d="M7.1 7 C7.3 8.5 6.9 9.5 7.1 10.5"/><path d="M7.2 42 C6.9 47 7.3 52 7.1 58"/></svg></span></div>`;
+  $("pl-hours").innerHTML = html;
+  $("pl-hours").hidden = false;
+  const keep = activeSlot;
+  activeSlot = undefined;
+  markActive(keep ?? null);
+  if (dialAt == null) tuneTo(at, false);
+  else { tuneTo(dialAt, false); if (at != null && at !== dialAt) tuneTo(at); }   // same spot as before the redraw, then glide
+  // days that weren't loaded yet: redraw once they arrive (counts, colours, which hours are empty)
+  for (const d of waiting) getDayInfo(d).then(() => { if (dialDay === day && !scrubbing()) renderStrip(dialDay, null); });
+}
+function markActive(s) {
+  activeSlot = s;
+  const list = ROOT.querySelector(".pl-hours__list");
+  if (!list) return;
+  list.querySelectorAll(".pl-hour").forEach(b => b.setAttribute("aria-current", +b.dataset.slot === s ? "true" : "false"));
+  if (!list.contains(document.activeElement)) rove(s);
+}
+// the hour you're reading: light it up, and when the list crosses midnight, move the strip to that day
+function setActive(s, day) {
+  day = day ?? (s != null ? slotDay(s) : route.day);
+  if (route.kind === "day" && s !== activeSlot) {        // the link follows what you're reading, so it can be shared
+    history.replaceState(null, "", `#/${day}${s != null ? `/${slotHour(s)}` : ""}`);
+  }
+  if (day !== route.day) {
+    route.day = day; route.hour = null;
+    ROOT.querySelectorAll("#pl-days [data-day]").forEach(b => b.setAttribute("aria-pressed", b.dataset.day === day ? "true" : "false"));
+    if ($("pl-date")) $("pl-date").value = day;
+  }
+  if (scrubbing()) { markActive(s); return; }
+  if (day !== dialDay) { activeSlot = s; renderStrip(day, s ?? homeSlot(day)); return; }
+  if (s === activeSlot) return;
+  markActive(s);
+  tuneTo(s ?? homeSlot(day));
+}
+// the 24 hours are one tab stop: Tab lands on the lit hour (or the first with songs), arrow keys move along the strip
+function rove(s) {
+  const btns = [...ROOT.querySelectorAll(".pl-hour:not(:disabled)")];
+  if (!btns.length) return;
+  const target = btns.find(b => +b.dataset.slot === s) || btns.find(b => slotDay(+b.dataset.slot) === dialDay) || btns[0];
+  btns.forEach(b => b.tabIndex = b === target ? 0 : -1);
+}
+
+let spyQueued = false;
+function spy() {
+  spyQueued = false;
+  const strip = $("pl-hours");
+  if (strip.hidden || route.kind !== "day") return;
+  const line = strip.getBoundingClientRect().bottom + 20;   // a row only counts once more than a sliver of it shows
+  strip.classList.toggle("is-stuck", strip.getBoundingClientRect().top <= 0.5 && scrollY > 0);
+  fill();
+  const tl = ROOT.querySelector(".pl-timeline");
+  if (!tl || scrubbing()) return;
+  if (cruising()) return;
+  if (tl.getBoundingClientRect().top > line) return setActive(route.hour != null ? slotOf(route.day, route.hour) : null, loaded[0]);
+  // the first row (or day heading, for days with no songs) whose bottom is below the strip
+  const marks = tl.querySelectorAll(".k-track[data-slot], .pl-dayhead");
+  let lo = 0, hi = marks.length - 1;
+  while (lo < hi) { const mid = (lo + hi) >> 1; if (marks[mid].getBoundingClientRect().bottom > line) hi = mid; else lo = mid + 1; }
+  let m = marks[lo];
+  if (m.classList.contains("pl-dayhead")) {
+    const row = m.closest(".pl-dayblock").querySelector(".k-track[data-slot]");
+    return row ? setActive(+row.dataset.slot) : setActive(null, m.dataset.day);
+  }
+  setActive(+m.dataset.slot);
+}
+addEventListener("scroll", () => { if (!spyQueued) { spyQueued = true; requestAnimationFrame(spy); } }, { passive: true });
+// the back-to-top button shows once you're well into the list (days or search results)
+addEventListener("scroll", () => { $("pl-top").hidden = ROOT.querySelector(".pl-find").getBoundingClientRect().bottom > -600; }, { passive: true });
+addEventListener("resize", () => requestAnimationFrame(spy));
+addEventListener("scrollend", () => { cruise = null; requestAnimationFrame(spy); });
+
+// ------------------------------------------------------------------ tuning: the scale slides under the needle with a little spring
+const cellW = list => list.querySelector(".pl-hour").offsetWidth;
+const dialX = (list, pos) => list.clientWidth / 2 - (pos - dialStart + .5) * cellW(list);   // pos is an hour number, fractional mid-drag
+function tuneTo(s, animate = true) {
+  const list = ROOT.querySelector(".pl-hours__list");
+  if (!list || s == null) return;
+  const dial = list.querySelector(".pl-dial");
+  dial.classList.toggle("no-anim", !animate);
+  dial.style.setProperty("--x", `${dialX(list, s)}px`);
+  if (animate && dialAt != null && Math.round(dialAt) !== s && !reduceMotion.matches) {
+    const needle = list.querySelector(".pl-needle");     // the needle gets nudged the way the scale travels, then sways back
+    needle.style.setProperty("--lean", `${s > dialAt ? -5 : 5}deg`);
+    needle.classList.remove("is-sway"); void needle.offsetWidth; needle.classList.add("is-sway");
+  }
+  dialAt = s;
+  if (!animate) { void dial.offsetWidth; dial.classList.remove("no-anim"); }
+}
+addEventListener("resize", () => { if (dialAt != null) tuneTo(dialAt, false); });
+// past either end (before the log starts, or after now) the scale drags with resistance and springs back
+function bound(pos) {
+  const min = Math.max(dialStart, slotOf(firstDay(), 0)), max = Math.min(dialEnd, nowSlot());
+  return pos < min ? min - (min - pos) * .3 : pos > max ? max + (pos - max) * .3 : pos;
+}
+// scrubbing: the list follows the dial while you drag it, like scrubbing a video, so letting go never jumps
+let drag = null, dragged = false, wheel = null, scrubSlot = null, glide = null, pressT = 0;
+const scrubbing = () => !!((drag && drag.moved) || wheel || glide);
+function scrub(pos) {
+  if (route.kind !== "day") return;
+  const s = Math.round(pos);
+  if (s !== scrubSlot) {
+    scrubSlot = s;
+    const day = slotDay(s), cell = ROOT.querySelector(`.pl-hour[data-slot="${s}"]`);
+    if (!loaded.includes(day)) { if (day < loaded[loaded.length - 1]) addOlder(true); else addNewer(); }   // ready by the time you get there
+    else if (cell && !cell.disabled) setActive(s);
+  }
+  const y = scrollYFor(pos);
+  if (y != null) scrollTo({ top: Math.max(0, y), behavior: "instant" });
+}
+// letting go: a flick carries on a little, then the dial springs onto the nearest hour with songs
+function settle(pos) {
+  scrubSlot = null;
+  const min = Math.max(dialStart, slotOf(firstDay(), 0)), max = Math.min(dialEnd, nowSlot());
+  const aim = Math.max(min, Math.min(max, pos));
+  const btns = [...ROOT.querySelectorAll(".pl-hour:not(:disabled)")];
+  dialAt = pos;
+  if (!btns.length || route.kind !== "day") return tuneTo(Math.round(aim));
+  const s = +btns.reduce((a, b) => Math.abs(+b.dataset.slot - aim) < Math.abs(+a.dataset.slot - aim) ? b : a).dataset.slot;
+  if (!loaded.includes(slotDay(s))) { tuneTo(s); goSlot(s, false); return; }
+  activeSlot = undefined;
+  setActive(s);            // springs the dial (or redraws it for another day, from the same spot)
+  scrollToSlot(s, true);   // and the list glides the last bit with it
+}
+$("pl-hours").addEventListener("pointerdown", e => {
+  const list = e.target.closest(".pl-hours__list");
+  dragged = false; pressT = e.timeStamp;
+  if (!list || e.button !== 0 || dialAt == null) return;
+  let from = dialAt;
+  if (glide) { cancelAnimationFrame(glide.raf); from = glide.pos; glide = null; dragged = true; }   // catching a gliding dial holds it where it is
+  drag = { list, x0: e.clientX, from, id: e.pointerId, moved: false, pos: from, hist: [] };
+});
+// pressing an hour shouldn't focus it (focusing moves the dial); keyboard focus still works
+$("pl-hours").addEventListener("mousedown", e => { if (e.target.closest(".pl-hours__list")) e.preventDefault(); });
+addEventListener("pointermove", e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const dx = e.clientX - drag.x0;
+  if (!drag.moved && Math.abs(dx) < 6) return;
+  if (!drag.moved) { drag.moved = true; drag.list.classList.add("is-dragging"); try { drag.list.setPointerCapture(e.pointerId); } catch (err) { /* pointer already gone */ } }
+  drag.pos = bound(drag.from - dx / cellW(drag.list));
+  drag.hist.push({ t: e.timeStamp, pos: drag.pos }); if (drag.hist.length > 6) drag.hist.shift();
+  drag.list.querySelector(".pl-dial").style.setProperty("--x", `${dialX(drag.list, drag.pos)}px`);
+  scrub(drag.pos);
+});
+function endDrag(e) {
+  if (!drag || e.pointerId !== drag.id) return;
+  const d = drag; drag = null;
+  if (!d.moved) { if (e.timeStamp - pressT > 300) dragged = true; return; }   // a long press without moving isn't a tap either
+  dragged = true;
+  const old = d.hist.find(h => e.timeStamp - h.t < 90);
+  const v = old && e.timeStamp > old.t && e.timeStamp - d.hist[d.hist.length - 1].t < 60 ? (d.pos - old.pos) / (e.timeStamp - old.t) : 0;   // hours per ms, only if still moving at release
+  if (Math.abs(v) > .002 && !reduceMotion.matches) return coast(d.list, d.pos, Math.max(-.012, Math.min(.012, v)));
+  d.list.classList.remove("is-dragging");
+  settle(d.pos);
+}
+// a flick keeps the dial gliding and slowing down (the list follows hour by hour), then it springs onto an hour
+function coast(list, pos, v) {
+  let last = performance.now();
+  const min = Math.max(dialStart, slotOf(firstDay(), 0)), max = Math.min(dialEnd, nowSlot());
+  glide = { pos, raf: 0 };
+  const step = t => {
+    const dt = Math.min(32, t - last); last = t;
+    pos += v * dt; v *= Math.pow(.994, dt);
+    const out = pos < min || pos > max;
+    if (out) pos = Math.max(min - .4, Math.min(max + .4, pos));
+    glide.pos = pos;
+    list.querySelector(".pl-dial").style.setProperty("--x", `${dialX(list, pos)}px`);
+    scrub(pos);
+    if (!out && Math.abs(v) > .0004) { glide.raf = requestAnimationFrame(step); return; }
+    glide = null;
+    list.classList.remove("is-dragging");
+    settle(pos);
+  };
+  glide.raf = requestAnimationFrame(step);
+}
+addEventListener("pointerup", endDrag);
+addEventListener("pointercancel", endDrag);
+// a clearly sideways two-finger swipe on a trackpad (or shift + mouse wheel) scrubs too; ordinary page scrolling is left alone
+$("pl-hours").addEventListener("wheel", e => {
+  const list = e.target.closest(".pl-hours__list");
+  const dx = Math.abs(e.deltaX) > 2 * Math.abs(e.deltaY) ? e.deltaX : e.shiftKey ? e.deltaY : 0;
+  if (!list || !dx || dialAt == null) return;
+  e.preventDefault();
+  if (!wheel) { wheel = { pos: dialAt }; list.classList.add("is-dragging"); }
+  wheel.pos = bound(wheel.pos + dx / cellW(list));
+  list.querySelector(".pl-dial").style.setProperty("--x", `${dialX(list, wheel.pos)}px`);
+  scrub(wheel.pos);
+  clearTimeout(wheel.t);
+  wheel.t = setTimeout(() => { const w = wheel; wheel = null; list.classList.remove("is-dragging"); settle(w.pos); }, 160);
+}, { passive: false });
+// keyboard: the hour you move to slides under the needle so it's always in view
+$("pl-hours").addEventListener("focusin", e => { const b = e.target.closest(".pl-hour"); if (b && b.matches(":focus-visible")) tuneTo(+b.dataset.slot); });
+
+async function search(q) {
+  route = { kind: "search", day: null, hour: null, q };
+  $("pl-q").value = q;
+  $("pl-clear").hidden = false;
+  renderDays(null);
+  $("pl-hours").hidden = true;
+  const view = $("pl-view");
+  const needle = q.toLowerCase();
+  const end = today();
+  const start = index ? (addDays(end, -(searchDays - 1)) > index.first ? addDays(end, -(searchDays - 1)) : index.first) : end;
+  view.innerHTML = loading(`Flipping through ${searchDays} days of logs…`);
+  $("pl-status").textContent = "";
+  const days = [];
+  for (let d = end; d >= start; d = addDays(d, -1)) days.push(d);
+  const results = await Promise.all(days.map(async d => {
+    let data = await loadDay(d);
+    if (d === end) { await liveReady; data = withLive(d, data); }
+    return { day: d, tracks: data.tracks.filter(t => (t.n + " " + t.a).toLowerCase().includes(needle)).reverse() };
+  }));
+  if (route.kind !== "search" || route.q !== q) return;
+  const hits = results.filter(r => r.tracks.length);
+  const total = hits.reduce((s, r) => s + r.tracks.length, 0);
+  const reachedStart = !index || start <= index.first;
+  $("pl-status").innerHTML = `<span>${total} play${total === 1 ? "" : "s"} of &ldquo;${esc(q)}&rdquo;</span><span>${esc(dayLabel(start, { month: "short", day: "numeric" }))} &ndash; today</span>`;
+  let i = 0;
+  view.innerHTML = (hits.length ? `<div class="pl-shows">${hits.map(r => `<section class="pl-show">
+      <div class="k-tabbox__tabs"><h2 class="k-tabbox__tab"><a href="#/${r.day}" style="text-decoration:none">${esc(dayLabel(r.day, { weekday: "short", month: "short", day: "numeric" }))}</a></h2>
+      <span class="k-tabbox__tab k-tabbox__tab--quiet">${r.tracks.length} play${r.tracks.length === 1 ? "" : "s"}</span></div>
+      <div class="k-tabbox__body">${r.tracks.map(t => trackRow(t, i++, { q })).join("")}</div></section>`).join("")}</div>`
+    : emptyBox(`No plays of &ldquo;${esc(q)}&rdquo; ${reachedStart ? "in the whole log" : `in the last ${searchDays} days`}. Try part of the title, or just the artist.`))
+    + (reachedStart ? "" : `<div class="pl-more"><button class="k-btn k-btn--mono" type="button" data-more>Search ${SEARCH_STEP} more days back</button></div>`);
+}
+
+// ------------------------------------------------------------------ routing: #/2026-12-16, #/2026-12-16/21, #/search/todd%20terje
+function go() {
+  const h = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
+  const m = /^(\d{4}-\d{2}-\d{2})(?:\/(\d{1,2}))?$/.exec(h);
+  if (h.startsWith("search/") && h.slice(7).trim()) return search(h.slice(7).trim());
+  searchDays = SEARCH_STEP;
+  if (m) return showDay(m[1] > today() ? today() : m[1], m[2] != null && +m[2] < 24 ? +m[2] : null);
+  return showDay(today(), null);
+}
+
+function toListTop() {   // bring the strip + the top of the list into view (used when switching days from far down)
+  const find = ROOT.querySelector(".pl-find");
+  const y = find.getBoundingClientRect().bottom + scrollY - 4;
+  if (scrollY > y) scrollTo({ top: y, behavior: "instant" });
+}
+ROOT.addEventListener("click", e => {
+  const day = e.target.closest("[data-day]");
+  if (day) { if (day.closest(".pl-daynav")) toListTop(); location.hash = `#/${day.dataset.day}`; return; }
+  const step = e.target.closest("[data-step]");
+  if (step && !step.disabled && route.day) { toListTop(); location.hash = `#/${addDays(route.day, +step.dataset.step)}`; return; }
+  if (e.target.closest("#pl-clear")) { $("pl-q").value = ""; $("pl-clear").hidden = true; location.hash = "#/"; $("pl-q").focus(); return; }
+  const hr = e.target.closest(".pl-hour");
+  if (hr && (dragged || (e.detail && e.timeStamp - pressT > 300))) { dragged = false; return; }   // a drag or a long press, not a tap
+  if (hr && !hr.disabled && route.kind === "day") { tuneTo(+hr.dataset.slot); goSlot(+hr.dataset.slot); return; }
+  if (e.target.closest("#pl-top")) {
+    const y = ROOT.querySelector(".pl-find").getBoundingClientRect().top + scrollY - 16;
+    scrollTo({ top: y, behavior: reduceMotion.matches ? "instant" : "smooth" });
+    setTimeout(() => $("pl-q").focus({ preventScroll: true }), reduceMotion.matches ? 0 : 500);   // land ready to search
+    return;
+  }
+  if (e.target.closest("[data-later]")) {
+    addNewer().then(ok => { if (ok) { const b = ROOT.querySelector(".pl-dayblock"); scrollTo({ top: b.getBoundingClientRect().top + scrollY - $("pl-hours").offsetHeight - 12, behavior: "instant" }); } });
+    return;
+  }
+  if (e.target.closest("[data-more]")) { searchDays += SEARCH_STEP; search(route.q); return; }
+});
+ROOT.addEventListener("change", e => { if (e.target.id === "pl-date" && e.target.value) location.hash = `#/${e.target.value}`; });
+$("pl-search").addEventListener("submit", e => {
+  e.preventDefault();
+  const q = $("pl-q").value.trim();
+  if (q.length < 2) { $("pl-status").textContent = "Type at least 2 letters of a song or artist."; $("pl-q").focus(); return; }
+  searchDays = SEARCH_STEP;
+  const target = `#/search/${encodeURIComponent(q)}`;
+  if (location.hash === target) search(q); else location.hash = target;
+});
+addEventListener("hashchange", go);
+$("pl-hours").addEventListener("keydown", e => {
+  const cur = e.target.closest(".pl-hour");
+  if (!cur || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+  const btns = [...ROOT.querySelectorAll(".pl-hour:not(:disabled)")];
+  let i = btns.indexOf(cur);
+  i = e.key === "Home" ? 0 : e.key === "End" ? btns.length - 1 : Math.max(0, Math.min(btns.length - 1, i + (e.key === "ArrowLeft" ? -1 : 1)));
+  e.preventDefault();
+  btns.forEach(b => b.tabIndex = -1); btns[i].tabIndex = 0; btns[i].focus();
+});
+$("pl-q").addEventListener("input", () => { $("pl-clear").hidden = !$("pl-q").value; });
+
+// ------------------------------------------------------------------ start
+function setFoot() {
+  $("pl-foot").textContent = AWAY
+    ? `Times are in your time zone (${placeName(HOME_TZ)}, ${zoneAbbr(HOME_TZ)}).`
+    : "Times are KSCU time (Pacific).";
+}
+setFoot();
+const liveReady = loadLive();
+(async () => {
+  try {
+    index = await getJSON(`${DATA}index.json`, true);
+    const total = Object.values(index.days).reduce((s, n) => s + n, 0);
+    $("pl-stats").textContent = `${total.toLocaleString("en-US")} songs logged since ${dayLabel(index.first, { month: "short", day: "numeric", year: "numeric" })} · updated ${ago(index.updated)}`;
+    if (Date.now() - Date.parse(index.updated) > 3 * 3600000) {
+      $("pl-stale").insertAdjacentHTML("afterbegin", `<strong>The log hasn't been updated since ${esc(ago(index.updated))}; recent songs may be missing.</strong> `);
+    }
+  } catch (e) {
+    index = null;
+    $("pl-stats").textContent = "The playlist log isn't reachable right now. Today's latest songs are below.";
+  }
+  go();
+})();
+// keep today's view current while the page is open: redraw only when a new song has played
+setInterval(async () => {
+  if (document.hidden || route.kind !== "day" || !loaded.includes(today())) return;
+  const before = liveTracks.length ? liveTracks[0].t : "";
+  await loadLive();
+  if (!liveTracks.length || liveTracks[0].t === before) return;
+  const info = await getDayInfo(today(), true);
+  const el = ROOT.querySelector(`.pl-dayblock[data-day="${today()}"]`);
+  if (el) el.outerHTML = dayBlock(info);
+  if (dialDay && !scrubbing()) renderStrip(dialDay, null);
+}, 3 * 60000);
+})();
+</script>

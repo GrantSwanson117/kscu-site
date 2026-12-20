@@ -89,11 +89,15 @@ function placeDesc(parentElement, descriptionElement, descriptionText) {
     parentElement.style.display = "block";
 }
 
-function placeImage(elem) {
-    elem.src = "/genres/Other.svg"; 
+function placeImage(elem, image, category, start, title) {
+    // KSCU Autoplay (no DJ in the studio) gets its own cover: a pup asleep on the decks
+    const autoplay = /autoplay/i.test(title || "");
+    elem.src = autoplay ? "/genres/autoplay-nap.svg" : "/genres/Other.svg";
+    elem.alt = autoplay ? "A puppy asleep on a spinning record" : "";
 
     elem.style.objectFit = "contain";
-    elem.style.padding = "15%"; 
+    elem.style.padding = autoplay ? "6%" : "15%";
+    elem.style.width = elem.style.height = autoplay ? "100%" : "";   // fill the square; the drawing is wider than tall
 
     elem.onerror = function() {
         console.error("Could not find the SVG at /static/genres/Other.svg");
@@ -186,7 +190,7 @@ if (!data) {
     document.getElementById("left-genre").textContent = current.category;
     
     placeDesc(document.getElementById("left-description-div"), document.getElementById("left-description"), current.description);
-    placeImage(document.getElementById("left-image"), current.image || current["show-0"]?.image, current.category, current.start);
+    placeImage(document.getElementById("left-image"), current.image || current["show-0"]?.image, current.category, current.start, current.title || current.show_title);
 
     //Next show
     document.getElementById("right-show").textContent = next["show_title"];
@@ -196,7 +200,7 @@ if (!data) {
     document.getElementById("right-genre").textContent = next.category;
     
     placeDesc(document.getElementById("right-description-div"), document.getElementById("right-description"), next.description);
-    placeImage(document.getElementById("right-image"), next.image, next.category, next.start);
+    placeImage(document.getElementById("right-image"), next.image, next.category, next.start, next.show_title);
 
     const target = document.getElementById("show_title");
     if (target) {

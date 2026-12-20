@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>KSCU favicon options</title>
+<style>
+  body { margin: 0; background: #ede8e0; color: #111827; font: 400 15px/1.5 ui-sans-serif, system-ui, -apple-system, sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; padding: 28px 24px 56px; }
+  h1 { font: 800 28px/1.1 ui-sans-serif, system-ui, sans-serif; text-transform: uppercase; margin: 0 0 6px; }
+  h2 { font: 700 13px/1.5 ui-sans-serif, system-ui, sans-serif; text-transform: uppercase; margin: 26px 0 8px; }
+  .lede { font: 500 13px/1.6 "IBM Plex Mono", ui-monospace, monospace; color: #5f5a53; margin: 0; }
+  .bar { display: flex; gap: 2px; padding: 8px 8px 0; border-radius: 8px 8px 0 0; }
+  .bar.light { background: #dee1e6; } .bar.dark { background: #202124; }
+  .tab { display: flex; align-items: center; gap: 8px; width: 200px; padding: 8px 12px; border-radius: 8px 8px 0 0; font: 400 12px/1 system-ui, sans-serif; white-space: nowrap; overflow: hidden; }
+  .light .tab { background: #fff; color: #202124; } .dark .tab { background: #35363a; color: #e8eaed; }
+  .tab img { width: 16px; height: 16px; flex: none; }
+  .tab b { font-weight: 600; margin-right: 4px; }
+  .row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin-top: 10px; }
+  .cell { text-align: center; }
+  .cell img { display: block; margin: 0 auto 6px; }
+  .home { display: flex; gap: 26px; padding: 22px 26px; border-radius: 14px; background: linear-gradient(160deg, #3d5a80, #98c1d9); }
+  .home figure { margin: 0; text-align: center; color: #fff; font: 500 12px/1.3 system-ui, sans-serif; }
+  .home img { width: 60px; height: 60px; border-radius: 14px; display: block; margin-bottom: 5px; background: #ede8e0; }
+</style></head>
+<body><main>
+  <h1>Favicon options</h1>
+  <p class="lede">Shown at the sizes they ship at. Tabs are 16px, the bookmark row is 32px, phone home screens are 60px.</p>
+  <h2>Browser tabs, light</h2>
+  <div class="bar light">
+    <div class="tab"><img src="current-32.png" alt=""><b>Now:</b> KSCU 103.3 FM</div>
+    <div class="tab"><img src="1-k.svg" alt=""><b>1</b> KSCU 103.3 FM</div>
+    <div class="tab"><img src="2-u.svg" alt=""><b>2</b> KSCU 103.3 FM</div>
+    <div class="tab"><img src="3-dial.svg" alt=""><b>3</b> KSCU 103.3 FM</div>
+    <div class="tab"><img src="4-pup.svg" alt=""><b>4</b> KSCU 103.3 FM</div>
+  </div>
+  <h2>Browser tabs, dark</h2>
+  <div class="bar dark">
+    <div class="tab"><img src="current-32.png" alt=""><b>Now:</b> KSCU 103.3 FM</div>
+    <div class="tab"><img src="1-k.svg" alt=""><b>1</b> KSCU 103.3 FM</div>
+    <div class="tab"><img src="2-u.svg" alt=""><b>2</b> KSCU 103.3 FM</div>
+    <div class="tab"><img src="3-dial.svg" alt=""><b>3</b> KSCU 103.3 FM</div>
+    <div class="tab"><img src="4-pup.svg" alt=""><b>4</b> KSCU 103.3 FM</div>
+  </div>
+  <h2>32px and larger</h2>
+  <div class="row">
+    <div class="cell"><img src="current-32.png" width="32" height="32" alt=""><img src="../favicon-192.png" width="96" height="96" alt="" onerror="this.remove()">Now</div>
+    <div class="cell"><img src="1-k.svg" width="32" height="32" alt=""><img src="1-k.svg" width="96" height="96" alt="">1 · K, arrow down</div>
+    <div class="cell"><img src="2-u.svg" width="32" height="32" alt=""><img src="2-u.svg" width="96" height="96" alt="">2 · U, arrow up</div>
+    <div class="cell"><img src="3-dial.svg" width="32" height="32" alt=""><img src="3-dial.svg" width="96" height="96" alt="">3 · Tuning dial</div>
+    <div class="cell"><img src="4-pup.svg" width="32" height="32" alt=""><img src="4-pup.svg" width="96" height="96" alt="">4 · Pup</div>
+  </div>
+  <h2>Phone home screen</h2>
+  <div class="home">
+    <figure><img src="current-32.png" alt="">Now</figure>
+    <figure><img src="1-k.svg" alt="">KSCU</figure>
+    <figure><img src="2-u.svg" alt="">KSCU</figure>
+    <figure><img src="3-dial.svg" alt="">KSCU</figure>
+    <figure><img src="4-pup.svg" alt="">KSCU</figure>
+  </div>
+</main></body></html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>KSCU favicon: round 2</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; padding: 24px; font: 400 14px/1.4 system-ui, sans-serif; background: #ede8e0; color: #111827; }
+  h1 { font: 800 24px/1.1 system-ui; text-transform: uppercase; margin: 0 0 4px; }
+  h2 { font: 700 12px/1.4 system-ui; text-transform: uppercase; margin: 20px 0 6px; }
+  .bar { display: flex; gap: 2px; padding: 8px 8px 0; border-radius: 8px 8px 0 0; background: #dee1e6; }
+  .tab { display: flex; align-items: center; gap: 8px; width: 210px; padding: 8px 12px; border-radius: 8px 8px 0 0; font: 400 12px/1 system-ui; background: #fff; color: #202124; }
+  .tab img { width: 16px; height: 16px; }
+  .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; text-align: center; }
+  .row img { display: block; margin: 0 auto 6px; }
+  .home { display: flex; gap: 26px; padding: 20px; border-radius: 14px; background: linear-gradient(160deg, #3d5a80, #98c1d9); color: #fff; font-size: 12px; text-align: center; }
+  .home span { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 14px; background: #ede8e0; margin-bottom: 4px; overflow: hidden; }
+  .home span img { width: 42px; height: 42px; }
+  .home span.full img { width: 60px; height: 60px; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #1c1c1e; color: #e8eaed; }
+    .bar { background: #202124; } .tab { background: #35363a; color: #e8eaed; }
+  }
+</style></head><body>
+  <h1>Favicon, round 2</h1>
+  <h2>Browser tabs (16px)</h2>
+  <div class="bar">
+    <div class="tab"><img src="favicon.svg" alt="">Now · KSCU 103.3 FM</div>
+    <div class="tab"><img src="opt-1-k.svg" alt="">1 · KSCU 103.3 FM</div>
+    <div class="tab"><img src="opt-2-grid.svg" alt="">2 · KSCU 103.3 FM</div>
+    <div class="tab"><img src="opt-3-grid-block.svg" alt="">3 · KSCU 103.3 FM</div>
+    <div class="tab"><img src="opt-4-k-block.svg" alt="">4 · KSCU 103.3 FM</div>
+  </div>
+  <h2>32px and 96px</h2>
+  <div class="row">
+    <div><img src="opt-1-k.svg" width="32" height="32" alt=""><img src="opt-1-k.svg" width="96" height="96" alt="">1 · Big K</div>
+    <div><img src="opt-2-grid.svg" width="32" height="32" alt=""><img src="opt-2-grid.svg" width="96" height="96" alt="">2 · KSCU 2×2</div>
+    <div><img src="opt-3-grid-block.svg" width="32" height="32" alt=""><img src="opt-3-grid-block.svg" width="96" height="96" alt="">3 · KSCU 2×2 block</div>
+    <div><img src="opt-4-k-block.svg" width="32" height="32" alt=""><img src="opt-4-k-block.svg" width="96" height="96" alt="">4 · Big K block</div>
+  </div>
+  <h2>Phone home screen</h2>
+  <div class="home">
+    <div><span><img src="opt-1-k.svg" alt=""></span>1</div>
+    <div><span><img src="opt-2-grid.svg" alt=""></span>2</div>
+    <div><span class="full"><img src="opt-3-grid-block.svg" alt=""></span>3</div>
+    <div><span class="full"><img src="opt-4-k-block.svg" alt=""></span>4</div>
+  </div>
+</body></html>

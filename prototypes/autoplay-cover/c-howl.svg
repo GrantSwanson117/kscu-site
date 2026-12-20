@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+<defs>
+  <filter id="a"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="b"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="c"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs>
+<style>
+  .ink { fill: none; stroke: #111827; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .thin { stroke-width: 1.8; }
+  .fill { fill: #111827; stroke: none; }
+  .paper { fill: #fff9ef; }
+  .red { fill: #bf514d; }
+  .gold { fill: #e2bc01; }
+  .boil { animation: boil .75s steps(1, end) infinite; }
+  @keyframes boil { 0% { filter: url(#a); } 33% { filter: url(#b); } 66% { filter: url(#c); } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  .head { transform-origin: 52px 56px; animation: howl 2.4s steps(1, end) infinite; }
+  @keyframes howl { 0%, 45% { transform: rotate(0); } 50%, 95% { transform: rotate(-7deg); } }
+  .ear { transform-origin: 48px 36px; animation: flap .4s steps(1, end) infinite; }
+  @keyframes flap { 0% { transform: rotate(0); } 50% { transform: rotate(14deg); } }
+  .wag { transform-origin: 41px 92px; animation: wag .45s steps(1, end) infinite; }
+  @keyframes wag { 0% { transform: rotate(10deg); } 50% { transform: rotate(-16deg); } }
+  .wave { opacity: 0; animation: wave 1s steps(1, end) infinite; }
+  .w2 { animation-delay: .25s; } .w3 { animation-delay: .5s; }
+  @keyframes wave { 0% { opacity: 1; } 75% { opacity: 0; } }
+</style>
+<g class="boil">
+  <path class="ink thin" d="M14 103 Q60 100.5 108 103"/>
+  <!-- mic on a stand -->
+  <path class="ink" d="M98 47 L98 101 M88 102 Q98 99.5 108 102"/>
+  <path class="ink paper" d="M93 30.5 C93 24 103 24 103 30.5 L103 41 C103 47.5 93 47.5 93 41 Z"/>
+  <path class="ink thin" d="M93.5 33.5 L102.5 33.5 M93.5 37 L102.5 37 M93.5 40.5 L102.5 40.5"/>
+  <circle class="red" cx="98" cy="22" r="2.6"/>
+  <!-- tail -->
+  <g class="wag"><path class="ink" d="M41 92 C32 91 27.5 85 29 77.5 M27 80.5 L29 76.5 L32.5 79.5"/></g>
+  <!-- body, sitting, chest up -->
+  <path class="ink paper" d="M50 56 C41 64 38.5 80 40.5 101.5 L68 101.5 C69.5 88 67 72 62 60"/>
+  <path class="ink" d="M60 75 C61 84 61.5 93 61.5 101 M56 101.5 Q59 98.5 62 101.5 M64 101.5 Q67 98.5 70 101.5"/>
+  <path class="ink thin" d="M51 63 L53.5 66 L55 62.5 L57.5 65.5"/>
+  <!-- head, snout up toward the mic -->
+  <g class="head">
+    <path class="ink paper" d="M45 54 C40 43 45 31.5 56 29.5 C61 28.5 65 29 68 27 L75.5 21 C79 18.5 83 21.5 81 25.5 L74.5 35.5 C71.5 46 62 55 52 56.5 C49 57 46.5 56.5 45 54 Z"/>
+    <path class="ink thin" d="M47 31.5 L48.5 27.5 L51 31 L53.5 26.5 L55.5 30.5"/>
+    <path class="ink" d="M57 38.5 Q60 36 63 39.5"/>
+    <ellipse class="fill" cx="80.5" cy="22.5" rx="3.2" ry="2.6" transform="rotate(-35 80.5 22.5)"/>
+    <ellipse class="fill" cx="75" cy="32" rx="2.4" ry="3.4" transform="rotate(-35 75 32)"/>
+    <g class="ear"><path class="fill" d="M49 35 C41 33 35.5 42 37.5 51 C38.5 55 43.5 54.5 45 49.5 C46.5 45 48 40 49 35 Z"/></g>
+  </g>
+  <!-- the howl -->
+  <g class="wave"><path class="ink thin" d="M84.5 15 Q88 18 86.5 22.5"/></g>
+  <g class="wave w2"><path class="ink thin" d="M86.5 9.5 Q92.5 15 89.5 23.5"/></g>
+  <g class="wave w3"><path class="ink thin" d="M88.5 4.5 Q97 12.5 93 24.5"/></g>
+</g>
+</svg>

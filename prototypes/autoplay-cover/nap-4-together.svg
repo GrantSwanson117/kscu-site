@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 28 108 82" width="108" height="82">
+<defs>
+  <filter id="a"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="b"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="c"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs>
+<style>
+  .ink { fill: none; stroke: #111827; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .thin { stroke-width: 1.8; }
+  .fill { fill: #111827; stroke: none; }
+  .paper { fill: #fff9ef; }
+  .red { fill: #bf514d; }
+  .gold { fill: #e2bc01; }
+  .boil { animation: boil .75s steps(1, end) infinite; }
+  @keyframes boil { 0% { filter: url(#a); } 33% { filter: url(#b); } 66% { filter: url(#c); } }
+  .groove { fill: none; stroke: #ede8e0; stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 10 14; animation: spin 1.6s steps(8, end) infinite; }
+  @keyframes spin { to { stroke-dashoffset: -48; } }
+  .z { opacity: 0; animation: z 3s steps(6, end) infinite; }
+  .z2 { animation-delay: 1s; } .z3 { animation-delay: 2s; }
+  @keyframes z { 0% { opacity: 1; transform: translate(0, 0) scale(.8); } 85% { opacity: 1; } 100% { opacity: 0; transform: translate(10px, -18px) scale(1.1); } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  .breathe { transform-origin: 66px 88px; animation: breathe 2.6s steps(4, end) infinite alternate; }
+  @keyframes breathe { from { transform: scaleY(1); } to { transform: scaleY(1.05); } }
+  .swish { transform-origin: 95px 80px; animation: swish 3s steps(1, end) infinite; }
+  @keyframes swish { 0%, 70%, 82% { transform: rotate(0); } 76% { transform: rotate(16deg); } }
+  .ear { transform-origin: 40px 67px; animation: flick 4.5s steps(1, end) infinite; }
+  @keyframes flick { 0%, 85%, 93% { transform: rotate(0); } 89% { transform: rotate(-20deg); } }
+  .ride { transform-origin: 66px 88px; animation: breathe 2.6s steps(4, end) infinite alternate; }
+  .pupb { transform-origin: 74px 65px; animation: breathe 2s steps(4, end) infinite alternate-reverse; }
+</style>
+<g class="boil">
+  <path class="ink paper" d="M10 92 L10 104 C10 108 110 108 110 104 L110 92"/>
+  <ellipse class="ink fill" cx="60" cy="91" rx="46" ry="10.5"/>
+  <ellipse class="groove" cx="60" cy="91" rx="36" ry="7.5"/>
+  <ellipse class="groove" style="animation-delay:-.4s" cx="60" cy="91" rx="26" ry="5.2"/>
+  <ellipse class="gold" cx="60" cy="91" rx="9" ry="2.6"/>
+  <g class="breathe">
+    <g class="swish"><path class="ink" d="M94 79 C102 78 106 85 103 93 M97 81 C103 83 104 89 101 94 M95.5 83.5 C99 87 99 91 97.5 94"/></g>
+    <path class="ink paper" d="M40 86.5 C37 73 49 64.5 66 64.5 C83 64.5 95 71 95.5 86.5 Z"/>
+    <path class="ink" d="M79 86.5 C79 79.5 86 77.5 90 81 L91.5 86.5"/>
+    <path class="fill" d="M88.5 85 L93.5 84.6 L94 87.5 L88.8 87.8 Z"/>
+    <path class="ink thin" d="M60 72 Q63 70 66 72.5 M69 70.5 Q71 69.5 72.5 71"/>
+  </g>
+  <!-- mane down the neck -->
+  <path class="fill" d="M41 66.5 L42.5 61 L45.5 64.5 L47.5 59.5 L50 63.5 L53 59 L54.5 63.5 L58 60.5 L58.5 65.5 L50 67.5 L43 69.5 Z"/>
+  <!-- long face resting on the record -->
+  <path class="ink paper" d="M38.5 66.5 C30 67.5 22 71.5 15.5 77.5 C11.5 81 12 86.5 17 87 L42.5 87 C47.5 87 49.5 82 48 77 C46.5 71.5 43.5 67 38.5 66.5 Z"/>
+  <path class="ink thin" d="M37.5 84 C42.5 83.5 45 79 42.5 75"/>
+  <g class="ear"><path class="ink paper" d="M35.5 68 L36.5 59.5 L40.5 66.5"/><path class="ink paper" d="M40.5 67 L43.5 60 L45 68"/></g>
+  <path class="fill" d="M34 67.5 L31 71.5 L34.5 70.5 L33.5 74 L37 70.5 Z"/>
+  <path class="ink" d="M27.5 74.5 Q30.5 77 33.5 74.5"/>
+  <path class="ink thin" d="M28 76.3 L27 78"/>
+  <ellipse class="fill" cx="16.8" cy="80.6" rx="1.6" ry="2.1" transform="rotate(30 16.8 80.6)"/>
+  <path class="ink thin" d="M14.5 85 Q18 85.8 21.5 84.6"/>
+  <!-- tucked front hoof -->
+  <path class="ink" d="M46 87 C46 83 50.5 81 54 83 L55 87"/>
+  <path class="fill" d="M52.5 85.4 L57 85.2 L57.4 88 L52.8 88.2 Z"/>
+  <!-- pup asleep on the foal's back -->
+  <g class="ride">
+    <g class="pupb">
+      <path class="ink" d="M86 63.5 C90.5 62.5 92 58 89 56.5"/>
+      <path class="ink paper" d="M62 65 C61.5 57.5 67 53.5 74 53.5 C81 53.5 86.5 57.5 86.5 65 Z"/>
+      <path class="ink thin" d="M71 55 L72.5 52.8 L74 55 L75.5 53 L76.5 55.4"/>
+    </g>
+    <path class="ink paper" d="M53.5 64.5 C52.5 58.5 56 55 61.5 55 C66.5 55 69.5 58.5 69 62.5 C68.8 64.5 67.5 65.3 65.5 65.3 L56 65.5 C54.8 65.5 53.9 65.2 53.5 64.5 Z"/>
+    <path class="fill" d="M60.5 55.3 C65 54.8 67.5 58.8 66 62.8 C65.3 64.8 62.5 64.3 62.2 61.8 C61.9 59.3 61.3 57.3 60.5 55.3 Z"/>
+    <path class="ink thin" d="M56 59.8 Q58 61.3 60 59.8"/>
+    <ellipse class="fill" cx="53.8" cy="61.8" rx="1.9" ry="1.5"/>
+    <path class="ink thin" d="M55.5 65.5 Q58 63 60.5 65.5 M60.5 65.5 Q63 63 65.5 65.5"/>
+  </g>
+  <g class="z"><path class="ink thin" d="M20 54 L26 54 L20 60 L26 60"/></g>
+  <g class="z z2"><path class="ink thin" d="M80 42 L84 42 L80 46 L84 46"/></g>
+  <g class="z z3"><path class="ink thin" d="M13 48 L17 48 L13 52 L17 52"/></g>
+</g>
+</svg>

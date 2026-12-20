@@ -1,0 +1,88 @@
+# Records every song KSCU plays, for the playlist archive at kscu.org/playlists/.
+#
+# The station API only remembers the last 10 songs (30-50 minutes of radio), so every 10 minutes this saves any new
+# ones to the `playlist-data` branch (one file per day, see prototypes/record_tracks.py). The playlists page reads
+# those files straight from GitHub, so new songs show up without rebuilding the site. (Netlify ignores that branch.)
+#
+# The branch only ever holds ONE commit: each run replaces it with a fresh snapshot of the files. The files keep every
+# song (nothing is ever deleted), but the branch doesn't pile up thousands of commits that everyone would download
+# with the repo.
+#
+# GitHub sometimes starts scheduled runs late. If a run is more than ~40 minutes late, a few songs fall off the API's
+# list before they're saved; the script records that stretch as a gap and the page says so.
+#
+# Run it by hand: GitHub > Actions > "Record KSCU playlists" > Run workflow.
+
+name: Record KSCU playlists
+
+on:
+  schedule:
+    - cron: "3-59/10 * * * *"   # every 10 minutes, off the top of the hour (GitHub is busiest then)
+    - cron: "41 11 * * *"       # daily, ~4am Pacific: also keep this job switched on
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  actions: write   # daily: re-enable this workflow so GitHub's 60-day idle rule never switches it off
+
+concurrency:
+  group: record-playlists
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out the data branch (or start it)
+        run: |
+          if git fetch --depth 1 origin playlist-data; then
+            git worktree add --detach data FETCH_HEAD
+          else
+            echo "No playlist-data branch yet: starting it."
+            git worktree add --detach data HEAD
+            git -C data rm -rq .
+            git -C data clean -fdxq
+            printf '# This branch only holds data for kscu.org/playlists/ (written by the "Record KSCU playlists" GitHub Action).\n# It is not the website, so tell Netlify never to build it.\n[build]\nignore = "exit 0"\n' > data/netlify.toml
+            cat > data/README.md <<'EOF'
+          # playlist-data
+
+          Every song played on KSCU, for kscu.org/playlists/. Written every 10 minutes by the "Record KSCU playlists"
+          GitHub Action (on `main`, script `prototypes/record_tracks.py`). The playlists page reads these files from
+          `https://raw.githubusercontent.com/GrantSwanson117/kscu-site/playlist-data/...`.
+
+          - `index.json`: which days exist and how many songs each has.
+          - `days/YYYY-MM-DD.json`: one Pacific-time day, oldest song first, plus any stretches that weren't recorded.
+
+          The branch is replaced by a single fresh commit on every run, so don't edit it by hand or base work on it.
+          EOF
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Record new songs
+        run: python3 prototypes/record_tracks.py data
+
+      - name: Save a fresh snapshot to the data branch
+        working-directory: data
+        run: |
+          git add -A
+          if git rev-parse -q --verify HEAD >/dev/null && git diff --cached --quiet HEAD -- . && git ls-remote --exit-code --heads origin playlist-data >/dev/null; then
+            echo "No new songs."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898208+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan snapshot
+          git commit -qm "Playlist archive snapshot"
+          git push -f origin HEAD:playlist-data
+
+      - name: Daily - keep this job switched on
+        if: github.event.schedule == '41 11 * * *'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/record-playlists.yml/enable" || echo "couldn't re-enable the recorder"
