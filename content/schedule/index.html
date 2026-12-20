@@ -174,6 +174,21 @@ showTableOfContents = true
     </div>
 </dialog>
 
+<p class="sched-note not-prose" id="sched-note" hidden></p>
+{{< quarter >}}
+<script>
+    // between quarters, say when the next quarter's shows start (dates: [quarter] in config/_default/params.toml)
+    (() => {
+        const q = window.KSCU_QUARTER, el = document.getElementById("sched-note");
+        if (!q || !/^\d{4}-\d\d-\d\d$/.test(q.starts || "") || !/^\d{4}-\d\d-\d\d$/.test(q.ends || "")) return;
+        const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });   // YYYY-MM-DD, Pacific
+        const day = d => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { timeZone: "UTC", weekday: "long", month: "short", day: "numeric" });
+        if (today < q.starts) el.textContent = `${q.name || "Next quarter's"} shows start ${day(q.starts)}.`;
+        else if (today > q.ends) el.textContent = "This quarter's shows are over. The new schedule is coming soon.";
+        else return;
+        el.hidden = false;
+    })();
+</script>
 <div class="schedule-container">
     <div id="schedule-target"></div>
 </div>
@@ -283,6 +298,8 @@ showTableOfContents = true
     /* Recently played, Song history and All shows sit in one row of matching buttons */
     .sched-links { --ink: rgb(17, 24, 39); --paper: rgb(237, 232, 224); display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
     .sched-links #recent-open { margin: 0; }
+    .sched-note { margin: 0 0 14px; padding: 8px 12px; border: 1px solid rgb(17, 24, 39); background: rgb(226, 188, 1);
+        font: 600 14px/1.4 'IBM Plex Mono', monospace; color: rgb(17, 24, 39); }
     .sched-link { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; min-height: 40px; border: 1px solid var(--ink);
         color: var(--ink); font: 700 14px ui-sans-serif, system-ui, -apple-system, "segoe ui", Roboto, "helvetica neue", Arial, sans-serif;
         text-decoration: none; transition: background-color .15s, color .15s; }

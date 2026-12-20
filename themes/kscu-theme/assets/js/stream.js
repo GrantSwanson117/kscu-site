@@ -40,12 +40,12 @@ function playUpdate() {
     const show_data = store.get("show_data");
     
 
-    document.title = data["artists"] + ' - ' + data[""]["song"]
-    if ('mediaSession' in navigator) {
+    if (data) document.title = data["name"] + ' - ' + data["artists"]
+    if ('mediaSession' in navigator && data) {
         // console.log("test")
         navigator.mediaSession.metadata = new MediaMetadata({
             title: (data["name"] + " - " + data["artists"]),
-            artist: show_data["show_title"] + " - " + show_data["dj_name"],
+            artist: show_data ? show_data["show_title"] + " - " + show_data["dj_name"] : "KSCU 103.3 FM",
             album: "",
             artwork: [
                 { src: "/kscu-round-92.png", sizes: "92x92", type: "image/png" },
