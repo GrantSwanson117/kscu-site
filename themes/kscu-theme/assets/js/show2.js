@@ -108,7 +108,8 @@ function pacificNow() {
         .formatToParts(new Date()).map(p => [p.type, p.value]));
     const asUTC = Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour, +parts.minute);
     return { day: DAYS.indexOf(parts.weekday.toLowerCase()), mins: +parts.hour * 60 + +parts.minute,
-             offset: Math.round((asUTC - Date.now()) / 60000), y: +parts.year, m: +parts.month - 1, d: +parts.day };
+             // whole quarter hours: the wall clock above drops the seconds, which would otherwise nudge times a minute off
+             offset: Math.round((asUTC - Date.now()) / 900000) * 15, y: +parts.year, m: +parts.month - 1, d: +parts.day };
 }
 function fmtClock(date) {
     const h = date.getHours(), m = date.getMinutes();
