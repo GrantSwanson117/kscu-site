@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>KSCU favicon: the arrow K, rotated</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; padding: 24px; font: 400 14px/1.4 system-ui, sans-serif; background: #ede8e0; color: #111827; }
+  h1 { font: 800 24px/1.1 system-ui; text-transform: uppercase; margin: 0 0 4px; }
+  h2 { font: 700 12px/1.4 system-ui; text-transform: uppercase; margin: 20px 0 6px; }
+  .bar { display: flex; gap: 2px; padding: 8px 8px 0; border-radius: 8px 8px 0 0; background: #dee1e6; }
+  .tab { display: flex; align-items: center; gap: 8px; width: 210px; padding: 8px 12px; border-radius: 8px 8px 0 0; font: 400 12px/1 system-ui; background: #fff; color: #202124; }
+  .tab img { width: 16px; height: 16px; }
+  .row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; text-align: center; }
+  .row img { display: block; margin: 0 auto 6px; }
+  .row .box { width: 96px; height: 96px; margin: 0 auto 6px; outline: 1px dashed rgba(127,127,127,.5); }
+  .home { display: flex; gap: 26px; padding: 20px; border-radius: 14px; background: linear-gradient(160deg, #3d5a80, #98c1d9); color: #fff; font-size: 12px; text-align: center; }
+  .home span { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 14px; background: #ede8e0; margin-bottom: 4px; }
+  .home span img { width: 44px; height: 44px; }
+  @media (prefers-color-scheme: dark) { body { background: #1c1c1e; color: #e8eaed; } .bar { background: #202124; } .tab { background: #35363a; color: #e8eaed; } }
+</style></head><body>
+  <h1>The arrow K, rotated</h1>
+  <h2>Browser tabs (16px)</h2>
+  <div class="bar">
+    <div class="tab"><img src="favicon.svg" alt="">Now · KSCU 103.3 FM</div>
+    <div class="tab"><img src="rot-00.svg" alt="">A · KSCU 103.3 FM</div>
+    <div class="tab"><img src="rot-12.svg" alt="">B · KSCU 103.3 FM</div>
+    <div class="tab"><img src="rot-22.svg" alt="">C · KSCU 103.3 FM</div>
+    <div class="tab"><img src="rot-32.svg" alt="">D · KSCU 103.3 FM</div>
+  </div>
+  <h2>32px and 96px (dashed line = the icon's square)</h2>
+  <div class="row">
+    <div><img src="favicon.svg" width="32" height="32" alt=""><img class="box" src="favicon.svg" alt="">Now</div>
+    <div><img src="rot-00.svg" width="32" height="32" alt=""><img class="box" src="rot-00.svg" alt="">A · upright, re-centred</div>
+    <div><img src="rot-12.svg" width="32" height="32" alt=""><img class="box" src="rot-12.svg" alt="">B · tilted back 12°</div>
+    <div><img src="rot-22.svg" width="32" height="32" alt=""><img class="box" src="rot-22.svg" alt="">C · tilted back 22°</div>
+    <div><img src="rot-32.svg" width="32" height="32" alt=""><img class="box" src="rot-32.svg" alt="">D · 32°, arrow straight down</div>
+  </div>
+  <h2>Phone home screen (on cream)</h2>
+  <div class="home">
+    <div><span><img src="rot-00.svg" alt=""></span>A</div><div><span><img src="rot-12.svg" alt=""></span>B</div>
+    <div><span><img src="rot-22.svg" alt=""></span>C</div><div><span><img src="rot-32.svg" alt=""></span>D</div>
+  </div>
+</body></html>

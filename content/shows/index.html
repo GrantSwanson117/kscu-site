@@ -1,0 +1,463 @@
++++
+title = 'Shows'
+description = 'Every show on KSCU 103.3 FM: who hosts it, when it airs in your time zone, recent playlists, and a one-tap way to add it to your calendar.'
+date = 2026-12-20
+showDate = false
+showAuthor = false
+showReadingTime = false
+showEdit = false
+showPagination = false
+showTableOfContents = false
+
++++
+<!--
+  PROTOTYPE: KSCU show pages (kscu.org/shows/). One page for the directory and every show (#/show-name),
+  built in the browser from the station schedule (kscuapi.org/schedule) and the playlist log.
+  Same ink kit as /playlists/. Everything is scoped to #kscu-shows.
+-->
+<style>
+  #metadata { display: none; }
+  article>header.max-w-prose { max-width: 100%; }
+  #main-content { max-width: 80rem !important; width: 90%; padding-left: 0 !important; padding-right: 0 !important; margin-top: 0 !important; padding-top: 0 !important; }
+  #content-wrapper { max-width: 100% !important; width: 100%; }
+  #article-header h1 { display: none; }
+</style>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&display=swap");
+
+/* ---------- KSCU design tokens (from the KSCU design system) */
+#kscu-shows {
+  --paper: #ede8e0; --paper-card: #fff9ef; --ink: #111827; --ink-muted: #5f5a53; --hairline: #d8d1c6;
+  --show-title: #211408; --show-host: #553415; --show-time: #995d26; --gold: #e2bc01; --signal: #bf514d;
+  --sky: #bfe3ff; --navy: #0b3a5a;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px; --space-8: 32px;
+  --line-hair: 1px; --line-pen: 2.5px;
+  --k-frame: 250ms; --k-boil: 750ms;
+  color: var(--ink); font-family: var(--font-sans); margin: 0 0 var(--space-8);
+}
+#kscu-shows *, #kscu-shows *::before, #kscu-shows *::after { box-sizing: border-box; }
+#kscu-shows p { margin: 0; }
+#kscu-shows button { font: inherit; }
+#kscu-shows a { color: inherit; }
+#kscu-shows .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- ink kit (KSCU design system: bundle.css, scoped) */
+#kscu-shows .k-tabbox__tabs { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-2); }
+#kscu-shows .k-tabbox__tab { display: inline-flex; align-items: center; gap: 6px; border: var(--line-hair) solid var(--ink); border-bottom: 0;
+  padding: var(--space-1) var(--space-2); font: 700 14px/1.5 var(--font-sans); text-transform: uppercase; background: var(--paper); color: var(--ink); min-width: 0; }
+#kscu-shows .k-tabbox__tab--quiet { font: 500 13px/1.6 var(--font-mono); text-transform: none; white-space: nowrap; }
+#kscu-shows .k-tabbox__body { border: var(--line-hair) solid var(--ink); }
+#kscu-shows .k-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; font: 700 14px/1.5 var(--font-sans);
+  text-transform: uppercase; color: var(--ink); background: transparent; border: var(--line-hair) solid var(--ink); border-radius: 0; padding: var(--space-1) var(--space-2); }
+#kscu-shows .k-btn:hover { background: var(--ink); color: var(--paper); }
+#kscu-shows .k-btn:focus-visible, #kscu-shows input:focus-visible, #kscu-shows a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+#kscu-shows .k-btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+#kscu-shows .k-btn:disabled { opacity: .45; cursor: default; background: transparent; color: var(--ink); }
+#kscu-shows .k-btn--mono { font-family: var(--font-mono); font-weight: 500; text-transform: none; }
+#kscu-shows .k-track { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; min-height: 56px; border-bottom: var(--line-hair) solid var(--ink); }
+#kscu-shows .k-track:last-child { border-bottom: 0; }
+#kscu-shows .k-track__art { width: 56px; height: 56px; object-fit: cover; display: block; border-right: var(--line-hair) solid var(--ink); background: var(--paper-card); }
+#kscu-shows .k-track__text { min-width: 0; padding: var(--space-1) var(--space-2); }
+#kscu-shows .k-track__title { font: 500 16px/1.35 var(--font-sans); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  text-decoration: underline; text-decoration-color: var(--ink-muted); text-underline-offset: 3px; }
+#kscu-shows a.k-track__title { display: flex; align-items: center; gap: 5px; max-width: 100%; text-decoration: none; }
+#kscu-shows a.k-track__title span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  text-decoration: underline; text-decoration-color: var(--ink-muted); text-underline-offset: 3px; }
+#kscu-shows a.k-track__title:hover span { text-decoration-color: var(--ink); text-decoration-thickness: 2px; }
+#kscu-shows a.k-track__title .k-ico { width: 14px; height: 14px; color: var(--ink-muted); }
+#kscu-shows a.k-track__title:hover .k-ico { color: var(--ink); }
+#kscu-shows a.k-track__when { display: inline-flex; align-items: center; gap: 4px; color: var(--ink); text-decoration: underline; text-decoration-color: var(--ink-muted); text-underline-offset: 3px; }
+#kscu-shows a.k-track__when:hover { text-decoration-thickness: 2px; text-decoration-color: var(--ink); }
+#kscu-shows a.k-track__when .k-ico { width: 14px; height: 14px; }
+#kscu-shows .k-track__artist { font: 400 14px/1.4 var(--font-sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#kscu-shows .k-track__aside { font: 500 13px/1.4 var(--font-mono); color: var(--ink-muted); padding: 0 var(--space-3) 0 var(--space-2); white-space: nowrap; text-align: right; display: flex; align-items: center; gap: 8px; }
+#kscu-shows .k-live { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 9999px; background: var(--signal); animation: ks-pulse 3s infinite; }
+@keyframes ks-pulse { 0% { transform: scale(.95); box-shadow: 0 0 0 0 rgba(191,81,77,.7); } 70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(191,81,77,0); } 100% { transform: scale(.95); box-shadow: 0 0 0 0 rgba(191,81,77,0); } }
+#kscu-shows ::selection { background: var(--gold); color: var(--ink); }
+#kscu-shows h1, #kscu-shows h2 { margin: 0; }
+/* hand-drawn icons (sprite above): same pen as the doodles, wobble on hover */
+#kscu-shows .k-ico { width: 20px; height: 20px; flex: none; display: block; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2.1;
+  stroke-linecap: round; stroke-linejoin: round; }
+#kscu-shows .k-ico .k-ink__fill { fill: currentColor; stroke: none; }
+#kscu-shows :is(.k-btn, a):hover .k-ico { animation: ks-boil var(--k-boil) steps(1, end) infinite; }
+#kscu-shows .k-mark { background: linear-gradient(transparent 55%, var(--gold) 55%, var(--gold) 88%, transparent 88%); color: inherit; padding: 0 1px; }
+
+/* hand-drawn doodles */
+#kscu-shows .k-ink { display: block; overflow: visible; color: var(--ink); }
+#kscu-shows .k-ink path, #kscu-shows .k-ink circle, #kscu-shows .k-ink line { fill: none; stroke: currentColor; stroke-width: var(--line-pen); stroke-linecap: round; stroke-linejoin: round; }
+#kscu-shows .k-ink .k-ink__fill { fill: currentColor; stroke: none; }
+#kscu-shows .k-ink .k-ink__signal { fill: var(--signal); stroke: none; }
+#kscu-shows .k-ink--boil { animation: ks-boil var(--k-boil) steps(1, end) infinite; }
+@keyframes ks-boil { 0% { filter: url(#ks-boil-a); } 33% { filter: url(#ks-boil-b); } 66% { filter: url(#ks-boil-c); } 100% { filter: url(#ks-boil-a); } }
+#kscu-shows .k-ink--draw [pathLength] { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ks-draw 1.2s steps(12, end) forwards; }
+#kscu-shows .k-ink--draw [pathLength]:nth-of-type(2) { animation-delay: .15s; }
+#kscu-shows .k-ink--draw [pathLength]:nth-of-type(3) { animation-delay: .3s; }
+@keyframes ks-draw { to { stroke-dashoffset: 0; } }
+#kscu-shows .k-ink__wave { opacity: 0; animation: ks-wave calc(var(--k-frame) * 4) steps(1, end) infinite; }
+#kscu-shows .k-ink__wave:nth-of-type(2) { animation-delay: var(--k-frame); }
+#kscu-shows .k-ink__wave:nth-of-type(3) { animation-delay: calc(var(--k-frame) * 2); }
+@keyframes ks-wave { 0% { opacity: 1; } 75% { opacity: 0; } }
+#kscu-shows .k-ink__travel { offset-rotate: 0deg; animation: ks-travel 3s steps(24, end) infinite; }
+@keyframes ks-travel { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+#kscu-shows .k-ink__spin { transform-box: fill-box; transform-origin: center; animation: ks-spin 2s steps(8, end) infinite; }
+@keyframes ks-spin { to { transform: rotate(360deg); } }
+#kscu-shows .k-enter { animation: ks-enter calc(var(--k-frame) * 2) steps(2, end) both; animation-delay: calc(var(--i, 0) * 60ms); }
+@keyframes ks-enter { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+</style>
+<style>
+/* ---------- show pages */
+#kscu-shows .sh-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-6); align-items: end; margin: var(--space-6) 0; }
+#kscu-shows .sh-head .k-ink { width: 112px; height: 112px; }
+#kscu-shows .sh-title { font: 800 36px/1.1 var(--font-sans); margin: 0 0 var(--space-2); text-transform: uppercase; overflow-wrap: anywhere; }
+#kscu-shows .sh-lede { font: 400 17px/1.5 var(--font-sans); max-width: 46rem; }
+#kscu-shows .sh-meta { font: 500 13px/1.5 var(--font-mono); color: var(--ink-muted); margin-top: var(--space-2); }
+#kscu-shows .sh-back { display: inline-flex; align-items: center; gap: 6px; margin-top: var(--space-4); font: 700 13px/1 var(--font-sans); text-transform: uppercase; text-decoration: none; }
+#kscu-shows .sh-back:hover span { text-decoration: underline; text-underline-offset: 3px; }
+#kscu-shows .sh-chip { display: inline-block; flex: none; width: 14px; height: 14px; background: var(--c); border: 1.5px solid var(--ink); border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%; }
+#kscu-shows .sh-title .sh-chip { width: 22px; height: 22px; border-width: 2px; margin-right: 10px; vertical-align: 1px; }
+#kscu-shows .sh-section { margin-top: var(--space-8); }
+/* directory */
+#kscu-shows .sh-find { display: flex; align-items: center; gap: var(--space-2); border: var(--line-hair) solid var(--ink); background: var(--paper-card); padding: 0 var(--space-2); max-width: 32rem; }
+#kscu-shows .sh-find svg { width: 24px; height: 24px; flex: none; }
+#kscu-shows .sh-find input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--ink); font: 500 15px/1.5 var(--font-mono); padding: 9px 0; }
+#kscu-shows .sh-find input::placeholder { color: var(--ink-muted); opacity: 1; }
+#kscu-shows .sh-find input:focus { outline: none; }
+#kscu-shows .sh-find:focus-within { box-shadow: inset 0 0 0 1px var(--ink); }
+#kscu-shows .sh-list { display: grid; grid-template-columns: minmax(0, 1fr); }
+#kscu-shows .sh-row { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto 20px; gap: var(--space-3); align-items: center; min-height: 56px; padding: var(--space-2) var(--space-3);
+  border-bottom: var(--line-hair) solid var(--ink); text-decoration: none; }
+#kscu-shows .sh-row:last-child { border-bottom: 0; }
+#kscu-shows .sh-row:hover { background: var(--paper-card); }
+#kscu-shows .sh-row:hover .sh-row__name { text-decoration: underline; text-underline-offset: 3px; }
+#kscu-shows .sh-row:focus-visible { outline: 2px solid var(--ink); outline-offset: -3px; }
+#kscu-shows .sh-row__name { font: 700 16px/1.3 var(--font-sans); overflow-wrap: anywhere; }
+#kscu-shows .sh-row__dj { display: block; font: 500 13px/1.4 var(--font-mono); color: var(--ink-muted); }
+#kscu-shows .sh-row__when { font: 500 13px/1.4 var(--font-mono); text-align: right; white-space: nowrap; }
+#kscu-shows .sh-row .k-ico { width: 18px; height: 18px; color: var(--ink-muted); }
+#kscu-shows .sh-onair { display: inline-flex; align-items: center; gap: 6px; padding: 2px 7px; background: var(--ink); color: var(--paper); font: 800 11px/1.4 var(--font-sans); letter-spacing: .05em; text-transform: uppercase;
+  border-radius: 5px 3px 6px 3px / 3px 6px 3px 5px; }
+#kscu-shows .sh-onair .k-live { width: 7px; height: 7px; }
+/* weekly slots: the same day-date windows as the playlist days */
+#kscu-shows .sh-slots { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4); }
+#kscu-shows .sh-datewin { display: inline-flex; gap: 3px; padding: 3px; background: var(--ink); border-radius: 9px 7px 10px 7px / 7px 10px 7px 9px; }
+#kscu-shows .sh-datewin > span { display: grid; place-items: center; height: 30px; padding: 0 10px; background: var(--paper-card); font: 700 15px/1 var(--font-mono);
+  box-shadow: inset 0 3px 3px rgba(17,24,39,.3), inset 0 -1px 0 rgba(255,255,255,.7); white-space: nowrap; }
+#kscu-shows .sh-datewin > span:first-child { border-radius: 6px 2px 2px 6px; }
+#kscu-shows .sh-datewin > span:last-child { border-radius: 2px 6px 6px 2px; }
+#kscu-shows .sh-next { margin-top: var(--space-4); font: 500 15px/1.5 var(--font-mono); }
+#kscu-shows .sh-next b { font-family: var(--font-sans); }
+#kscu-shows .sh-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); align-items: flex-start; }
+#kscu-shows .sh-actions .k-btn { min-height: 44px; padding: 0 var(--space-3); }
+#kscu-shows .k-btn--ink { background: var(--ink); color: var(--paper); }
+#kscu-shows .k-btn--ink:hover { background: var(--gold); color: var(--ink); }
+/* add to calendar: a small menu */
+#kscu-shows .sh-cal { position: relative; }
+#kscu-shows .sh-cal summary { list-style: none; }
+#kscu-shows .sh-cal summary::-webkit-details-marker { display: none; }
+#kscu-shows .sh-cal[open] summary { background: var(--ink); color: var(--paper); }
+#kscu-shows .sh-cal__menu { position: absolute; z-index: 5; top: calc(100% + 6px); left: 0; min-width: 17rem; background: var(--paper-card); border: var(--line-hair) solid var(--ink); box-shadow: 0 3px 0 var(--ink); }
+#kscu-shows .sh-cal__menu a { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 0 var(--space-3); font: 600 15px/1.3 var(--font-sans); text-decoration: none; border-bottom: var(--line-hair) solid var(--hairline); }
+#kscu-shows .sh-cal__menu a:hover { background: var(--gold); }
+#kscu-shows .sh-cal__menu p { padding: var(--space-2) var(--space-3); font: 500 12px/1.5 var(--font-mono); color: var(--ink-muted); }
+/* recent episodes from the playlist log */
+#kscu-shows .sh-eps { display: grid; grid-template-columns: minmax(0, 1fr); }
+#kscu-shows .sh-ep { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--space-3); align-items: center; padding: var(--space-3); border-bottom: var(--line-hair) solid var(--ink); text-decoration: none; }
+#kscu-shows .sh-ep:last-child { border-bottom: 0; }
+#kscu-shows .sh-ep:hover { background: var(--paper-card); }
+#kscu-shows .sh-ep:hover .sh-ep__go { text-decoration: underline; text-underline-offset: 3px; }
+#kscu-shows .sh-ep .sh-datewin > span { height: 26px; font-size: 14px; padding: 0 8px; }
+#kscu-shows .sh-ep__text { min-width: 0; }
+#kscu-shows .sh-ep__count { font: 700 15px/1.3 var(--font-sans); }
+#kscu-shows .sh-ep__artists { font: 400 14px/1.4 var(--font-sans); color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#kscu-shows .sh-ep__go { display: inline-flex; align-items: center; gap: 4px; font: 700 13px/1 var(--font-sans); text-transform: uppercase; white-space: nowrap; }
+#kscu-shows .sh-empty { padding: var(--space-4); font: 500 14px/1.6 var(--font-mono); color: var(--ink-muted); }
+#kscu-shows .sh-foot { margin-top: var(--space-8); font: 500 12px/1.6 var(--font-mono); color: var(--ink-muted); border-top: var(--line-hair) solid var(--ink); padding-top: var(--space-2); }
+@media (max-width: 760px) {
+  #kscu-shows .sh-head { grid-template-columns: 1fr; gap: var(--space-2); }
+  #kscu-shows .sh-head .k-ink { width: 80px; height: 80px; }
+  #kscu-shows .sh-title { font-size: 28px; }
+  #kscu-shows .sh-row { grid-template-columns: 14px minmax(0, 1fr) 18px; }
+  #kscu-shows .sh-row__when { grid-column: 2; text-align: left; }
+  #kscu-shows .sh-row .k-ico { grid-row: 1; grid-column: 3; }
+  #kscu-shows .sh-ep { grid-template-columns: auto minmax(0, 1fr); }
+  #kscu-shows .sh-ep__go { grid-column: 1 / -1; }
+  #kscu-shows .sh-actions .k-btn, #kscu-shows .sh-cal { flex: 1 1 100%; }
+  #kscu-shows .sh-cal summary { width: 100%; }
+  #kscu-shows .sh-cal__menu { right: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #kscu-shows .k-live, #kscu-shows .k-ink--boil, #kscu-shows .k-ink__wave, #kscu-shows .k-enter { animation: none; opacity: 1; }
+}
+</style>
+
+<div id="kscu-shows" class="not-prose">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="ks-boil-a"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="ks-boil-b"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="ks-boil-c"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <!-- navigation icons: drawn by hand on a 24-unit grid, one pen weight; they wobble (boil) on hover like the homepage doodles -->
+    <symbol id="ki-left" viewBox="0 0 24 24"><path d="M19.6 12.3 C14.9 12.1 9.7 11.8 4.9 12.1"/><path d="M10.3 6.3 C8.4 8.3 6.7 10.1 4.7 12.1 C6.8 13.9 8.6 15.8 10.5 17.8"/></symbol>
+    <symbol id="ki-right" viewBox="0 0 24 24"><path d="M4.4 11.8 C9.1 12 14.3 12.3 19.1 12"/><path d="M13.7 6.2 C15.6 8.2 17.3 10 19.3 11.9 C17.2 13.8 15.4 15.6 13.5 17.7"/></symbol>
+    <symbol id="ki-cal" viewBox="0 0 24 24"><path d="M4.2 6.3 C9.4 5.9 14.6 6.1 19.8 6.2 C19.9 10.6 20.1 15.2 19.7 19.8 C14.5 20.1 9.3 19.9 4.3 19.7 C4 15.1 4.1 10.7 4.2 6.3 Z"/><path d="M4.4 10.3 C9.5 10 14.6 10.4 19.6 10.1"/><path d="M8.3 3.5 L8.4 7.9 M15.7 3.6 L15.6 8"/><circle class="k-ink__fill" cx="8.6" cy="14.1" r="1.15"/><circle class="k-ink__fill" cx="12.1" cy="14.2" r="1.15"/><circle class="k-ink__fill" cx="15.6" cy="14" r="1.15"/><circle class="k-ink__fill" cx="8.7" cy="17.1" r="1.15"/></symbol>
+    <symbol id="ki-globe" viewBox="0 0 24 24"><path d="M12 3.4 C16.9 3.3 20.7 7.2 20.6 12.1 C20.5 16.9 16.8 20.7 11.9 20.6 C7.1 20.5 3.3 16.8 3.4 11.9 C3.5 7.2 7.2 3.5 12 3.4 Z"/><path d="M12.1 3.7 C8.5 7.8 8.4 16.3 12 20.4 M12 3.7 C15.5 7.9 15.6 16.2 12.1 20.4"/><path d="M3.8 12.1 C9.2 11.8 14.8 12.3 20.3 11.9"/></symbol>
+    <symbol id="ki-x" viewBox="0 0 24 24"><path d="M6.2 6.4 C10.1 10.3 14 14.1 17.8 17.9 M17.6 6.1 C13.9 10 10.1 13.9 6.3 17.7"/></symbol>
+    <symbol id="ki-out" viewBox="0 0 24 24"><path d="M13.4 4.6 C15.4 4.5 17.4 4.6 19.4 4.5 C19.5 6.5 19.4 8.4 19.5 10.4"/><path d="M19.2 4.8 C16.2 7.8 13.3 10.7 10.4 13.6"/><path d="M10.6 5.6 C8.5 5.5 6.4 5.7 4.6 5.6 C4.5 10.1 4.4 14.8 4.6 19.4 C9.2 19.5 13.9 19.6 18.5 19.4 C18.6 17.3 18.4 15.3 18.5 13.4"/></symbol>
+    <symbol id="ki-cut" viewBox="0 0 24 24"><path d="M6.4 3.9 C8 3.8 9.2 5.1 9.1 6.6 C9 8.1 7.8 9.3 6.3 9.2 C4.8 9.1 3.7 7.9 3.8 6.4 C3.9 5 5 3.9 6.4 3.9 Z"/><path d="M6.4 14.8 C8 14.7 9.2 16 9.1 17.5 C9 19 7.8 20.2 6.3 20.1 C4.8 20 3.7 18.8 3.8 17.3 C3.9 15.9 5 14.8 6.4 14.8 Z"/><path d="M8.7 8.2 C12.7 11.1 16.6 14.1 20.4 17.5 M8.6 15.9 C12.6 12.9 16.5 9.8 20.3 6.6"/></symbol>
+    <symbol id="ki-play" viewBox="0 0 24 24"><path d="M7.4 5.2 C7.2 9.8 7.3 14.4 7.5 18.9 C11.4 16.7 15.3 14.4 19.1 12.1 C15.2 9.8 11.3 7.5 7.4 5.2 Z"/></symbol>
+  </svg>
+  <header class="sh-head">
+    <svg class="k-ink k-ink--boil" viewBox="0 0 96 96" aria-hidden="true">
+      <path d="M36.5 18.6 C36.7 11.4 42.3 7.4 48.3 7.6 C54.4 7.8 59.6 12.1 59.4 18.9 L59.3 41.6 C59.2 48.2 54.3 52.6 48.1 52.4 C41.8 52.3 36.6 47.9 36.6 41.4 Z"/>
+      <path d="M36.9 22.6 L43.6 22.4 M36.8 29.4 L43.4 29.6 M36.9 36.2 L43.5 36 M52.7 22.5 L59.2 22.7 M52.6 29.5 L59.1 29.3 M52.8 36.1 L59.2 36.3"/>
+      <path d="M28.4 38.6 C28.6 52.4 37.2 60.8 48.2 60.9 C59.4 61 67.8 52.2 67.9 38.4"/><path d="M48.1 61.2 L48.4 79.6"/><path d="M34.3 80.4 Q48.2 78.4 62.6 80.6"/>
+      <g class="k-ink__wave"><path d="M73 22.6 Q77.4 29.8 73.2 37.4"/></g><g class="k-ink__wave"><path d="M79.6 17.4 Q86.6 29.6 79.8 42.4"/></g>
+    </svg>
+    <div>
+      <h1 class="sh-title" id="sh-title">Shows</h1>
+      <p class="sh-lede" id="sh-lede">Every show on KSCU 103.3 FM: who hosts it, when it's on in your time zone, and what they've been playing. Add the ones you like to your calendar.</p>
+      <p class="sh-meta" id="sh-meta">&nbsp;</p>
+    </div>
+  </header>
+  <div id="sh-view" aria-live="polite"></div>
+  <p class="sh-foot" id="sh-foot">Times are in your time zone. Schedules change each quarter, so calendar events cover the next 10 weeks.</p>
+</div>
+
+<script>
+(() => {
+const ROOT = document.getElementById("kscu-shows");
+if (!ROOT) return;
+const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+const Q = new URLSearchParams(location.search);
+const SCHEDULE_API = (LOCAL && Q.get("schedule")) || "https://kscuapi.org/schedule";
+const DATA = (LOCAL && Q.get("data")) || "https://raw.githubusercontent.com/GrantSwanson117/kscu-site/playlist-data/";
+const STATION_TZ = "America/Los_Angeles";
+const HOME_TZ = (LOCAL && Q.get("tz")) || (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || STATION_TZ; } catch (e) { return STATION_TZ; } })();
+const EPISODE_DAYS = 14;          // how far back "recent episodes" looks in the playlist log
+const CAL_WEEKS = 10;             // one quarter: schedules change each term
+const DAYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
+const BYDAY = ["SU", "MO", "TU", "WE", "TH", "FR", "SA"];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const slug = s => String(s).toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g, "").trim().replace(/[\s_]+/g, "-").replace(/-+/g, "-");
+const BANDS = ["var(--gold)", "var(--sky)", "var(--signal)", "var(--navy)", "var(--show-time)"];   // same colours as the playlist dial
+const hashName = s => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+const colorOf = name => BANDS[hashName(name) % BANDS.length];
+
+// ------------------------------------------------------------------ time
+const fmt = {};
+function partsIn(tz, d) {
+  const f = fmt[tz] || (fmt[tz] = new Intl.DateTimeFormat("en-US", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", weekday: "short", hourCycle: "h23" }));
+  const p = Object.fromEntries(f.formatToParts(d).map(x => [x.type, x.value]));
+  return { day: `${p.year}-${p.month}-${p.day}`, hour: +p.hour % 24, minute: +p.minute, wd: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(p.weekday) };
+}
+// a Pacific wall-clock time ("2026-12-21", 480 minutes) as a real moment (handles daylight saving)
+function stationMoment(day, minutes) {
+  const [y, m, d] = day.split("-").map(Number);
+  const want = Date.UTC(y, m - 1, d, 0, minutes);
+  let t = want + 8 * 3600e3;
+  for (let i = 0; i < 3; i++) { const p = partsIn(STATION_TZ, new Date(t)); const got = Date.UTC(+p.day.slice(0, 4), +p.day.slice(5, 7) - 1, +p.day.slice(8), p.hour, p.minute); t += want - got; }
+  return new Date(t);
+}
+function addDays(day, n) { const d = new Date(`${day}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+const clock = (d, tz = HOME_TZ) => d.toLocaleTimeString("en-US", { timeZone: tz, hour: "numeric", minute: "2-digit" }).replace(":00", "").replace(" ", "").toLowerCase();
+const wdShort = (d, tz = HOME_TZ) => d.toLocaleDateString("en-US", { timeZone: tz, weekday: "short" });
+const dateLong = (d, tz = HOME_TZ) => d.toLocaleDateString("en-US", { timeZone: tz, weekday: "long", month: "short", day: "numeric" });
+function inWords(ms) {
+  const m = Math.round(ms / 60000);
+  if (m < 60) return `in ${m} minute${m === 1 ? "" : "s"}`;
+  const h = Math.round(m / 60);
+  if (h < 36) return `in ${h} hour${h === 1 ? "" : "s"}`;
+  const d = Math.round(h / 24);
+  return `in ${d} day${d === 1 ? "" : "s"}`;
+}
+const zoneAbbr = tz => { try { return new Intl.DateTimeFormat("en-US", { timeZone: tz, timeZoneName: "short" }).formatToParts(new Date()).find(x => x.type === "timeZoneName").value; } catch (e) { return ""; } };
+
+// ------------------------------------------------------------------ the schedule, as shows
+let shows = [];               // [{name, dj, slug, color, slots: [{wd, start, end}]}]
+async function loadSchedule() {
+  const r = await fetch(SCHEDULE_API, { cache: "no-cache" });
+  if (!r.ok) throw new Error(r.status);
+  const rows = (await r.json()).filter(x => x && x.show_title && DAYS.includes(String(x.day).toLowerCase()));
+  const by = new Map();
+  for (const x of rows) {
+    const name = String(x.show_title).trim(), key = name.toLowerCase();
+    if (!by.has(key)) by.set(key, { name, djs: [], slots: [] });
+    for (const d of String(x.dj_name || "").split(/\s*(?:,|&|\band\b)\s*/)) if (d.trim() && !by.get(key).djs.includes(d.trim())) by.get(key).djs.push(d.trim());
+    const end = x.end_time > x.start_time ? x.end_time : x.end_time + 1440;
+    by.get(key).slots.push({ wd: DAYS.indexOf(String(x.day).toLowerCase()), start: x.start_time, end });
+  }
+  shows = [...by.values()].map(s => {
+    // back-to-back hours on the same day are one slot
+    s.slots.sort((a, b) => a.wd - b.wd || a.start - b.start);
+    const merged = [];
+    for (const t of s.slots) {
+      const l = merged[merged.length - 1];
+      if (l && l.wd === t.wd && t.start <= l.end) l.end = Math.max(l.end, t.end);   // back-to-back or listed twice (co-hosts)
+      else merged.push({ ...t });
+    }
+    const dj = s.djs.length > 1 ? `${s.djs.slice(0, -1).join(", ")} & ${s.djs[s.djs.length - 1]}` : (s.djs[0] || "");
+    return Object.assign(s, { dj, slots: merged, slug: slug(s.name), color: colorOf(s.name) });
+  }).sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
+}
+// the next time (or the current time) each slot airs, as real moments
+function airings(show, from = new Date()) {
+  const today = partsIn(STATION_TZ, from);
+  return show.slots.map(t => {
+    let ahead = (t.wd - today.wd + 7) % 7;
+    let start = stationMoment(addDays(today.day, ahead), t.start), end = new Date(start.getTime() + (t.end - t.start) * 60000);
+    const prevEnd = new Date(start.getTime() - 7 * 864e5 + (t.end - t.start) * 60000);
+    if (ahead === 0 && end <= from) { start = stationMoment(addDays(today.day, 7), t.start); end = new Date(start.getTime() + (t.end - t.start) * 60000); }
+    else if (prevEnd > from) { start = new Date(start.getTime() - 7 * 864e5); end = prevEnd; }   // a slot that started yesterday and runs past midnight
+    return { slot: t, start, end, live: start <= from && from < end };
+  }).sort((a, b) => a.start - b.start);
+}
+const slotLabel = a => ({ day: wdShort(a.start).toUpperCase(), time: `${clock(a.start)}–${clock(a.end)}` });
+
+// ------------------------------------------------------------------ recent episodes, from the playlist log
+let episodesCache = null;
+async function loadLog() {
+  if (episodesCache) return episodesCache;
+  episodesCache = (async () => {
+    const index = await (await fetch(`${DATA}index.json`, { cache: "no-cache" })).json();
+    const days = Object.keys(index.days || {}).sort().reverse().slice(0, EPISODE_DAYS);   // newest logged days first
+    const files = await Promise.all(days.map(d => fetch(`${DATA}days/${d}.json`).then(r => r.ok ? r.json() : { tracks: [] }).catch(() => ({ tracks: [] }))));
+    return files.flatMap(f => f.tracks || []).sort((a, b) => a.t < b.t ? -1 : 1);
+  })();
+  return episodesCache;
+}
+async function episodesOf(show) {
+  const tracks = (await loadLog()).filter(t => (t.show || "").toLowerCase() === show.name.toLowerCase());
+  const eps = [];
+  for (const t of tracks) {
+    const l = eps[eps.length - 1];
+    if (l && Date.parse(t.t) - Date.parse(l.tracks[l.tracks.length - 1].t) < 90 * 60000) l.tracks.push(t); else eps.push({ tracks: [t] });
+  }
+  return eps.reverse();
+}
+
+// ------------------------------------------------------------------ views
+const IC = (id, extra = "") => `<svg class="k-ico" aria-hidden="true"${extra}><use href="#${id}"/></svg>`;
+function showIndex() {
+  document.title = "Shows · KSCU 103.3 FM";
+  $("sh-title").textContent = "Shows";
+  $("sh-lede").hidden = false;
+  $("sh-meta").textContent = `${shows.length} shows this quarter · times in your time zone (${zoneAbbr(HOME_TZ)})`;
+  const now = new Date();
+  const rows = q => shows.filter(s => !q || (s.name + " " + s.dj).toLowerCase().includes(q)).map((s, i) => {
+    const a = airings(s, now)[0];
+    const when = a.live ? `<span class="sh-onair"><span class="k-live" aria-hidden="true"></span>On air</span>` : `${slotLabel(a).day.slice(0, 3)} ${slotLabel(a).time}`;
+    return `<a class="sh-row k-enter" style="--i:${Math.min(i, 16)}" href="#/${s.slug}"><i class="sh-chip" style="--c:${s.color}" aria-hidden="true"></i>
+      <span><span class="sh-row__name">${esc(s.name)}</span>${s.dj ? `<span class="sh-row__dj">with ${esc(s.dj)}</span>` : ""}</span>
+      <span class="sh-row__when">${when}</span>${IC("ki-right")}</a>`;
+  }).join("") || `<p class="sh-empty">No show or DJ matches that. Try part of a name.</p>`;
+  $("sh-view").innerHTML = `<label class="sh-find"><svg viewBox="0 0 24 24" class="k-ico" aria-hidden="true"><path d="M10.4 4.1 C14 4 16.8 6.8 16.7 10.4 C16.6 13.9 13.9 16.7 10.3 16.6 C6.8 16.5 4 13.8 4.1 10.3 C4.2 6.8 6.9 4.2 10.4 4.1 Z"/><path d="M15.2 15.3 C16.9 17 18.6 18.6 20.2 20.3"/></svg>
+      <span class="sr">Find a show or DJ</span><input id="sh-q" type="search" placeholder="find a show or DJ" autocomplete="off"></label>
+    <div class="sh-section"><div class="k-tabbox__tabs"><h2 class="k-tabbox__tab">A to Z</h2><span class="k-tabbox__tab k-tabbox__tab--quiet">next on air</span></div>
+    <div class="k-tabbox__body sh-list" id="sh-list">${rows("")}</div></div>`;
+  $("sh-q").addEventListener("input", e => { $("sh-list").innerHTML = rows(e.target.value.trim().toLowerCase()); });
+}
+
+async function showOne(s) {
+  document.title = `${s.name} · KSCU 103.3 FM`;
+  $("sh-title").innerHTML = `<i class="sh-chip" style="--c:${s.color}" aria-hidden="true"></i>${esc(s.name)}`;
+  $("sh-lede").hidden = true;
+  $("sh-meta").textContent = s.dj ? `with ${s.dj}` : "";
+  const as = airings(s), next = as[0], live = as.find(a => a.live);
+  const windows = s.slots.map(t => {
+    const a = as.find(x => x.slot === t), l = slotLabel(a);
+    return `<span class="sh-datewin" title="${esc(dateLong(a.start))}"><span>${l.day}</span><span>${l.time}</span></span>`;
+  }).join("");
+  const nextLine = live
+    ? `<span class="sh-onair"><span class="k-live" aria-hidden="true"></span>On air now</span> until ${clock(live.end)}`
+    : `Next on air: <b>${esc(dateLong(next.start))} at ${clock(next.start)}</b> (${inWords(next.start - Date.now())})`;
+  $("sh-view").innerHTML = `
+    <a class="sh-back" href="#/">${IC("ki-left")}<span>All shows</span></a>
+    <div class="sh-section"><div class="k-tabbox__tabs"><h2 class="k-tabbox__tab">Every week</h2><span class="k-tabbox__tab k-tabbox__tab--quiet">your time (${esc(zoneAbbr(HOME_TZ))})</span></div>
+      <div class="k-tabbox__body" style="padding:var(--space-4)">
+        <div class="sh-slots" style="margin-top:0">${windows}</div>
+        <p class="sh-next">${nextLine}</p>
+        <div class="sh-actions">
+          ${live ? `<button class="k-btn k-btn--ink" type="button" data-listen>${IC("ki-play")}Listen live</button>` : ""}
+          <details class="sh-cal"><summary class="k-btn" role="button">${IC("ki-cal")}Add to calendar</summary>
+            <div class="sh-cal__menu">
+              <a href="#" data-ics>${IC("ki-cal")}Apple, Outlook, others (.ics)</a>
+              <a href="${esc(googleLink(s))}" target="_blank" rel="noopener">${IC("ki-out")}Google Calendar</a>
+              <p>Repeats weekly for ${CAL_WEEKS} weeks, with a reminder 10 minutes before.</p>
+            </div></details>
+        </div>
+      </div></div>
+    <div class="sh-section"><div class="k-tabbox__tabs"><h2 class="k-tabbox__tab">Recent episodes</h2><span class="k-tabbox__tab k-tabbox__tab--quiet">last ${EPISODE_DAYS} days</span></div>
+      <div class="k-tabbox__body sh-eps" id="sh-eps"><p class="sh-empty">Flipping through the playlist log…</p></div></div>`;
+  let eps = [];
+  try { eps = await episodesOf(s); } catch (e) { /* the log isn't reachable */ }
+  if (route() !== s.slug) return;
+  $("sh-eps").innerHTML = eps.length ? eps.map((ep, i) => {
+    const first = new Date(ep.tracks[0].t), last = new Date(ep.tracks[ep.tracks.length - 1].t), p = partsIn(HOME_TZ, last);
+    const artists = [...new Set(ep.tracks.slice().reverse().map(t => String(t.a).split(/,|&/)[0].trim()))].slice(0, 4).join(", ");
+    return `<a class="sh-ep k-enter" style="--i:${i}" href="/playlists/#/${p.day}/${p.hour}">
+      <span class="sh-datewin"><span>${esc(wdShort(first).toUpperCase())}</span><span>${esc(first.toLocaleDateString("en-US", { timeZone: HOME_TZ, day: "numeric" }))}</span></span>
+      <span class="sh-ep__text"><span class="sh-ep__count">${ep.tracks.length} songs · ${clock(first)}–${clock(last)}</span><span class="sh-ep__artists" style="display:block">${esc(artists)}</span></span>
+      <span class="sh-ep__go">Playlist${IC("ki-right")}</span></a>`;
+  }).join("") : `<p class="sh-empty">No playlists logged for this show in the last ${EPISODE_DAYS} days.</p>`;
+}
+
+// ------------------------------------------------------------------ calendar
+const icsDate = d => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+const wall = (d, tz) => { const p = partsIn(tz, d); return `${p.day.replace(/-/g, "")}T${String(p.hour).padStart(2, "0")}${String(p.minute).padStart(2, "0")}00`; };
+const icsText = s => String(s).replace(/\\/g, "\\\\").replace(/[,;]/g, m => "\\" + m).replace(/\n/g, "\\n");
+function ics(show) {
+  const url = `https://kscu.org/shows/#/${show.slug}`;
+  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//KSCU 103.3 FM//Shows//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+    "BEGIN:VTIMEZONE", "TZID:America/Los_Angeles",
+    "BEGIN:DAYLIGHT", "TZOFFSETFROM:-0800", "TZOFFSETTO:-0700", "TZNAME:PDT", "DTSTART:19700308T020000", "RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU", "END:DAYLIGHT",
+    "BEGIN:STANDARD", "TZOFFSETFROM:-0700", "TZOFFSETTO:-0800", "TZNAME:PST", "DTSTART:19701101T020000", "RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU", "END:STANDARD",
+    "END:VTIMEZONE"];
+  for (const a of airings(show)) {
+    lines.push("BEGIN:VEVENT", `UID:${show.slug}-${a.slot.wd}-${a.slot.start}@kscu.org`, `DTSTAMP:${icsDate(new Date())}`,
+      `DTSTART;TZID=America/Los_Angeles:${wall(a.start, STATION_TZ)}`, `DTEND;TZID=America/Los_Angeles:${wall(a.end, STATION_TZ)}`,
+      `RRULE:FREQ=WEEKLY;COUNT=${CAL_WEEKS}`, `SUMMARY:${icsText(`${show.name} on KSCU 103.3 FM`)}`,
+      `DESCRIPTION:${icsText(`${show.dj ? `With ${show.dj}. ` : ""}Listen live at https://kscu.org or on 103.3 FM in the South Bay.`)}`,
+      `LOCATION:${icsText("KSCU 103.3 FM · kscu.org")}`, `URL:${url}`,
+      "BEGIN:VALARM", "ACTION:DISPLAY", "TRIGGER:-PT10M", `DESCRIPTION:${icsText(`${show.name} starts in 10 minutes`)}`, "END:VALARM", "END:VEVENT");
+  }
+  lines.push("END:VCALENDAR");
+  // lines over 75 octets get folded, as the format asks
+  return lines.map(l => l.length <= 74 ? l : l.match(/.{1,73}/g).join("\r\n ")).join("\r\n") + "\r\n";
+}
+function googleLink(show) {
+  const a = airings(show)[0];
+  const days = [...new Set(show.slots.filter(t => t.start === a.slot.start && t.end === a.slot.end).map(t => BYDAY[t.wd]))].join(",");
+  const p = new URLSearchParams({ action: "TEMPLATE", text: `${show.name} on KSCU 103.3 FM`, dates: `${wall(a.start, STATION_TZ)}/${wall(a.end, STATION_TZ)}`, ctz: STATION_TZ,
+    recur: `RRULE:FREQ=WEEKLY;BYDAY=${days};COUNT=${CAL_WEEKS}`, details: `${show.dj ? `With ${show.dj}. ` : ""}Listen live at https://kscu.org`, location: "KSCU 103.3 FM" });
+  return `https://calendar.google.com/calendar/render?${p}`;
+}
+
+// ------------------------------------------------------------------ routing: #/  and  #/show-name
+const route = () => decodeURIComponent(location.hash.replace(/^#\/?/, ""));
+function go() {
+  const r = route(), s = r && shows.find(x => x.slug === r);
+  if (r && !s) { $("sh-view").innerHTML = `<a class="sh-back" href="#/">${IC("ki-left")}<span>All shows</span></a><p class="sh-empty">That show isn't on the schedule this quarter.</p>`; return; }
+  s ? showOne(s) : showIndex();
+  if (r || go.ran) ROOT.scrollIntoView({ block: "start" });
+  go.ran = true;
+}
+ROOT.addEventListener("click", e => {
+  if (e.target.closest("[data-ics]")) {
+    e.preventDefault();
+    const s = shows.find(x => x.slug === route());
+    const blob = new Blob([ics(s)], { type: "text/calendar;charset=utf-8" });
+    const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: `${s.slug}-kscu.ics` });
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    e.target.closest("details").open = false;
+  }
+  if (e.target.closest("[data-listen]")) { const b = document.getElementById("play-pause"); if (b) b.click(); }   // the site's own play button, top of the page
+});
+document.addEventListener("click", e => { const d = ROOT.querySelector(".sh-cal[open]"); if (d && !d.contains(e.target)) d.open = false; });
+addEventListener("hashchange", go);
+loadSchedule().then(go).catch(() => { $("sh-view").innerHTML = `<p class="sh-empty">The schedule isn't reachable right now. Try again in a minute.</p>`; });
+})();
+</script>

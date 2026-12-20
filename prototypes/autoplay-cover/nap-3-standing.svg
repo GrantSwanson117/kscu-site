@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 24 120 88" width="120" height="88">
+<defs>
+  <filter id="a"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="b"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="c"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs>
+<style>
+  .ink { fill: none; stroke: #111827; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .thin { stroke-width: 1.8; }
+  .fill { fill: #111827; stroke: none; }
+  .paper { fill: #fff9ef; }
+  .red { fill: #bf514d; }
+  .gold { fill: #e2bc01; }
+  .boil { animation: boil .75s steps(1, end) infinite; }
+  @keyframes boil { 0% { filter: url(#a); } 33% { filter: url(#b); } 66% { filter: url(#c); } }
+  .groove { fill: none; stroke: #ede8e0; stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 10 14; animation: spin 1.6s steps(8, end) infinite; }
+  @keyframes spin { to { stroke-dashoffset: -48; } }
+  .z { opacity: 0; animation: z 3s steps(6, end) infinite; }
+  .z2 { animation-delay: 1s; } .z3 { animation-delay: 2s; }
+  @keyframes z { 0% { opacity: 1; transform: translate(0, 0) scale(.8); } 85% { opacity: 1; } 100% { opacity: 0; transform: translate(10px, -18px) scale(1.1); } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  .doze { transform-origin: 66px 40px; animation: doze 3.2s steps(4, end) infinite alternate; }
+  @keyframes doze { from { transform: rotate(0); } to { transform: rotate(7deg); } }
+  .swish { transform-origin: 13px 44px; animation: swish 3s steps(1, end) infinite; }
+  @keyframes swish { 0%, 70%, 82% { transform: rotate(0); } 76% { transform: rotate(-14deg); } }
+  .ear { transform-origin: 84px 47px; animation: flick 4.5s steps(1, end) infinite; }
+  @keyframes flick { 0%, 85%, 93% { transform: rotate(0); } 89% { transform: rotate(18deg); } }
+</style>
+<g class="boil">
+  <path class="ink thin" d="M4 104 Q40 102 74 104"/>
+  <!-- little record player by its hooves -->
+  <path class="ink paper" d="M70 96 L70 106 C70 109 116 109 116 106 L116 96"/>
+  <ellipse class="ink fill" cx="93" cy="95.5" rx="21" ry="5.5"/>
+  <ellipse class="groove" cx="93" cy="95.5" rx="15" ry="3.6"/>
+  <ellipse class="gold" cx="93" cy="95.5" rx="4" ry="1.3"/>
+  <!-- tail -->
+  <g class="swish"><path class="ink" d="M14 44 C6 50 5 62 8 74 M15 47 C10 55 11 65 13 72"/></g>
+  <!-- legs: one back hoof cocked, the way horses doze -->
+  <path class="ink" d="M24 60 L23.5 101 M32 60 L33 88 L29 99.5"/>
+  <path class="ink" d="M54 60 L54.5 101 M61 60 L61.5 101"/>
+  <path class="fill" d="M20.5 99.5 L26.5 99.5 L26.5 103 L20.5 103 Z M51.5 99.5 L57.5 99.5 L57.5 103 L51.5 103 Z M58.5 99.5 L64.5 99.5 L64.5 103 L58.5 103 Z M26.5 97.5 L31.5 99.5 L30 102.5 L25 100.5 Z"/>
+  <!-- body -->
+  <path class="ink paper" d="M14 46 C14 38 21 34 31 34 L58 34 C66 34 71 39 71 47 C71 56 65 62 56 62 L27 62 C19 62 14 56 14 46 Z"/>
+  <!-- neck + drooping head -->
+  <g class="doze">
+    <path class="ink paper" d="M62 36 C70 32 79 36 84 45 C88 53 92 62 95 70 C96.5 74.5 95 78.5 91 79 C87 79.5 85 76 83.5 72 C81 66 76 60 70 56 C64 52 60 46 62 36 Z"/>
+    <path class="fill" d="M61 37 L64 32 L66 36.5 L69.5 32.5 L70.5 37.5 L74.5 35 L74 40 L78 39 L76 43.5 L71 42 Z"/>
+    <g class="ear"><path class="ink paper" d="M80 45 L86 39.5 L85.5 48"/></g>
+    <path class="ink" d="M85 56 Q87.5 58.5 90 57"/>
+    <path class="fill" d="M90.5 74.5 C90.5 73 92.5 73 92.5 74.5 C92.5 76 90.5 76 90.5 74.5 Z"/>
+    <path class="fill" d="M80.5 47 L83.5 52.5 L80.8 51.8 L82.5 56 L78.5 50.5 Z"/>
+  </g>
+  <g class="z"><path class="ink thin" d="M96 52 L102 52 L96 58 L102 58"/></g>
+  <g class="z z2"><path class="ink thin" d="M104 42 L109 42 L104 47 L109 47"/></g>
+  <g class="z z3"><path class="ink thin" d="M98 34 L102 34 L98 38 L102 38"/></g>
+</g>
+</svg>
