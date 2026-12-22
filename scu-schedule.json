@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T09:06:37.368816+00:00",
+ "updated": "2026-12-22T01:30:23.563597+00:00",
  "games": [
   {
    "id": "11159",
@@ -3391,9 +3391,46 @@
    "start": "2026-12-21T21:00:00+00:00",
    "allDay": false,
    "location": "Santa Clara, Calif., Leavey Center",
-   "result": null,
+   "result": "L 49-71",
    "logo": "https://santaclarabroncos.com/images/logos/montst.png?width=80&height=80&mode=max",
-   "abbr": "MTST"
+   "boxscore": "https://santaclarabroncos.com/sports/womens-basketball/stats/2026-27/montana-state/boxscore/11049",
+   "recap": "https://santaclarabroncos.com/news/2026/12/21/offensive-woes-coast-womens-basketball-in-loss-to-montana-state.aspx",
+   "abbr": "MTST",
+   "box": {
+    "v": 2,
+    "cols": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "T"
+    ],
+    "teams": [
+     {
+      "name": "Montana St.",
+      "abbr": "MSU",
+      "cells": [
+       "14",
+       "16",
+       "19",
+       "22",
+       "71"
+      ]
+     },
+     {
+      "name": "Santa Clara",
+      "abbr": "SCU",
+      "cells": [
+       "17",
+       "12",
+       "8",
+       "12",
+       "49"
+      ]
+     }
+    ],
+    "stats": []
+   }
   },
   {
    "id": "11102",
@@ -3405,9 +3442,39 @@
    "start": "2026-12-21T22:30:00+00:00",
    "allDay": false,
    "location": "San Juan Capistrano, Calif.",
-   "result": null,
+   "result": "W 83-75",
    "logo": "https://santaclarabroncos.com/images/logos/Boise_State.png?width=80&height=80&mode=max",
-   "abbr": "BOIS"
+   "boxscore": "https://santaclarabroncos.com/sports/mens-basketball/stats/2026-27/boise-state/boxscore/11102",
+   "abbr": "BOIS",
+   "box": {
+    "v": 2,
+    "cols": [
+     "1",
+     "2",
+     "T"
+    ],
+    "teams": [
+     {
+      "name": "Boise St.",
+      "abbr": "Boise",
+      "cells": [
+       "38",
+       "37",
+       "75"
+      ]
+     },
+     {
+      "name": "Santa Clara",
+      "abbr": "SCU",
+      "cells": [
+       "35",
+       "48",
+       "83"
+      ]
+     }
+    ],
+    "stats": []
+   }
   },
   {
    "id": "11103",
