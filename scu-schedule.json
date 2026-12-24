@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T09:00:43.822893+00:00",
+ "updated": "2026-12-24T03:22:01.683029+00:00",
  "games": [
   {
    "id": "11159",
@@ -3487,9 +3487,40 @@
    "start": "2026-12-23T23:00:00+00:00",
    "allDay": false,
    "location": "San Juan Capistrano, Calif.",
-   "result": null,
+   "result": "W 100-85",
    "logo": "https://santaclarabroncos.com/images/logos/oregonstate_200x200.png?width=80&height=80&mode=max",
-   "abbr": "ORST"
+   "boxscore": "https://santaclarabroncos.com/sports/mens-basketball/stats/2026-27/oregon-state/boxscore/11103",
+   "recap": "https://santaclarabroncos.com/news/2026/12/23/mens-basketball-broncos-surge-in-second-half-to-take-down-oregon-state-100-85.aspx",
+   "abbr": "ORST",
+   "box": {
+    "v": 2,
+    "cols": [
+     "1",
+     "2",
+     "T"
+    ],
+    "teams": [
+     {
+      "name": "Santa Clara",
+      "abbr": "SCU",
+      "cells": [
+       "37",
+       "63",
+       "100"
+      ]
+     },
+     {
+      "name": "Oregon St.",
+      "abbr": "OSU",
+      "cells": [
+       "46",
+       "39",
+       "85"
+      ]
+     }
+    ],
+    "stats": []
+   }
   },
   {
    "id": "11050",
