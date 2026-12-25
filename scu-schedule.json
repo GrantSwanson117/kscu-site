@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T03:22:01.683029+00:00",
+ "updated": "2026-12-25T13:58:57.380147+00:00",
  "games": [
   {
    "id": "11159",
@@ -2715,51 +2715,6 @@
       "33"
      ]
     ]
-   }
-  },
-  {
-   "id": "11096",
-   "sport": "Men's Basketball",
-   "home": false,
-   "neutral": true,
-   "meet": false,
-   "opponent": "Nevada",
-   "start": "2026-11-25T00:00:00+00:00",
-   "allDay": false,
-   "location": "Palm Desert, Calif.",
-   "result": "L 66-85",
-   "logo": "https://santaclarabroncos.com/images/logos/nevada-site-logo.png?width=80&height=80&mode=max",
-   "boxscore": "https://santaclarabroncos.com/sports/mens-basketball/stats/2026-27/nevada/boxscore/11096",
-   "recap": "https://santaclarabroncos.com/news/2026/11/24/mens-basketball-broncos-fall-in-final-game-of-acrisure-invitational.aspx",
-   "abbr": "NEV",
-   "box": {
-    "v": 2,
-    "cols": [
-     "1",
-     "2",
-     "T"
-    ],
-    "teams": [
-     {
-      "name": "Santa Clara",
-      "abbr": "SCU",
-      "cells": [
-       "35",
-       "31",
-       "66"
-      ]
-     },
-     {
-      "name": "Nevada",
-      "abbr": "Nevada",
-      "cells": [
-       "41",
-       "44",
-       "85"
-      ]
-     }
-    ],
-    "stats": []
    }
   },
   {
