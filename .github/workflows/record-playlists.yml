@@ -1,15 +1,16 @@
 # Records every song KSCU plays, for the playlist archive at kscu.org/playlists/.
 #
-# The station API only remembers the last 10 songs (30-50 minutes of radio), so every 10 minutes this saves any new
-# ones to the `playlist-data` branch (one file per day, see prototypes/record_tracks.py). The playlists page reads
-# those files straight from GitHub, so new songs show up without rebuilding the site. (Netlify ignores that branch.)
+# The station server (kscuapi.org) logs every song, and every 10 minutes this saves whatever is new since the last run
+# to the `playlist-data` branch (one file per day, see prototypes/record_tracks.py). The playlists page reads those
+# files straight from GitHub, so new songs show up without rebuilding the site. (Netlify ignores that branch.)
 #
 # The branch only ever holds ONE commit: each run replaces it with a fresh snapshot of the files. The files keep every
 # song (nothing is ever deleted), but the branch doesn't pile up thousands of commits that everyone would download
 # with the repo.
 #
-# GitHub sometimes starts scheduled runs late. If a run is more than ~40 minutes late, a few songs fall off the API's
-# list before they're saved; the script records that stretch as a gap and the page says so.
+# GitHub often starts scheduled runs hours late. That's fine: each run asks the server's log (/tracks/history) for
+# everything since the last saved song. Only if the server has no /tracks/history does it fall back to the last 10
+# songs, and then a late run loses songs; the script records that stretch as a gap and the page says so.
 #
 # Run it by hand: GitHub > Actions > "Record KSCU playlists" > Run workflow.
 

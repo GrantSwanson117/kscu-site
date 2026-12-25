@@ -503,7 +503,10 @@ function mark(text, q) {
   return out + esc(s.slice(from));
 }
 function gapRow(g) {
-  return `<div class="pl-gap"><svg class="k-ico" aria-hidden="true"><use href="#ki-cut"/></svg>A few songs between ${clock(new Date(g.from))} and ${clock(new Date(g.to))} weren't logged.</div>`;
+  // say how long the stretch was: "a few songs" undersold the hours-long holes from before the server kept its own log
+  const min = Math.round((Date.parse(g.to) - Date.parse(g.from)) / 60000), h = Math.floor(min / 60);
+  const span = min < 45 ? "A few songs" : `About ${h ? `${h} hr${min % 60 >= 10 ? ` ${min % 60} min` : ""}` : `${min} min`} of songs`;
+  return `<div class="pl-gap"><svg class="k-ico" aria-hidden="true"><use href="#ki-cut"/></svg>${span} between ${clock(new Date(g.from))} and ${clock(new Date(g.to))} weren't logged.</div>`;
 }
 const doodleRecord = `<svg class="k-ink" viewBox="0 0 96 96" aria-hidden="true"><g class="k-ink__spin">
   <path d="M48 12 C68.2 11.6 84.5 27.2 84.1 48.4 C83.7 68.1 68.4 84.4 47.6 84 C27.4 83.6 12.1 68.3 12.4 47.6 C12.7 27.5 28.1 12.3 48 12 Z"/>
