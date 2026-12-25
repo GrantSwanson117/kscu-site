@@ -121,6 +121,10 @@ for old, new in IDS.items():  # ids written into HTML templates, e.g. <div id="o
     js = re.sub(r'\bid="' + re.escape(old) + r'"', f'id="{new}"', js)
 js = js.replace('const SCHEDULE_URL = "scu-schedule.json";', 'const SCHEDULE_URL = "/sports/scu-schedule.json";')
 js = js.replace('const ROSTER_URL = "rosters.json";', 'const ROSTER_URL = "/sports/rosters.json";')
+js = js.replace('const HERO_IMG = "img/hero/";', 'const HERO_IMG = "/sports/hero/";')
+# the team-header photos ship next to the page (served at /sports/hero/...)
+import shutil
+shutil.copytree(ROOT / "prototypes" / "img" / "hero", OUT.parent / "hero", dirs_exist_ok=True)
 # clicks: only inside the sports section
 js = js.replace('document.addEventListener("click",', 'ROOT.addEventListener("click",')
 js = "(() => {\n\"use strict\";\nconst ROOT = document.getElementById(\"kscu-sports\");\n" + js + "\n})();\n"
