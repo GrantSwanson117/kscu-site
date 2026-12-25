@@ -1,8 +1,11 @@
 """
 Records every song KSCU plays, for the playlist archive at kscu.org/playlists/.
 
-The station API (kscuapi.org/tracks/recent) only remembers the last 10 songs (about 30-50 minutes of radio), so this
-runs every 10 minutes (the "Record KSCU playlists" GitHub Action) and adds any new songs to one file per day.
+The station server keeps a log of every song (kscuapi.org/tracks/history), so each run asks for everything played
+since the newest song already saved and adds it to one file per day. Runs every 10 minutes (the "Record KSCU playlists"
+GitHub Action), but GitHub often starts those runs hours late, and that's fine: nothing is lost while it waits.
+If the server doesn't have /tracks/history yet, this falls back to /tracks/recent, which only holds the last 10 songs
+(about 30-50 minutes of radio), so a late run there does lose songs.
 
 Usage (from the repo root):
     python3 prototypes/record_tracks.py <data folder>          # normally the checked-out `playlist-data` branch
@@ -19,11 +22,11 @@ really on air even after the schedule changes next quarter.
 Safe to run on a schedule:
   - nothing is ever deleted: songs are only added, matched by play time + Spotify id
   - if the API is down or returns something unexpected, nothing is written and the script exits with an error
-  - if a run comes so late that songs fell off the API's list of 10, that stretch is saved as a gap, so the page can
-    say "a few songs weren't recorded" instead of pretending nothing played
+  - if songs were missed (the server's log has a hole, or the /tracks/recent fallback came too late), that stretch is
+    saved as a gap, so the page can say songs weren't recorded instead of pretending nothing played
   - if nothing new played, no file changes (so the Action makes no commit)
 """
-import json, re, sys, urllib.request
+import json, re, sys, urllib.parse, urllib.request
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -96,6 +99,26 @@ def clean(track, schedule):
     return out, t
 
 
+def read_history(since):
+    """Every song the server logged after `since`, oldest first, plus where its log has holes.
+    Returns (songs, {"started", "gaps"}), or raises if the server has no /tracks/history."""
+    songs, gaps, started, cursor = [], [], None, since
+    for _ in range(40):  # 500 songs a page; 40 pages is weeks of radio
+        page = get_json("/tracks/history" + (f"?since={urllib.parse.quote(cursor)}" if cursor else ""))
+        if not isinstance(page, dict) or not isinstance(page.get("tracks"), list):
+            raise ValueError("unexpected reply")
+        started = page.get("logStarted")
+        for g in page.get("gaps") or []:
+            g = {"from": iso(parse_time(g["from"])), "to": iso(parse_time(g["to"]))}
+            if g not in gaps:
+                gaps.append(g)
+        songs += [x for x in page["tracks"] if isinstance(x, dict) and x.get("played_at")]
+        if not page.get("more") or not page["tracks"]:
+            break
+        cursor = page["tracks"][-1]["played_at"]
+    return songs, {"started": iso(parse_time(started)) if started else None, "gaps": gaps}
+
+
 def key(track):
     return (track["t"], track.get("s") or track["n"])
 
@@ -109,12 +132,28 @@ def main(folder):
     days_dir = root / "days"
     days_dir.mkdir(parents=True, exist_ok=True)
 
+    index = load(root / "index.json", {"days": {}})
+    last_seen = index.get("last")  # newest play time recorded so far
+
+    # everything since the last saved song from the server's log; if that isn't there, the last 10 songs
+    history = None
     try:
-        recent = get_json("/tracks/recent")
-        if not isinstance(recent, list) or not recent or not all(isinstance(x, dict) and x.get("played_at") for x in recent):
-            raise ValueError("the API didn't return a list of songs")
+        history = read_history(last_seen)
     except Exception as e:
-        sys.exit(f"couldn't read the station's recent songs, nothing written: {e}")
+        print(f"no song history from the server ({e}); using the last 10 songs instead")
+    if history is not None:
+        recent, missed = history
+    else:
+        try:
+            recent = get_json("/tracks/recent")
+            if not isinstance(recent, list) or not recent or not all(isinstance(x, dict) and x.get("played_at") for x in recent):
+                raise ValueError("the API didn't return a list of songs")
+        except Exception as e:
+            sys.exit(f"couldn't read the station's recent songs, nothing written: {e}")
+        missed = None
+    if not recent:
+        print("no new songs")
+        return
     try:
         schedule = get_json("/schedule")
         if not isinstance(schedule, list):
@@ -139,19 +178,21 @@ def main(folder):
         sys.exit("the API's songs were all unusable, nothing written")
     fresh.sort(key=lambda s: s["t"])
 
-    index = load(root / "index.json", {"days": {}})
-    last_seen = index.get("last")  # newest play time recorded so far
-
     # which day files the new songs land in
     by_day = {}
     for s in fresh:
         day = parse_time(s["t"]).astimezone(TZ).strftime("%Y-%m-%d")
         by_day.setdefault(day, []).append(s)
 
-    # songs fell off the API's list between runs: the oldest song we got now is newer than the newest we had
-    gap = None
-    if last_seen and fresh[0]["t"] > last_seen:
-        gap = {"from": last_seen, "to": fresh[0]["t"]}
+    gaps = []
+    if missed is not None:
+        # the server's log started after our newest song (it was just switched on), or it has holes of its own
+        if last_seen and missed["started"] and missed["started"] > last_seen:
+            gaps.append({"from": last_seen, "to": fresh[0]["t"]})
+        gaps += [g for g in missed["gaps"] if g["to"] > (last_seen or "")]
+    elif last_seen and fresh[0]["t"] > last_seen:
+        # songs fell off the API's list of 10 between runs: the oldest song we got is newer than the newest we had
+        gaps.append({"from": last_seen, "to": fresh[0]["t"]})
 
     added = 0
     for day, songs in by_day.items():
@@ -165,7 +206,8 @@ def main(folder):
         added += len(new)
         path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n")
 
-    if gap:
+    new_gaps = 0
+    for gap in gaps:
         # record the gap on the day it started (and the day it ended, if different)
         for t in {gap["from"], gap["to"]}:
             day = parse_time(t).astimezone(TZ).strftime("%Y-%m-%d")
@@ -173,10 +215,11 @@ def main(folder):
             data = load(path, {"date": day, "tracks": [], "gaps": []})
             if gap not in data["gaps"]:
                 data["gaps"].append(gap)
+                new_gaps += 1
                 path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n")
         print(f"gap: songs between {gap['from']} and {gap['to']} weren't recorded")
 
-    if not added and not gap:
+    if not added and not new_gaps:
         print("no new songs")
         return
 
