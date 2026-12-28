@@ -258,6 +258,8 @@ showTableOfContents = false
 #kscu-playlists .pl-laterbtn .k-ico { rotate: -90deg; }
 #kscu-playlists .pl-tail .pl-empty { margin-top: var(--space-6); }
 #kscu-playlists .pl-hours[hidden] { display: none; }
+/* Until the day loads, the hour strip holds its place invisibly, so the songs below it don't get pushed down when it appears */
+#kscu-playlists .pl-hours:empty { visibility: hidden; min-height: 60px; }
 
 #kscu-playlists .pl-status { min-height: 1.5em; margin: var(--space-4) 0 var(--space-2); font: 500 13px/1.5 var(--font-mono); color: var(--ink-muted); display: flex; gap: var(--space-3); align-items: center; flex-wrap: wrap; }
 #kscu-playlists .pl-shows { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
@@ -374,7 +376,7 @@ showTableOfContents = false
       <div class="pl-days" id="pl-days" aria-label="Pick a day"></div>
     </div>
   </section>
-  <nav class="pl-hours" id="pl-hours" aria-label="Jump to an hour" hidden></nav>
+  <nav class="pl-hours" id="pl-hours" aria-label="Jump to an hour"></nav>
 
   <p class="pl-status" id="pl-status" role="status" aria-live="polite"></p>
   <div id="pl-view"></div>
