@@ -88,24 +88,40 @@ Steps:
 2. Follow its contact route and ask for a correction to ID 18343: website → https://kscu.org/, description → short description, logo → `https://kscu.org/station-kit/kscu-k-1200.png`, genre → College.
 3. If the article only covers paid distribution partners, use iHeart's general help contact form and give the same details.
 
-## 3. Radio Browser: switch to HTTPS and add a logo (5 minutes, no account)
+## 3. Radio Browser: switch to HTTPS and fix the logo (needs a GitLab account)
 
 - **Listing:** https://www.radio-browser.info/history/395b4665-0898-49c5-9898-c6fbc75c5502
-- **Wrong:** stream is `http://` instead of `https://`; no logo; 0 votes.
+- **Wrong:** stream is `http://` instead of `https://`; homepage is `www.kscu.org`; the logo points at an old WordPress file that no longer loads; no map location.
+- Radio Browser no longer takes edits on its site (checked 2026-12-28). Corrections go in as a merge request to its public data repo, which needs a free GitLab account.
 
-Steps: open the listing → **Change request** → set:
+Steps:
 
-| Field | Value |
-|---|---|
-| Name | KSCU 103.3 FM |
-| Stream URL | https://kscu.streamguys1.com/live |
-| Homepage | https://kscu.org/ |
-| Favicon / logo URL | https://kscu.org/station-kit/kscu-k-600.png |
-| Country / state | United States / California |
-| Language | english |
-| Tags | college radio, alternative, indie, eclectic, santa clara |
+1. Sign in to GitLab (gitlab.com). If you don't have an account, make one with the station email.
+2. On the station page, click **Change request** → **Open prefilled in GitLab**. If GitLab shows a 404, fork https://gitlab.com/radiobrowser/radio-database once and open the link again.
+3. File name: `us/kscu_103_3_fm.json` (it goes in the `src` folder).
+4. Replace the contents with this, then commit and open the merge request:
 
-Then press **Vote** once from a station computer. Apps use votes to rank results.
+```json
+[
+  {
+    "stationuuid": "395b4665-0898-49c5-9898-c6fbc75c5502",
+    "name": "KSCU 103.3 FM",
+    "url": "https://kscu.streamguys1.com/live",
+    "homepage": "https://kscu.org/",
+    "favicon": "https://kscu.org/station-kit/kscu-k-600.png",
+    "tags": "alternative,college radio,eclectic,indie,santa clara,student radio",
+    "countrycode": "US",
+    "iso_3166_2": "US-CA",
+    "languagecodes": "en",
+    "geo_lat": 37.3496,
+    "geo_long": -121.9390
+  }
+]
+```
+
+The favicon link works once the media kit is on the live site. Until then, `https://kscu.org/android-chrome-512x512.png` is the same K.
+
+Radio Browser also lets stream owners set these values with HTTP headers on the stream (`icy-index-metadata: 1`, `icy-logo`, and others). That would need StreamGuys to change the server, and it would rename the listing to the stream's own name ("KSCU -- The Underground Sound"). The GitLab route is simpler.
 
 ## 4. Radio Garden: nothing needed now
 
