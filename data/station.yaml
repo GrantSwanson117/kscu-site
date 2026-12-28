@@ -29,7 +29,9 @@ stream:
   format: "AAC"
   bitrateKbps: 128
 
-logo: "station-kit/kscu-logo-1200.png"
+# The site's regular logo (header) and its favicon K, used as-is.
+logo: "kscu_logo.svg"
+icon: "android-chrome-512x512.png"
 
 # Where KSCU is already listed. Checked 2026-12-28.
 listings:

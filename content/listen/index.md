@@ -12,15 +12,15 @@ Hit play at the top of any page on kscu.org, tune to **103.3 FM** around Santa C
 
 ## Smart speakers
 
-**Amazon Alexa (Echo):** say *"Alexa, play KSCU on TuneIn."*
+**Amazon Alexa (Echo):** say *"Alexa, play KSCU 103.3."*
 
-**Google Home and Nest:** say *"Hey Google, play KSCU 103.3 on TuneIn."* If Google picks the wrong station, try *"Hey Google, play KSCU 103.3 FM Santa Clara on TuneIn."*
+**Google Home and Nest:** say *"Hey Google, play KSCU 103.3."*
 
 **Siri (iPhone, iPad, HomePod):** with the TuneIn app installed, say *"Hey Siri, play KSCU on TuneIn."*
 
 **Sonos:** add TuneIn in the Sonos app, search for **KSCU**, and save it to your favorites.
 
-Saying "on TuneIn" matters: without it, most speakers look in your default music service (Spotify, Amazon Music or Apple Music), and those don't carry live radio.
+If a speaker plays the wrong thing, add *"on TuneIn"* to the end, like *"Alexa, play KSCU on TuneIn."* Speakers sometimes search your default music service first (Spotify, Amazon Music or Apple Music), and those don't carry live radio.
 
 ## Phone and car apps
 
@@ -49,8 +49,7 @@ Spotify doesn't carry live radio, so you can't hear the broadcast there. You can
 
 Need our logo or station details for a listing, an article or an event poster?
 
-- **Square logo:** [1200 × 1200 PNG](/station-kit/kscu-logo-1200.png), [3000 × 3000 PNG](/station-kit/kscu-logo-3000.png), [3000 × 3000 JPG](/station-kit/kscu-logo-3000.jpg), [600 × 600 PNG](/station-kit/kscu-logo-600.png)
-- **Banner:** [1024 × 300 PNG](/station-kit/kscu-cover-1024x300.png)
+- **Logo:** [KSCU logo (SVG)](/kscu_logo.svg), [square K icon (512 × 512 PNG)](/android-chrome-512x512.png)
 - **Station:** KSCU 103.3 FM, "The Underground Sound", Santa Clara University's student-run radio station in Santa Clara, California
 - **Stream:** **https://kscu.streamguys1.com/live** (AAC, 128 kbps)
 - **Contact:** [gm@kscu.org](mailto:gm@kscu.org)

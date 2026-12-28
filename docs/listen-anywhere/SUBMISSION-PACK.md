@@ -2,7 +2,7 @@
 
 Everything station staff need to fix or claim KSCU's listings. Use the station's own account (gm@kscu.org) for every form, not a personal one, so the next GM can get in. Nothing here has been submitted yet.
 
-Logo files are in `static/station-kit/`. Once this branch is merged they're also live at `https://kscu.org/station-kit/...`.
+Logos: use the site's own files as they are. The regular KSCU logo is `https://kscu.org/kscu_logo.svg` and the square K icon is `https://kscu.org/android-chrome-512x512.png` (512×512). Some forms ask for bigger square art (TuneIn prefers 1200×1200, podcast apps want 1400 to 3000). If one rejects the 512 px K, ask the Creative Director for a larger export of the same K.
 
 ## Copy-paste station details
 
@@ -26,10 +26,8 @@ Logo files are in `static/station-kit/`. Once this branch is merged they're also
 | Stream format / bitrate | AAC, 128 kbps (48 kHz stereo) |
 | Stream URL without HTTPS (only if a form refuses https) | http://kscu.streamguys1.com/live |
 | Playlist files | https://kscu.org/listen.m3u, https://kscu.org/listen.pls |
-| Square logo | https://kscu.org/station-kit/kscu-logo-1200.png (1200×1200 PNG) |
-| Large square logo | https://kscu.org/station-kit/kscu-logo-3000.png (3000×3000 PNG), or `.jpg` |
-| Small logo / favicon | https://kscu.org/station-kit/kscu-logo-600.png |
-| Banner / cover | https://kscu.org/station-kit/kscu-cover-1024x300.png (1024×300 PNG) |
+| Logo | https://kscu.org/kscu_logo.svg (the regular KSCU logo) |
+| Square icon | https://kscu.org/android-chrome-512x512.png (the K, 512×512 PNG) |
 | FCC public file | https://publicfiles.fcc.gov/fm-profile/KSCU |
 | Instagram | https://www.instagram.com/kscuradio/ |
 
@@ -60,15 +58,15 @@ Steps:
    - Station: KSCU 103.3 FM, ID s35259, URL above
    - Proof you run it: FCC call sign KSCU, city of license Santa Clara CA, 103.3 FM, FCC public file link, and that you're writing from the station's official email. Mention that the current contact is a former staff member's address.
 3. Once in, update:
-   - Logo → `kscu-logo-1200.png`
-   - Cover photo → `kscu-cover-1024x300.png`
+   - Logo → the square K (`android-chrome-512x512.png`), or a 1200×1200 export of it if TuneIn asks for that size
+   - Cover photo → leave it, or ask the Creative Director for a 1024×300 version of the regular logo
    - Slogan → The Underground Sound
    - Description → long description above
    - Website → https://kscu.org/
    - Email → gm@kscu.org
    - Check the stream is `https://kscu.streamguys1.com/live`, AAC, 128
    - Genre → College Radio
-4. Optional, later: ask TuneIn about their **AIR API** for now-playing, which lets our server send song titles. That would be a change to the KSCU API server, not this site.
+4. Now-playing on TuneIn comes from Spinitron's AIR push; see section 5.
 
 Then test on devices: "Alexa, play KSCU on TuneIn", "Hey Google, play KSCU 103.3 on TuneIn", "Hey Siri, play KSCU on TuneIn".
 
@@ -81,7 +79,7 @@ Then test on devices: "Alexa, play KSCU on TuneIn", "Hey Google, play KSCU 103.3
 Steps:
 
 1. Open iHeart's help article **"Adding your Stream to iHeart"** in a normal browser (it blocks automated reads): https://help.iheart.com/hc/en-us/articles/12234033084941-Adding-your-Stream-to-iHeart
-2. Follow its contact route and ask for a correction to ID 18343: website → https://kscu.org/, description → short description, logo → `kscu-logo-1200.png`, genre → College.
+2. Follow its contact route and ask for a correction to ID 18343: website → https://kscu.org/, description → short description, logo → the square K (`https://kscu.org/android-chrome-512x512.png`), genre → College.
 3. If the article only covers paid distribution partners, use iHeart's general help contact form and give the same details.
 
 ## 3. Radio Browser: switch to HTTPS and add a logo (5 minutes, no account)
@@ -96,7 +94,7 @@ Steps: open the listing → **Change request** → set:
 | Name | KSCU 103.3 FM |
 | Stream URL | https://kscu.streamguys1.com/live |
 | Homepage | https://kscu.org/ |
-| Favicon / logo URL | https://kscu.org/station-kit/kscu-logo-600.png (live after this branch merges) |
+| Favicon / logo URL | https://kscu.org/android-chrome-512x512.png |
 | Country / state | United States / California |
 | Language | english |
 | Tags | college radio, alternative, indie, eclectic, santa clara |
@@ -110,9 +108,15 @@ Then press **Vote** once from a station computer. Apps use votes to rank results
 - Their rules, which kscu.org meets once /listen/ is live: stream online 24/7; stream reachable from the station's website (the /listen/ page shows it); schedule and contact info on the site (/schedule/, /about/); MP3, AAC, M3U or PLS; available worldwide.
 - The form says never to send passwords through it.
 
-## 5. Get song titles into the stream (station engineer / Spinitron admin)
+## 5. Get song titles into the stream and onto TuneIn (Spinitron admin)
 
-Right now the stream's built-in title is empty (`StreamTitle=''`), so VLC, Radio Garden, car dashboards and TuneIn show no song. Spinitron already knows each song. In Spinitron's admin, look for metadata push to a streaming server and point it at the StreamGuys Icecast mount `/live`, or ask StreamGuys support how they take title updates. Unverified: confirm in Spinitron before promising it.
+Right now the stream's built-in title is empty (`StreamTitle=''`), so VLC, Radio Garden, car dashboards and TuneIn show no song. Spinitron already knows each song and can push it out. Spinitron's guide: https://forum.spinitron.com/t/metadata-push-guide/144
+
+- **Icecast channel (song titles inside the stream):** a push channel whose template is
+  `http://USER:PASS@kscu.streamguys1.com:80/admin/metadata?mount=/live&mode=updinfo&song=%an%%20-%20%sn%`
+  where USER and PASS are the StreamGuys Icecast **admin** login (from StreamGuys, not the encoder's source password). Leave the channel form's own username and password fields empty, as the guide says. Keep the slash in `mount=/live`.
+- **TuneIn AIR channel (now-playing on TuneIn, Alexa, cars):** email broadcaster-support@tunein.com with station ID **s35259**, saying KSCU uses Spinitron, and ask for AIR API credentials. Then add a push channel with
+  `http://air.radiotime.com/Playing.ashx?partnerId=PARTNERID&partnerKey=PARTNERKEY&id=s35259&title=%sn%&artist=%an%&album=%dn%`
 
 ## 6. Smart speakers and Siri: nothing to submit
 
@@ -125,7 +129,7 @@ Spotify has no live radio. A KSCU podcast would carry **talk and sports shows on
 When the show archive happens:
 
 - **Spotify for Creators** (free hosting, publishes to Spotify): https://creators.spotify.com/
-- **Apple Podcasts Connect**: needs an Apple Account and the RSS feed; cover art `kscu-logo-3000.jpg` (3000×3000, RGB).
+- **Apple Podcasts Connect**: needs an Apple Account and the RSS feed; square cover art 1400 to 3000 px, JPG or PNG, RGB (a larger export of the K or the logo from the Creative Director).
 - **Amazon Music for Podcasters**: "Add or Claim Your Podcast"; put gm@kscu.org in the RSS feed first so they can verify.
 
 Meanwhile, the KSCU Spotify profile (`open.spotify.com/user/kscu`) is the Spotify presence, and it's already linked in the site header and on /listen/.
