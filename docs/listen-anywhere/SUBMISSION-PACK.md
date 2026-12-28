@@ -139,7 +139,7 @@ Steps:
 
 The favicon link is live (checked 2026-12-28).
 
-**Where it stands (2026-12-28):** a GitLab account is being set up through Sign in with GitHub, and it's waiting on GitLab's email verification code. Once that's entered, open the merge request with the JSON above.
+**Where it stands (2026-12-28):** merge request opened: https://gitlab.com/radiobrowser/radio-database/-/merge_requests/795 (file `src/us/kscu_103_3_fm.json`, from a fork on the Web Director's GitLab account). It merges cleanly. Its CI didn't run because GitLab wants a separate identity check (phone or card) before new accounts can run pipelines. That's optional, since maintainers can run CI themselves. Once it's merged, check the station page for the `https://` stream and the K logo.
 
 Radio Browser also lets stream owners set these values with HTTP headers on the stream (`icy-index-metadata: 1`, `icy-logo`, and others). That would need StreamGuys to change the server, and it would rename the listing to the stream's own name ("KSCU -- The Underground Sound"). The GitLab route is simpler.
 
