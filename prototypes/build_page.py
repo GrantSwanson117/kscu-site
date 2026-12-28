@@ -168,7 +168,7 @@ MARKUP = """<div id="kscu-sports" class="not-prose">
     <span id="ks-refresh-status" role="status"></span>
   </div>
   <div class="live-strip" id="ks-live-strip" aria-live="polite"></div>
-  <main id="ks-view"><div class="empty" style="margin:28px 0">Loading the Bronco calendar…</div></main>
+  <main id="ks-view"><div class="empty" style="margin:28px 0; min-height:100vh">Loading the Bronco calendar…</div></main>
   <footer id="ks-footer"></footer>
 </div>
 """
