@@ -22,8 +22,6 @@
 <script defer type="text/javascript" src="{{ $jsStream.RelPermalink }}"
   integrity="{{ $jsStream.Data.Integrity }}"></script>
 
-<!-- Reference for Icons -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 
 
 
@@ -402,8 +400,10 @@
     </div>
   </div>
 </div>
-<!-- Spacer -->
-<div style="margin-top: 10px; height: 600px;"></div>
+<!-- Gap under the header. It used to be a 600px block that the page squeezed smaller as content loaded in, which made
+     every page slide up while loading and left a big empty gap under the header on short pages. The footer is kept at
+     the bottom of short pages by <main> growing instead. -->
+<div style="margin-top: 10px;"></div>
 <!-- Sports live banner row -->
 <div id="sports-row-div" style="display: none; max-width: 350px; margin: 0 auto;">
   <div id="sports-row" class="font-medium text-sm z-10 overflow-hidden">

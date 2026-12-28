@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 34 108 76" width="108" height="76">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="24 136 432 304" width="108" height="76">
 <defs>
-  <filter id="a"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter>
-  <filter id="b"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter>
-  <filter id="c"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="a"><feTurbulence type="fractalNoise" baseFrequency="0.01" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="8.8" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="b"><feTurbulence type="fractalNoise" baseFrequency="0.01" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="8.8" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="c"><feTurbulence type="fractalNoise" baseFrequency="0.01" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="8.8" xChannelSelector="R" yChannelSelector="G"/></filter>
 </defs>
 <style>
   .ink { fill: none; stroke: #111827; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -28,7 +28,7 @@
   .tail { transform-origin: 90px 82px; animation: thump 4s steps(1, end) infinite; }
   @keyframes thump { 0%, 60%, 70% { transform: rotate(0); } 65% { transform: rotate(-14deg); } }
 </style>
-<g class="boil">
+<g class="boil"><g transform="scale(4)">
   <path class="ink paper" d="M10 92 L10 104 C10 108 110 108 110 104 L110 92"/>
   <ellipse class="ink fill" cx="60" cy="91" rx="46" ry="10.5"/>
   <ellipse class="groove" cx="60" cy="91" rx="36" ry="7.5"/>
@@ -54,5 +54,5 @@
   <g class="z"><path class="ink thin" d="M24 51 L28 51 L24 55 L28 55"/></g>
   <g class="z z2"><path class="ink thin" d="M32.5 43 L38 43 L32.5 48.5 L38 48.5"/></g>
   <g class="z z3"><path class="ink thin" d="M43.5 35.5 L50.5 35.5 L43.5 42.5 L50.5 42.5"/></g>
-</g>
+</g></g>
 </svg>
