@@ -7,6 +7,9 @@
 
 colorScheme = "slate" # Recommend you don't change this
 
+# Picture shown when someone shares a kscu.org link (iMessage, Instagram, Discord, Slack).
+images = ["station-kit/kscu-share-1200x630.png"]
+
 enableSearch = false
 enableCodeCopy = false
 

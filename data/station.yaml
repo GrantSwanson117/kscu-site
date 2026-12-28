@@ -29,7 +29,10 @@ stream:
   format: "AAC"
   bitrateKbps: 128
 
-logo: "station-kit/kscu-logo-1200.png"
+# The site's regular logo, and the favicon K at directory size (static/station-kit,
+# rebuilt by docs/listen-anywhere/make_media.py).
+logo: "kscu_logo.svg"
+icon: "station-kit/kscu-k-1200.png"
 
 # Where KSCU is already listed. Checked 2026-12-28.
 listings:
