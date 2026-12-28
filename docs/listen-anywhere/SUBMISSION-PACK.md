@@ -57,10 +57,12 @@ TuneIn also powers Alexa, Google, Sonos and many cars, so fix this one first.
 - **Problems now:** old logo; the contact is an old staff member's personal email; no now-playing; description reads "Streaming 24/7, 365 days a year!"
 - **Cost:** free. Don't sign up for "TuneIn On Air" (paid). It's for US stations that aren't on TuneIn yet, and KSCU already is.
 
+**Where it stands (2026-12-28):** the Web Director made a broadcaster account (sign-in is a one-time code by email, no password). The portal showed "No stations found", so we sent a portal access request for s35259 that also asks for AIR credentials. TuneIn's auto-reply says answers take up to 5 days. When they link the station, do step 3.
+
 Steps:
 
-1. Go to https://broadcasters.tunein.com/stations/edit and create a broadcaster account with **gm@kscu.org**. You'll accept TuneIn's terms here.
-2. If KSCU isn't linked to the account, request access: https://broadcaster-help.tunein.com/en/support/tickets/new?ticket_form=broadcaster_portal_access
+1. Go to https://broadcasters.tunein.com/stations/edit and create a broadcaster account. Sign-in is a one-time code sent by email. You'll accept TuneIn's terms here. *(Done.)*
+2. If KSCU isn't linked to the account, request access: https://broadcaster-help.tunein.com/en/support/tickets/new?ticket_form=broadcaster_portal_access *(Sent. The form has a reCAPTCHA, so a person has to submit it.)*
    - Station: KSCU 103.3 FM, ID s35259, URL above
    - Proof you run it: FCC call sign KSCU, city of license Santa Clara CA, 103.3 FM, FCC public file link, and that you're writing from the station's official email. Mention that the current contact is a former staff member's address.
 3. Once in, update:
@@ -82,11 +84,27 @@ Then test on devices: "Alexa, play KSCU on TuneIn", "Hey Google, play KSCU 103.3
 - **Wrong:** website is `https://www.kscu.com` (should be `https://kscu.org/`). Description "Santa Clara University Underground Sound" could be the short description above. Genre is "Alternative".
 - **Right:** stream is `https://kscu.streamguys1.com/live`.
 
+What we found on 2026-12-28:
+
+- **Don't use the Streamers Portal** (streamers.iheart.com). It's for stations that aren't on iHeart yet. It needs an HLS (HE-AAC) stream and an Icecast AAC stream, both over HTTP and HTTPS, plus media liability insurance ($1M per claim, $2M total). KSCU is already listed, so none of that applies.
+- **iHeart's web player pages return "403 This page is currently unavailable"** for every station we tried, including Z100, even in a normal Chrome. It's an iHeart-side block, not a KSCU problem. Test KSCU in the iHeart app instead.
+- **iHeart has no email address for listing fixes.** Use the help form.
+
 Steps:
 
-1. Open iHeart's help article **"Adding your Stream to iHeart"** in a normal browser (it blocks automated reads): https://help.iheart.com/hc/en-us/articles/12234033084941-Adding-your-Stream-to-iHeart
-2. Follow its contact route and ask for a correction to ID 18343: website → https://kscu.org/, description → short description, logo → `https://kscu.org/station-kit/kscu-k-1200.png`, genre → College.
-3. If the article only covers paid distribution partners, use iHeart's general help contact form and give the same details.
+1. Open https://help.iheart.com/hc/en-us/requests/new in a normal browser and pick **Contact Us**.
+2. Under "Please choose your issue below", pick **Submitting to iHeart/Managing your content**.
+3. Send it from gm@kscu.org with this message:
+
+> Hello, I'm writing for KSCU 103.3 FM, Santa Clara University's student radio station (FCC call sign KSCU, licensed to Santa Clara, CA). Your app already lists us as "103.3 KSCU" (live station ID 18343), and the stream works. Please correct the listing:
+>
+> - Website: https://kscu.org/ (it now shows www.kscu.com, which isn't ours)
+> - Description: Santa Clara University's student radio
+> - Logo (1200×1200 PNG): https://kscu.org/station-kit/kscu-k-1200.png
+> - Genre: College
+> - Stream (unchanged): https://kscu.streamguys1.com/live
+>
+> We can confirm from this address, which is the station email on kscu.org and in our FCC public file. Thank you!
 
 ## 3. Radio Browser: switch to HTTPS and fix the logo (needs a GitLab account)
 
@@ -119,7 +137,9 @@ Steps:
 ]
 ```
 
-The favicon link works once the media kit is on the live site. Until then, `https://kscu.org/android-chrome-512x512.png` is the same K.
+The favicon link is live (checked 2026-12-28).
+
+**Where it stands (2026-12-28):** a GitLab account is being set up through Sign in with GitHub, and it's waiting on GitLab's email verification code. Once that's entered, open the merge request with the JSON above.
 
 Radio Browser also lets stream owners set these values with HTTP headers on the stream (`icy-index-metadata: 1`, `icy-logo`, and others). That would need StreamGuys to change the server, and it would rename the listing to the stream's own name ("KSCU -- The Underground Sound"). The GitLab route is simpler.
 
