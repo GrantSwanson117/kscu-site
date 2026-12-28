@@ -1,6 +1,5 @@
 {{/* Removed warnings partial that was causing crash */}}
 <!DOCTYPE html>
-<meta name="theme-color" content="#ede8e0">
 <html lang="{{ with .Site.Params.isoCode | default (.Site.LanguageCode | default " en") }} {{- . -}} {{ end }}" dir="{{ if .Site.Params.rtl | default false -}}
     rtl
   {{- else -}}
@@ -8,8 +7,8 @@
   {{- end }}" class="scroll-smooth">
 {{- partial "head.html" . -}}
 
-<body
-  class="flex flex-col h-screen text-lg leading-7 bg-[#ede8e0] text-neutral-900 dark:bg-neutral-800 dark:text-neutral">
+<body style="min-height: 100vh"
+  class="flex flex-col text-lg leading-7 bg-[#ede8e0] text-neutral-900 dark:bg-neutral-800 dark:text-neutral">
 
   {{ $jsPurify := resources.Get "js/purify.min.js" | resources.Minify | resources.Fingerprint "sha512" }}
   <script type="text/javascript" src="{{ $jsPurify.RelPermalink }}" integrity="{{ $jsPurify.Data.Integrity }}"></script>
@@ -24,7 +23,8 @@
   {{/* FIXED: Removed "partials/" from the path below */}}
   {{ partial "show-details.html" . }}
 
-  <div class="font-medium text-sm">
+  {{/* grow: on short pages this fills the space above the footer, so the footer sits at the bottom of the screen */}}
+  <div class="grow font-medium text-sm">
     {{ if (.Params.showTableOfContents | default (.Site.Params.article.showTableOfContents | default false)) }}
     <style>
       #main-content { max-width: 72rem; }

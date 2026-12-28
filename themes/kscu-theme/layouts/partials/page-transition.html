@@ -1,0 +1,18 @@
+{{/* Page switches: the browser's own cross-page transition. It starts the moment the next page is ready to show, so it
+     never makes a page slower; browsers without it (Firefox for now) just switch pages as before. Skipped for people who
+     ask for reduced motion.
+     The header and player stay perfectly still. The old page is dropped the instant the new one is ready (no crossfade,
+     so nothing from the last page shows through the new one), and the new page fades in quickly over the paper colour. */}}
+<style>
+  html { background: #ede8e0; }
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    #nav { view-transition-name: kscu-header; }
+    ::view-transition-group(kscu-header),
+    ::view-transition-new(kscu-header) { animation: none; }
+    ::view-transition-old(kscu-header),
+    ::view-transition-old(root) { display: none; }
+    ::view-transition-new(root) { animation: 140ms cubic-bezier(.2, .7, .3, 1) both kscu-vt-in; }
+    @keyframes kscu-vt-in { from { opacity: 0; } }
+  }
+</style>

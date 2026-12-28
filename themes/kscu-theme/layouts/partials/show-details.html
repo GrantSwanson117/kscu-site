@@ -1,8 +1,10 @@
-<style>
-    @import url('https://fonts.googleapis.com/css2?family=Roboto&family=Roboto+Condensed&display=swap');
-</style>
-
-<div id="show-details-body" class="flex shrink-0 font-medium text-sm z-9 opacity-100">
+{{/* The Live now / Up next panel is drawn in its final state, so nothing has to snap shut once the scripts load:
+     closed on every page but the homepage, and on the homepage closed too if the visitor closed it last time
+     (tutorial.js saves that as show_details = false; the tiny script reads it before the first frame is drawn). */}}
+<div id="show-details-body" class="flex shrink-0 font-medium text-sm z-9 opacity-100"{{ if not .IsHome }} style="height: 0px"{{ end }}>
+    {{- if .IsHome }}
+    <script>try { if (localStorage.getItem("show_details") === "false") document.currentScript.parentElement.style.height = "0px"; } catch (e) {}</script>
+    {{- end }}
     <div id="section-collapsible" class="pt-7 pb-2 max-w-6xl m-auto">
         <div class="flex shrink-0 justify-between items-center overflow-hidden">
             <div id="two-cols" class="flex grow flex-row justify-around mx-7">

@@ -5,6 +5,14 @@
   {{ end }}
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <meta name="theme-color" content="#ede8e0" />
+  {{/* Fonts and icons, loaded once here for every page. The header and footer use IBM Plex Mono everywhere, but it
+       used to load only on the Sports, Playlists and Shows pages, so the header's font changed as you moved around. */}}
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Roboto&family=Roboto+Condensed&display=swap" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+  {{ partial "page-transition.html" . }}
   {{/* Title */}}
   {{ if .IsHome -}}
     <title>{{ .Title | emojify }}</title>
