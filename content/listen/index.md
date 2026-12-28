@@ -39,7 +39,7 @@ https://kscu.org/stream
 
 Or download a playlist file and open it: **[kscu.m3u](/listen.m3u)** or **[kscu.pls](/listen.pls)**.
 
-The direct stream is `https://kscu.streamguys1.com/live` (AAC, 128 kbps, stereo). Older players that can't do HTTPS can use the same address starting with `http://`.
+The direct stream is **https://kscu.streamguys1.com/live** (AAC, 128 kbps, stereo). Older players that can't do HTTPS can use the same address starting with http://.
 
 ## Spotify
 
@@ -52,5 +52,5 @@ Need our logo or station details for a listing, an article or an event poster?
 - **Square logo:** [1200 × 1200 PNG](/station-kit/kscu-logo-1200.png), [3000 × 3000 PNG](/station-kit/kscu-logo-3000.png), [3000 × 3000 JPG](/station-kit/kscu-logo-3000.jpg), [600 × 600 PNG](/station-kit/kscu-logo-600.png)
 - **Banner:** [1024 × 300 PNG](/station-kit/kscu-cover-1024x300.png)
 - **Station:** KSCU 103.3 FM, "The Underground Sound", Santa Clara University's student-run radio station in Santa Clara, California
-- **Stream:** `https://kscu.streamguys1.com/live` (AAC, 128 kbps)
+- **Stream:** **https://kscu.streamguys1.com/live** (AAC, 128 kbps)
 - **Contact:** [gm@kscu.org](mailto:gm@kscu.org)
