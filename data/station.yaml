@@ -1,0 +1,42 @@
+# Station facts used by the Listen Anywhere page (/listen/) and the
+# schema.org RadioStation markup on the homepage.
+#
+# If the stream ever moves, change streamURL here AND in these files:
+#   static/listen.m3u, static/listen.pls, netlify.toml (the /stream redirect)
+
+name: "KSCU 103.3 FM"
+callSign: "KSCU"
+frequencyMHz: 103.3
+band: "FM"
+slogan: "The Underground Sound"
+email: "gm@kscu.org"
+timezone: "America/Los_Angeles"
+language: "en"
+
+address:
+  street: "500 El Camino Real"
+  city: "Santa Clara"
+  region: "CA"
+  postalCode: "95053"
+  country: "US"
+
+university:
+  name: "Santa Clara University"
+  url: "https://www.scu.edu/"
+
+stream:
+  url: "https://kscu.streamguys1.com/live"
+  format: "AAC"
+  bitrateKbps: 128
+
+logo: "station-kit/kscu-logo-1200.png"
+
+# Where KSCU is already listed. Checked 2026-12-28.
+listings:
+  tunein: "https://tunein.com/radio/KSCU-1033-s35259/"
+  radioGarden: "https://radio.garden/listen/kscu-santa-clara-103-3-fm/rA9DaUAP"
+  radioBrowser: "https://www.radio-browser.info/history/395b4665-0898-49c5-9898-c6fbc75c5502"
+
+social:
+  instagram: "https://www.instagram.com/kscuradio/"
+  spotify: "https://open.spotify.com/user/kscu"

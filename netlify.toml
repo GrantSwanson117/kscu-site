@@ -14,3 +14,25 @@ publish = "public"
 from = "/shows/*"
 to = "/schedule/"
 status = 302
+
+# One stable stream address: kscu.org/stream always points at the live stream,
+# so links and players keep working if the stream host ever changes.
+# Keep in step with data/station.yaml, static/listen.m3u and static/listen.pls.
+[[redirects]]
+from = "/stream"
+to = "https://kscu.streamguys1.com/live"
+status = 302
+force = true
+
+# Playlist files for media players (VLC, Music, Winamp, car and hi-fi receivers)
+[[headers]]
+for = "/listen.m3u"
+[headers.values]
+Content-Type = "audio/x-mpegurl"
+Content-Disposition = "inline; filename=\"kscu.m3u\""
+
+[[headers]]
+for = "/listen.pls"
+[headers.values]
+Content-Type = "audio/x-scpls"
+Content-Disposition = "inline; filename=\"kscu.pls\""

@@ -1,0 +1,65 @@
+{{- /* schema.org RadioStation + BroadcastService, built from data/station.yaml.
+     Search engines and assistants read this to connect kscu.org with
+     KSCU 103.3 FM, its stream and its directory listings. */ -}}
+{{- with site.Data.station -}}
+  {{- $home := (site.GetPage "/").Permalink -}}
+  {{- $stationID := printf "%s#station" $home -}}
+  {{- $listenPage := site.GetPage "/listen" -}}
+  {{- $listenURL := $home -}}
+  {{- with $listenPage }}{{ $listenURL = .Permalink }}{{ end -}}
+
+  {{- $sameAs := slice -}}
+  {{- range $k, $v := .listings }}{{ $sameAs = $sameAs | append $v }}{{ end -}}
+  {{- range $k, $v := .social }}{{ $sameAs = $sameAs | append $v }}{{ end -}}
+
+  {{- $station := dict
+    "@type" "RadioStation"
+    "@id" $stationID
+    "name" .name
+    "alternateName" (slice .callSign .slogan)
+    "slogan" .slogan
+    "description" site.Params.description
+    "url" $home
+    "logo" (absURL .logo)
+    "image" (absURL .logo)
+    "email" .email
+    "address" (dict
+      "@type" "PostalAddress"
+      "streetAddress" .address.street
+      "addressLocality" .address.city
+      "addressRegion" .address.region
+      "postalCode" .address.postalCode
+      "addressCountry" .address.country)
+    "parentOrganization" (dict
+      "@type" "CollegeOrUniversity"
+      "name" .university.name
+      "url" .university.url)
+    "sameAs" $sameAs
+    "potentialAction" (dict
+      "@type" "ListenAction"
+      "target" (dict
+        "@type" "EntryPoint"
+        "urlTemplate" $listenURL
+        "actionPlatform" (slice "https://schema.org/DesktopWebPlatform" "https://schema.org/MobileWebPlatform")))
+  -}}
+
+  {{- $broadcast := dict
+    "@type" "BroadcastService"
+    "@id" (printf "%s#broadcast" $home)
+    "name" .name
+    "broadcastDisplayName" .callSign
+    "callSign" .callSign
+    "broadcaster" (dict "@id" $stationID)
+    "broadcastFrequency" (dict
+      "@type" "BroadcastFrequencySpecification"
+      "broadcastFrequencyValue" (dict "@type" "QuantitativeValue" "value" .frequencyMHz "unitText" "MHz")
+      "broadcastSignalModulation" .band)
+    "broadcastTimezone" .timezone
+    "inLanguage" .language
+    "areaServed" (dict "@type" "City" "name" (printf "%s, %s" .address.city .address.region))
+    "url" $home
+  -}}
+
+  {{- $graph := dict "@context" "https://schema.org" "@graph" (slice $station $broadcast) -}}
+  <script type="application/ld+json">{{ $graph | jsonify | safeJS }}</script>
+{{- end -}}
