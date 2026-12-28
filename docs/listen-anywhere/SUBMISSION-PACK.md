@@ -2,7 +2,7 @@
 
 Everything station staff need to fix or claim KSCU's listings. Use the station's own account (gm@kscu.org) for every form, not a personal one, so the next GM can get in. Nothing here has been submitted yet.
 
-Logos: use the site's own files as they are. The regular KSCU logo is `https://kscu.org/kscu_logo.svg` and the square K icon is `https://kscu.org/android-chrome-512x512.png` (512×512). Some forms ask for bigger square art (TuneIn prefers 1200×1200, podcast apps want 1400 to 3000). If one rejects the 512 px K, ask the Creative Director for a larger export of the same K.
+Logos: every image is the regular KSCU logo or the favicon K, at the sizes these services ask for, in `static/station-kit/` (live at `https://kscu.org/station-kit/...` once merged). To rebuild them, run `python3 docs/listen-anywhere/make_media.py`.
 
 ## Copy-paste station details
 
@@ -26,8 +26,14 @@ Logos: use the site's own files as they are. The regular KSCU logo is `https://k
 | Stream format / bitrate | AAC, 128 kbps (48 kHz stereo) |
 | Stream URL without HTTPS (only if a form refuses https) | http://kscu.streamguys1.com/live |
 | Playlist files | https://kscu.org/listen.m3u, https://kscu.org/listen.pls |
-| Logo | https://kscu.org/kscu_logo.svg (the regular KSCU logo) |
-| Square icon | https://kscu.org/android-chrome-512x512.png (the K, 512×512 PNG) |
+| Logo (vector) | https://kscu.org/kscu_logo.svg |
+| Square icon for directories | https://kscu.org/station-kit/kscu-k-1200.png (K, 1200×1200 PNG) |
+| Small square icon | https://kscu.org/station-kit/kscu-k-600.png (K, 600×600) |
+| Podcast / large square art | https://kscu.org/station-kit/kscu-k-3000.jpg (K, 3000×3000 JPG, RGB) or kscu-logo-square-3000.jpg (full logo) |
+| Cover / banner | https://kscu.org/station-kit/kscu-banner-1024x300.png (1024×300) |
+| Link preview | https://kscu.org/station-kit/kscu-share-1200x630.png (1200×630) |
+| Social headers | kscu-banner-1500x500.png (X), kscu-banner-2560x1440.png (YouTube), kscu-story-1080x1920.png (stories) |
+| Transparent logo | https://kscu.org/station-kit/kscu-logo-2000-transparent.png |
 | FCC public file | https://publicfiles.fcc.gov/fm-profile/KSCU |
 | Instagram | https://www.instagram.com/kscuradio/ |
 
@@ -58,8 +64,8 @@ Steps:
    - Station: KSCU 103.3 FM, ID s35259, URL above
    - Proof you run it: FCC call sign KSCU, city of license Santa Clara CA, 103.3 FM, FCC public file link, and that you're writing from the station's official email. Mention that the current contact is a former staff member's address.
 3. Once in, update:
-   - Logo → the square K (`android-chrome-512x512.png`), or a 1200×1200 export of it if TuneIn asks for that size
-   - Cover photo → leave it, or ask the Creative Director for a 1024×300 version of the regular logo
+   - Logo → `kscu-k-1200.png` (1200×1200)
+   - Cover photo → `kscu-banner-1024x300.png` (1024×300)
    - Slogan → The Underground Sound
    - Description → long description above
    - Website → https://kscu.org/
@@ -79,7 +85,7 @@ Then test on devices: "Alexa, play KSCU on TuneIn", "Hey Google, play KSCU 103.3
 Steps:
 
 1. Open iHeart's help article **"Adding your Stream to iHeart"** in a normal browser (it blocks automated reads): https://help.iheart.com/hc/en-us/articles/12234033084941-Adding-your-Stream-to-iHeart
-2. Follow its contact route and ask for a correction to ID 18343: website → https://kscu.org/, description → short description, logo → the square K (`https://kscu.org/android-chrome-512x512.png`), genre → College.
+2. Follow its contact route and ask for a correction to ID 18343: website → https://kscu.org/, description → short description, logo → `https://kscu.org/station-kit/kscu-k-1200.png`, genre → College.
 3. If the article only covers paid distribution partners, use iHeart's general help contact form and give the same details.
 
 ## 3. Radio Browser: switch to HTTPS and add a logo (5 minutes, no account)
@@ -94,7 +100,7 @@ Steps: open the listing → **Change request** → set:
 | Name | KSCU 103.3 FM |
 | Stream URL | https://kscu.streamguys1.com/live |
 | Homepage | https://kscu.org/ |
-| Favicon / logo URL | https://kscu.org/android-chrome-512x512.png |
+| Favicon / logo URL | https://kscu.org/station-kit/kscu-k-600.png |
 | Country / state | United States / California |
 | Language | english |
 | Tags | college radio, alternative, indie, eclectic, santa clara |
@@ -129,7 +135,7 @@ Spotify has no live radio. A KSCU podcast would carry **talk and sports shows on
 When the show archive happens:
 
 - **Spotify for Creators** (free hosting, publishes to Spotify): https://creators.spotify.com/
-- **Apple Podcasts Connect**: needs an Apple Account and the RSS feed; square cover art 1400 to 3000 px, JPG or PNG, RGB (a larger export of the K or the logo from the Creative Director).
+- **Apple Podcasts Connect**: needs an Apple Account and the RSS feed; cover art `kscu-k-3000.jpg` or `kscu-logo-square-3000.jpg` (3000×3000, RGB).
 - **Amazon Music for Podcasters**: "Add or Claim Your Podcast"; put gm@kscu.org in the RSS feed first so they can verify.
 
 Meanwhile, the KSCU Spotify profile (`open.spotify.com/user/kscu`) is the Spotify presence, and it's already linked in the site header and on /listen/.

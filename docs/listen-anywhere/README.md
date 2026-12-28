@@ -46,7 +46,7 @@ AAC at 128 kbps over HTTPS fits what Radio Garden says it accepts ("MP3, AAC, M3
 - **`kscu.org/stream`**: a 302 redirect to the live stream (in `netlify.toml`). One address for us to hand out; if the stream host changes, we change one line.
 - **`kscu.org/listen.m3u` and `kscu.org/listen.pls`**: playlist files for VLC, Music, Winamp, receivers. The .pls also lists the `http://` stream for players without HTTPS.
 - **schema.org markup** (`themes/kscu-theme/layouts/partials/radio-station-schema.html`, data in `data/station.yaml`): `RadioStation` and `BroadcastService` (call sign, 103.3 MHz FM, Santa Clara, Santa Clara University, logo, directory listings in `sameAs`). On the homepage and /listen/. The homepage's `WebSite` markup now names the station as publisher instead of an empty person.
-- **Logos:** no new image files. Listings and markup use the site's own `kscu_logo.svg` and the favicon K (`android-chrome-512x512.png`).
+- **Media kit** (`static/station-kit/`): the regular KSCU logo and the favicon K, with nothing added, at the sizes directories and social sites ask for: K squares (600, 1200, 1400, 3000), logo squares (1200, 3000), a transparent 2000 px logo, a 1024×300 cover, a 1200×630 link preview (now the site's default `og:image`), 1500×500, 1920×1080 and 2560×1440 banners, and a 1080×1920 story. Rebuild with `python3 docs/listen-anywhere/make_media.py`.
 
 ## Research notes
 

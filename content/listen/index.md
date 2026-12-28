@@ -49,7 +49,9 @@ Spotify doesn't carry live radio, so you can't hear the broadcast there. You can
 
 Need our logo or station details for a listing, an article or an event poster?
 
-- **Logo:** [KSCU logo (SVG)](/kscu_logo.svg), [square K icon (512 × 512 PNG)](/android-chrome-512x512.png)
+- **Logo:** [SVG](/kscu_logo.svg), [2000 px PNG, transparent](/station-kit/kscu-logo-2000-transparent.png), [square 1200](/station-kit/kscu-logo-square-1200.png), [square 3000 PNG](/station-kit/kscu-logo-square-3000.png) / [JPG](/station-kit/kscu-logo-square-3000.jpg)
+- **K icon:** [600](/station-kit/kscu-k-600.png), [1200](/station-kit/kscu-k-1200.png), [1400](/station-kit/kscu-k-1400.png), [3000 PNG](/station-kit/kscu-k-3000.png) / [JPG](/station-kit/kscu-k-3000.jpg)
+- **Banners:** [1024 × 300](/station-kit/kscu-banner-1024x300.png), [1200 × 630](/station-kit/kscu-share-1200x630.png), [1500 × 500](/station-kit/kscu-banner-1500x500.png), [1920 × 1080](/station-kit/kscu-banner-1920x1080.png), [2560 × 1440](/station-kit/kscu-banner-2560x1440.png), [story 1080 × 1920](/station-kit/kscu-story-1080x1920.png)
 - **Station:** KSCU 103.3 FM, "The Underground Sound", Santa Clara University's student-run radio station in Santa Clara, California
 - **Stream:** **https://kscu.streamguys1.com/live** (AAC, 128 kbps)
 - **Contact:** [gm@kscu.org](mailto:gm@kscu.org)
