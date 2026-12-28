@@ -387,6 +387,21 @@ lastmod = 2022-08-18
 </div>
 
 <div id="move-lower"></div>
+<script>
+  /* Lay out the side box ("Previously spun", or the tutorial) before the first frame is drawn, the same way tutorial.js
+     does once it loads, so on narrower screens it doesn't jump into place and push the page down a moment later. */
+  (function () {
+    var training = document.getElementById("training"), spun = document.getElementById("top-recent-and-next-2");
+    var tracks = true;
+    try { tracks = localStorage.getItem("show_tracks") !== "false"; } catch (e) {}
+    if (tracks) { training.style.display = "none"; spun.style.display = "block"; }
+    if (window.innerWidth < 1077) {
+      document.getElementById("move-lower").appendChild(document.getElementById("to-move"));
+      training.classList.add("lower-class");
+      spun.classList.add("lower-class");
+    }
+  })();
+</script>
 
 <style>
   /* For mobile */
