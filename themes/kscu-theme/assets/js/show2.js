@@ -91,9 +91,9 @@ function placeDesc(parentElement, descriptionElement, descriptionText) {
 
 // Cover drawings: each card has its own. Live now is the microphone, on air; Next up is an alarm clock, ticking
 // and ringing now and then. KSCU Autoplay (no DJ in the studio) gets the pup asleep on the decks instead.
-const LIVE_COVER = { src: "/genres/ink-mic.svg", alt: "A microphone on air" };
-const NEXT_COVER = { src: "/genres/ink-clock.svg", alt: "An alarm clock ticking" };
-const NAP = { src: "/genres/autoplay-nap.svg", alt: "A puppy asleep on a spinning record" };
+const LIVE_COVER = { src: "/genres/ink-mic.svg?v=2", alt: "A microphone on air" };
+const NEXT_COVER = { src: "/genres/ink-clock.svg?v=2", alt: "An alarm clock ticking" };
+const NAP = { src: "/genres/autoplay-nap.svg?v=2", alt: "A puppy asleep on a spinning record" };
 const isAutoplay = title => /autoplay/i.test(title || "");
 const coverFor = (title, card) => isAutoplay(title) ? NAP : card;
 

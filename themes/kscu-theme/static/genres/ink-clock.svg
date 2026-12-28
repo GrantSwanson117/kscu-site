@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 384" width="96" height="96">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 384" width="384" height="384">
 <!-- Next up on KSCU: an alarm clock, ticking, that rings every few seconds. -->
 <defs>
   <filter id="a"><feTurbulence type="fractalNoise" baseFrequency="0.00875" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="10" xChannelSelector="R" yChannelSelector="G"/></filter>

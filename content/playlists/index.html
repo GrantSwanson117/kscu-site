@@ -810,9 +810,24 @@ function scrollToSlot(s, smooth) {
   const glideTo = smooth && !reduceMotion.matches;
   // while the page glides to the hour you picked, the dial stays on it instead of ticking through every hour on the way
   cruise = glideTo && Math.abs(y - scrollY) > 4 ? { y, until: performance.now() + 4000 } : null;
-  scrollTo({ top: y, behavior: glideTo ? "smooth" : "instant" });
+  if (glideTo) swoop(y); else scrollTo({ top: y, behavior: "instant" });
   return target;
 }
+// a quick eased glide (the browser's own smooth scroll is slower and can't be sped up): about 0.2s for a short hop,
+// never more than 0.4s however far it goes. Scrolling yourself stops it.
+let swoopRaf = 0;
+function swoop(y) {
+  cancelAnimationFrame(swoopRaf);
+  const y0 = scrollY, t0 = performance.now(), ms = Math.min(400, 180 + Math.abs(y - y0) / 20);
+  const step = t => {
+    const k = Math.min(1, (t - t0) / ms);
+    scrollTo({ top: y0 + (y - y0) * (1 - Math.pow(1 - k, 3)), behavior: "instant" });
+    if (k < 1) swoopRaf = requestAnimationFrame(step);
+  };
+  swoopRaf = requestAnimationFrame(step);
+}
+addEventListener("wheel", () => cancelAnimationFrame(swoopRaf), { passive: true });
+addEventListener("touchstart", () => cancelAnimationFrame(swoopRaf), { passive: true });
 let cruise = null;
 const cruising = () => {
   if (cruise && (Math.abs(scrollY - cruise.y) < 2 || performance.now() > cruise.until)) cruise = null;
@@ -969,6 +984,10 @@ function scrub(pos) {
     if (!loaded.includes(day)) { if (day < loaded[loaded.length - 1]) addOlder(true); else addNewer(); }   // ready by the time you get there
     else if (cell && !cell.disabled) setActive(s);
   }
+  // The list only follows along once the strip is pinned to the top of the screen. Before that, scrolling the page
+  // would yank the strip (and the header above it) out from under your finger the moment you start dragging, so the
+  // page holds still and the list glides to the hour when you let go (settle).
+  if ($("pl-hours").getBoundingClientRect().top > 2) return;
   const y = scrollYFor(pos);
   if (y != null) scrollTo({ top: Math.max(0, y), behavior: "instant" });
 }
