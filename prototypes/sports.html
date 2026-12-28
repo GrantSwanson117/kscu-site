@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sports | KSCU 103.3 FM</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Barlow+Condensed:wght@700;800&family=Big+Shoulders+Display:wght@900&display=swap');
 
   /* Colors and borders copied from kscu.org so the page feels native */
   :root {
@@ -98,6 +98,9 @@
   .rail a[aria-current="page"] .ico { --ink: var(--bg); --paper: #111827; --accent: #e98b86; }
   .rail .ico { width: 40px; height: 40px; }
   .rail .livepip { position: absolute; top: 6px; right: 8px; }
+  /* the tabs are drawn once the schedule has loaded; hold their space until then so the page below doesn't jump down */
+  .rail:empty { min-height: 161px; }
+  @media (max-width: 760px) { .rail:empty { min-height: 62px; } }
 
   /* ================= generic bordered "tab" card, like LIVE NOW / NEXT UP ================= */
   .card { position: relative; padding-top: 30px; min-width: 0; }
@@ -292,16 +295,18 @@
   .hero.g-womens { --g-wash: rgba(224, 103, 155, .13); } .hero.g-mens { --g-wash: rgba(61, 116, 196, .12); }
   .hero-main { background: var(--g-wash, var(--red-tint)); }
   .hero-ico { padding: 14px 18px; border-right: 1px solid var(--ink); display: flex; align-items: center; background: var(--bg); }
-  /* an SCU Athletics action shot printed as an ink halftone on the team's wash, like a newspaper photo: the photo is
-     greyed and softened, a dot screen goes over it, and a very high contrast turns each patch of grey into a dot sized
-     by how dark it was. Multiplying that onto the wash prints it in ink. */
+  /* an SCU Athletics action shot in colour, with a light dot screen over it so it reads as printed on the page. The
+     photo fades in once it has loaded instead of popping in half-drawn. */
   .hero-ico.photo { position: relative; overflow: hidden; padding: 0; align-items: flex-end; min-height: 250px;
     background: linear-gradient(var(--g-wash), var(--g-wash)), var(--bg); }
-  .ht { position: absolute; inset: 0; background: #fff; filter: contrast(40); mix-blend-mode: multiply; overflow: hidden; }
+  .ht { position: absolute; inset: 0; overflow: hidden; }
   .ht img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--ht-pos, 50% 35%);
-    filter: grayscale(1) brightness(var(--ht-b, 1)) contrast(var(--ht-c, 1.4)) blur(.8px); }
-  .ht::after { content: ""; position: absolute; inset: -60%; background: radial-gradient(circle, #000 0, #fff 2.6px); background-size: 4.6px 4.6px;
-    mix-blend-mode: screen; transform: rotate(15deg); }
+    filter: saturate(.85) contrast(1.04); opacity: 0; transition: opacity .25s ease-out; }
+  .ht img.in { opacity: 1; }
+  /* phones hide this panel; the <picture> hands them a blank 1px image so they don't download the photo */
+  .ht::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(circle, rgba(237, 232, 224, .42) 0 .9px, transparent 1.3px) 0 0 / 4px 4px; }
+  @media (prefers-reduced-motion: reduce) { .ht img { transition: none; } }
   /* the sport icon rides on the photo as a small cream badge, so the panel still says which sport it is */
   .hero-ico.photo .ico { position: relative; z-index: 1; width: 62px; height: 62px; margin: 0 0 12px 12px; padding: 4px; background: var(--paper);
     border: 2px solid var(--ink); border-radius: 50%; box-shadow: 2px 2px 0 var(--ink); }
@@ -441,6 +446,8 @@
   .featured .gc-top b { font-size: 21px; letter-spacing: .04em; line-height: 1.15; }
   .gc-top.live { background: var(--bronco); color: #fff; border-bottom-color: var(--bronco-deep); }
   .gc-top.live .ico { --ink: #fff; --paper: var(--bronco); --accent: #ffd0cc; }
+  /* on the red bar the icon is white line art: the cream ball face would leave white lines on a white ball */
+  .gc-top.live .ico .face { fill: none; }
   .live-pill { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-weight: 700; border: 1px solid #fff; padding: 1px 8px; font-size: 12px; }
   .live-pill .dot { background: #fff; }
   .gc-match { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: 10px; padding: 14px 12px 6px; }
@@ -525,6 +532,7 @@
   .pl-text { display: flex; align-items: flex-start; gap: 6px; min-width: 0; overflow-wrap: anywhere; }
   .pl-text .tlogo { flex: none; margin-top: 1px; }
   .pl-score { font-family: var(--mono); font-size: 12px; font-weight: 700; white-space: nowrap; align-self: start; }
+  .pl-hit { font-style: normal; padding: 1px 4px; }
   .gc-plays li.sc .pl-text { font-weight: 700; }
   .pl-none { color: var(--muted); }
   .hero-next.gc .gc-match { padding-top: 10px; }
@@ -675,8 +683,13 @@
   .nx-last em { font-style: normal; font-weight: 700; } .nx-last em.W { color: var(--win); } .nx-last em.L { color: var(--red); } .nx-last em.D { color: var(--brown); }
   .nx-last:hover .nx-score { text-decoration: underline; text-underline-offset: 3px; }
   .nx-final { gap: 8px; }
-  .nx-big { display: flex; align-items: baseline; gap: 10px; font: 700 50px/1 var(--mono); font-variant-numeric: tabular-nums; }
-  .nx-big span { font-size: 32px; }
+  .nx-big { display: flex; align-items: center; gap: 14px; font-family: "Big Shoulders Display", "Arial Narrow", sans-serif; font-variant-numeric: tabular-nums; }
+  .nx-big b { font-weight: 900; font-size: 84px; line-height: .86; color: var(--ink); text-shadow: 4px 4px 0 var(--tc, transparent); letter-spacing: .01em; }
+  .nx-big span { width: 26px; height: 8px; background: var(--ink); flex: none; }
+  .nx-res { overflow: hidden; }
+  .nx-res::before, .nx-res::after { z-index: -2; } /* the washes sit under the ghosted logos */
+  .nx-wm { position: absolute; z-index: -1; top: 50%; width: 330px; height: 330px; object-fit: contain; opacity: .085; mix-blend-mode: multiply; pointer-events: none; }
+  .nx-wm.l { left: -70px; transform: translateY(-50%) rotate(-8deg); } .nx-wm.r { right: -70px; transform: translateY(-50%) rotate(8deg); }
   .nx-outcome { font: 700 12px var(--mono); letter-spacing: .08em; }
   .nx-outcome.W { color: var(--win); } .nx-outcome.L { color: var(--red); } .nx-outcome.D { color: var(--brown); }
   .nx-next { margin-left: auto; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 7px; font-weight: 700; }
@@ -691,7 +704,8 @@
     .standings th, .standings td { padding: 9px 8px; }
     .standings .st-name, .standings .st-gb { display: none; }
     .standings .st-abbr { display: inline; }
-    .nx-big { font-size: 40px; } .nx-next { margin-left: 0; }
+    .nx-big b { font-size: 68px; } .nx-next { margin-left: 0; }
+    .nx-wm { width: 200px; height: 200px; top: 30%; } .nx-wm.l { left: -60px; } .nx-wm.r { right: -60px; }
     .nx-match { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 14px; padding: 18px 12px 16px; }
     .nx-plate { grid-column: 1 / -1; order: 3; }
     .nx-match { padding-top: 18px; } .nx-plate { margin-top: 8px; }
@@ -1085,6 +1099,49 @@
     .nx-strip { padding-top: 2px; padding-bottom: 2px; }
   }
   @media (min-width: 641px) { .wk-all { display: none; } }
+  /* ================= scoreboard view (basketball): folder tabs, panes, and the arena board ================= */
+  .vtabs { position: absolute; top: 0; right: 0; height: 30px; display: flex; align-items: flex-end; z-index: 3; }
+  .vtabs.inline { position: relative; height: auto; align-self: flex-end; margin-left: auto; }
+  .vtabs button { display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; margin-left: -1px; border: 1px solid var(--ink); border-bottom: 0;
+    background: color-mix(in srgb, var(--ink) 6%, var(--bg)); color: var(--muted); font: 600 12px/1 var(--mono); letter-spacing: .02em; cursor: pointer;
+    transition: color .15s, background-color .15s, height .2s cubic-bezier(.2,.8,.2,1); }
+  .vtabs button svg { width: 16px; height: 12px; flex: none; }
+  .vtabs button:hover { color: var(--ink); }
+  .vtabs button[aria-selected="true"] { height: 31px; margin-bottom: -1px; position: relative; z-index: 1; background: var(--bg); color: var(--ink); font-weight: 700; cursor: default; }
+  .vtabs.inline button[aria-selected="true"] { height: 30px; }
+  .vtabs button:focus-visible { outline: 2px solid var(--bronco); outline-offset: 2px; z-index: 2; }
+  .live-card-head:has(.vtabs) { align-items: flex-end; }
+  .panes { display: grid; }
+  .panes > [data-pane] { grid-area: 1 / 1; min-width: 0; }
+  .panes > [hidden] { display: none !important; }
+  .panes.swapping { overflow: clip; }
+  .gc.wide > .panes { grid-column: 1 / -1; }
+  .sbx { position: relative; isolation: isolate; padding: 50px 28px 28px; background: var(--bg); container-type: inline-size; }
+  .board { max-width: 1000px; margin: 0 auto; position: relative; }
+  .board svg { display: block; width: 100%; height: auto; }
+  .board.arena::before, .board.arena::after { content: ""; position: absolute; top: -50px; height: 50px; width: 3px; border-radius: 2px; background: linear-gradient(90deg, #3b3f46, #9aa0a8 45%, #2a2d33); }
+  .board.arena::before { left: 16%; } .board.arena::after { right: 16%; }
+  .board.arena svg { filter: drop-shadow(0 18px 18px rgba(17, 24, 39, .28)) drop-shadow(0 4px 4px rgba(17, 24, 39, .25)); }
+  @media (max-width: 640px) {
+    .sbx { padding: 38px 12px 18px; } .board.arena::before, .board.arena::after { top: -38px; height: 38px; }
+    .vtabs button span { display: none; } .vtabs button { padding: 0 12px; }
+  }
+  .sb [data-s], .sb [data-arrow], .sb [data-horn] { transition: fill 40ms linear; }
+  .sb .cap { text-anchor: middle; }
+  .sb .mtx { font-family: var(--mono); font-weight: 700; letter-spacing: .08em; }
+  .sb .crawl { animation: sbmq var(--dur) linear infinite; }
+  @keyframes sbmq { from { transform: translateX(var(--from)); } to { transform: translateX(var(--to)); } }
+  @keyframes sbglitch { 0% { opacity: 1; } 7% { opacity: .12; } 13% { opacity: 1; } 19% { opacity: .45; transform: translateX(2.5px); }
+    26% { opacity: 1; transform: translateX(-1.5px); } 33% { transform: none; } 100% { opacity: 1; } }
+  .sb .glitch { animation: sbglitch .48s step-end; }
+  .t-arena .cap { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-weight: 700; fill: #ebe7df; letter-spacing: .14em; }
+  .t-arena .stencil { font-weight: 800; letter-spacing: .2em; }
+  .t-arena .red .on { fill: #ff2d1a; } .t-arena .red .off { fill: #2a0806; }
+  .t-arena .amb .on { fill: #ffae1a; } .t-arena .amb .off { fill: #241405; }
+  .t-arena .lamp { fill: #2a1a06; } .t-arena .lamp.on { fill: #ffd35a; }
+  @keyframes sbhot { 0%, 12% { fill: #ff2d1a; } 16% { fill: #fff3ea; } 42% { fill: #ff8466; } 100% { fill: #ff2d1a; } }
+  .t-arena .red .glitch .on { animation: sbhot .6s ease-out; }
+  @media (prefers-reduced-motion: reduce) { .sb .crawl, .sb .glitch, .t-arena .red .glitch .on { animation: none; } .vtabs button { transition: none; } }
 </style>
 </head>
 <body>
@@ -1303,12 +1360,24 @@ let iconUid = 0; // unique ids for SVG clip paths
 // pos = which part of the photo shows; b/c = brightness/contrast before the dot screen, tuned per photo.
 const HERO_IMG = "img/hero/";
 const HERO_PHOTOS = {
-  "basketball/womens": { f: "basketball-womens.jpg", pos: "64% 40%", b: 1.02, c: 1.45 },
-  "basketball/mens":   { f: "basketball-mens.jpg",   pos: "44% 30%", b: .72, c: 1.9 },
-  "soccer/womens":     { f: "soccer-womens.jpg",     pos: "50% 40%", b: 1, c: 1.45 },
-  "soccer/mens":       { f: "soccer-mens.jpg",       pos: "50% 40%", b: 1, c: 1.45 },
-  "volleyball/womens": { f: "volleyball-womens.jpg", pos: "45% 35%", b: 1, c: 1.45 },
-  "softball/womens":   { f: "softball-womens.jpg",   pos: "45% 55%", b: 1, c: 1.45 },
+  "basketball/womens":       { f: "basketball-womens.jpg",       pos: "64% 40%" },
+  "basketball/mens":         { f: "basketball-mens.jpg",         pos: "44% 30%" },
+  "soccer/womens":           { f: "soccer-womens.jpg",           pos: "50% 40%" },
+  "soccer/mens":             { f: "soccer-mens.jpg",             pos: "50% 40%" },
+  "beach-volleyball/womens": { f: "beach-volleyball-womens.jpg", pos: "50% 30%" },
+  "volleyball/womens":       { f: "volleyball-womens.jpg",       pos: "45% 35%" },
+  "water-polo/womens":       { f: "water-polo-womens.jpg",       pos: "45% 40%" },
+  "water-polo/mens":         { f: "water-polo-mens.jpg",         pos: "45% 35%" },
+  "baseball/mens":           { f: "baseball-mens.jpg",           pos: "40% 25%" },
+  "softball/womens":         { f: "softball-womens.jpg",         pos: "45% 55%" },
+  "tennis/womens":           { f: "tennis-womens.jpg",           pos: "50% 40%" },
+  "tennis/mens":             { f: "tennis-mens.jpg",             pos: "60% 40%" },
+  "golf/womens":             { f: "golf-womens.jpg",             pos: "35% 35%" },
+  "golf/mens":               { f: "golf-mens.jpg",               pos: "45% 35%" },
+  "rowing/womens":           { f: "rowing-womens.jpg",           pos: "50% 60%" },
+  "rowing/mens":             { f: "rowing-mens.jpg",             pos: "50% 60%" },
+  "xc/womens":               { f: "xc-womens.jpg",               pos: "45% 30%" },
+  "xc/mens":                 { f: "xc-mens.jpg",                 pos: "50% 30%" },
 };
 const icon = (id, extra = "") => {
   if (!ICONS[id]) id = "generic"; // sports we don't have artwork for yet
@@ -1539,8 +1608,8 @@ function overviewHtml() {
     ${onAirBar()}
     ${(() => { const lv = liveEvents()[0], pick = lv ? null : featuredPick(up), fin = pick?.main === "last" ? pick.last : null;
       return `<div class="card featured${lv ? " live-card" : ""}">
-        ${lv ? `<div class="live-card-head"><div class="tab-live"><span class="dot pulse"></span> LIVE · BOX SCORE</div><span class="mono">Updates every 10s</span></div>`
-             : `<div class="tab">${fin ? "FINAL SCORE" : "NEXT BRONCOS GAME"}</div><div class="tab right">(ง •̀_•́)ง</div>`}
+        ${lv ? `<div class="live-card-head"><div class="tab-live"><span class="dot pulse"></span> LIVE · BOX SCORE</div><span class="mono">Updates every 10s</span>${sbHoops(lv.sport) ? sbTabs(true) : ""}</div>`
+             : `<div class="tab">${fin ? "FINAL SCORE" : "NEXT BRONCOS GAME"}</div>${fin && sbHoops(fin.sport) ? sbTabs() : `<div class="tab right">(ง •̀_•́)ง</div>`}`}
         ${lv ? `<div class="box gc wide">${liveCenter(lv)}</div>`
           : fin ? `<div class="box gc nx">${resultCenter(fin, up[0])}</div>`
           : hasOpponent(up[0]) ? `<div class="box gc nx">${nextCenter(up[0])}</div>`
@@ -1572,9 +1641,9 @@ function sportPage(sportId, gender) {
   const photo = HERO_PHOTOS[`${sportId}/${gender}`];
 
   return `
-    ${liveEv ? `<div class="card live-card" style="margin-top:28px"><div class="live-card-head"><div class="tab-live"><span class="dot pulse"></span> LIVE · BOX SCORE</div><span class="mono">Updates every 10s</span></div><div class="box gc">${liveCenter(liveEv)}</div></div>` : ""}
+    ${liveEv ? `<div class="card live-card" style="margin-top:28px"><div class="live-card-head"><div class="tab-live"><span class="dot pulse"></span> LIVE · BOX SCORE</div><span class="mono">Updates every 10s</span>${sbHoops(liveEv.sport) ? sbTabs(true) : ""}</div><div class="box gc">${liveCenter(liveEv)}</div></div>` : ""}
     <section class="hero run g-${gender}${photo ? " has-photo" : ""}">
-      ${photo ? `<div class="hero-ico photo"><div class="ht" aria-hidden="true"><img alt="" loading="lazy" src="${HERO_IMG}${photo.f}" style="--ht-pos:${photo.pos};--ht-b:${photo.b};--ht-c:${photo.c}"></div>${icon(sportId)}</div>`
+      ${photo ? `<div class="hero-ico photo"><div class="ht" aria-hidden="true"><picture><source media="(max-width: 760px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw="><img alt="" fetchpriority="high" decoding="async" onload="this.classList.add('in')" src="${HERO_IMG}${photo.f}" style="--ht-pos:${photo.pos}"></picture></div>${icon(sportId)}</div>`
         : `<div class="hero-ico">${icon(sportId)}</div>`}
       <div class="hero-main">
         <nav class="who" aria-label="${avail.length > 1 ? "Men's or women's team" : "Team"}">${avail.length > 1 ? avail.map(g =>
@@ -1824,7 +1893,7 @@ function route() {
   current = { sport, gender, tab };
   const view = document.getElementById("view");
   view.classList.remove("noanim");
-  view.innerHTML = renderView();
+  sbStates.clear(); view.innerHTML = renderView(); sbMountAll();
   markRail(); fitRosters();
 // proto:start (stand-in header; build_page.py drops this)
   markMenu();
@@ -2045,7 +2114,7 @@ async function loadSummary(ev) {
              p.clock?.displayValue].filter(Boolean).join(" · ") });
     const recentPlays = sofar.slice(-5).reverse().map(toPlay);
     const scoringPlays = sofar.filter(p => p.scoringPlay).slice(-5).reverse().map(toPlay);
-    const allScoring = sofar.filter(p => p.scoringPlay).map(toPlay); // whole game, oldest first (game pages)
+    const allScoring = sofar.filter(p => p.scoringPlay).reverse().map(toPlay); // whole game, newest first (game pages)
     const colors = {}, records = {};
     (competition?.competitors || []).forEach(c => { const id = String(c.team?.id ?? c.id);
       colors[id] = { c: c.team?.color, alt: c.team?.alternateColor };
@@ -2142,7 +2211,7 @@ function nextCenter(g) {
   const sm = e ? espn.summary[e.id] || {} : {};
   const us = e ? { ...e.us } : { ...SCU_TEAM(g.sport), id: "scu" };
   const them = e ? { ...e.them } : { id: "opp", name: g.opponent, abbr: oppCode(g), logo: g.logo, record: "" };
-  const col = t => e ? teamColor(e, t).bg : t === us ? "#862633" : "#4b5563";
+  const col = cardColors(g, e, us);
   const [L, R] = v === "home" ? [them, us] : [us, them];
 
   // ---- tale of the tape (left team / right team)
@@ -2219,30 +2288,390 @@ function agoText(t) {
   const days = Math.round(h / 24);
   return `${days} DAY${days === 1 ? "" : "S"} AGO`;
 }
+// ---------------------------------------------------------------------------
+// SCOREBOARD VIEW. Basketball score cards can also be shown as a hanging arena scoreboard (LED digits, the
+// teams' colours lit in the HOME / GUEST panels, the KSCU logo in lights). Visitors pick Card or Scoreboard with
+// the folder tabs on the card; the choice is remembered. Only basketball gets it: the board's HALF / FOULS /
+// BONUS layout is a basketball board. The engine below sits in its own closure (SB) so its names stay apart.
+// ---------------------------------------------------------------------------
+const SB = (() => {
+// ---------------------------------------------------------------------------------------------------------------
+// Seven-segment digits: long hexagonal segments, leaning 7° like a scoreboard face.
+// ---------------------------------------------------------------------------------------------------------------
+const makeSeg = (t, g) => {
+  const W = 60, H = 100, h = t / 2;
+  const hz = (x0, x1, y) => `${x0},${y} ${x0 + h},${y - h} ${x1 - h},${y - h} ${x1},${y} ${x1 - h},${y + h} ${x0 + h},${y + h}`;
+  const vt = (x, y0, y1) => `${x},${y0} ${x + h},${y0 + h} ${x + h},${y1 - h} ${x},${y1} ${x - h},${y1 - h} ${x - h},${y0 + h}`;
+  const L = h, R = W - h, T = h, M = H / 2, B = H - h;
+  return { a: hz(L + g, R - g, T), b: vt(R, T + g, M - g), c: vt(R, M + g, B - g), d: hz(L + g, R - g, B),
+           e: vt(L, M + g, B - g), f: vt(L, T + g, M - g), g: hz(L + g, R - g, M) };
+};
+const SEG = makeSeg(12, 1.8), SEGB = makeSeg(17, 2.4); // SEGB: heavier segments for 1+
+const DIG = { 0: "abcdef", 1: "bc", 2: "abdeg", 3: "abcdg", 4: "bcfg", 5: "acdfg", 6: "acdefg", 7: "abc", 8: "abcdefg", 9: "abcdfg", " ": "", "-": "g" };
+const digit = (key, x, y, s, seg = SEG) =>
+  `<g transform="translate(${x} ${y}) scale(${s}) skewX(-7)" data-d="${key}">` +
+  [..."abcdefg"].map(k => `<polygon points="${seg[k]}" class="off" data-s="${k}"/>`).join("") + `</g>`;
+const digitB = (key, x, y, s) => digit(key, x, y, s, SEGB);
+
+// ---------------------------------------------------------------------------------------------------------------
+// Layouts: the full board, and a compact one for narrow cards (clock on top, scores below).
+// ---------------------------------------------------------------------------------------------------------------
+const LAYOUT = {
+  full: {
+    w: 1000, h: 440, face: [18, 18, 964, 404],
+    sponsor: [400, 30, 200, 34],
+    labels: [["HALF", 500, 226, 19], ["FOULS", 115, 302, 19], ["T.O.L.", 262, 302, 19],
+             ["FOULS", 885, 302, 19], ["T.O.L.", 738, 302, 19], ["BONUS", 418, 368, 17], ["BONUS", 582, 368, 17], ["POSS", 391, 226, 16], ["POSS", 609, 226, 16]],
+    bands: [["h", 112, 36, 156, 26, "HOME", 20], ["g", 732, 36, 156, 26, "GUEST", 20]],
+    names: [[48, 70, 284, 40, 26], [668, 70, 284, 40, 26]],
+    score: { s: 1.35, step: 92, y: 124, home: 58, guest: 678 },
+    clock: { s: .95, step: 64, colon: 22, y: 86 },
+    period: { s: .62, x: 486, y: 236 },
+    fouls: { s: .5, step: 36, y: 312, home: 82, guest: 852 }, tol: { s: .5, x: 254, gx: 730, y: 312 },
+    arrows: [[393, 268, -1], [607, 268, 1]], lamps: [[418, 330], [582, 330]],
+    horn: [378, 186, 244, 7], msg: [370, 374, 260, 34, 20],
+    dividers: [[350, 40, 350, 400], [650, 40, 650, 400], [40, 286, 340, 286], [660, 286, 960, 286]],
+    screws: [[34, 34], [966, 34], [34, 406], [966, 406]], plate: [500, 431],
+  },
+  compact: {
+    w: 520, h: 330, face: [10, 10, 500, 302],
+    labels: [["HALF", 78, 42, 19], ["POSS", 455, 42, 19]],
+    bands: [["h", 18, 128, 232, 26, "HOME", 20], ["g", 270, 128, 232, 26, "GUEST", 20]],
+    names: [[18, 162, 232, 36, 23], [270, 162, 232, 36, 23]],
+    score: { s: .9, step: 60, y: 210, home: 53, guest: 305 },
+    clock: { s: .72, step: 49, colon: 16, y: 26 },
+    period: { s: .46, x: 66, y: 52 },
+    arrows: [[434, 78, -1], [478, 78, 1]], lamps: [],
+    horn: [158, 108, 204, 6], msg: null,
+    dividers: [[18, 120, 502, 120]],
+    screws: [[22, 22], [498, 22], [22, 300], [498, 300]], plate: [260, 324],
+  },
+};
+
+// ---------------------------------------------------------------------------------------------------------------
+// Team colours. Bands behind HOME / GUEST use the real colour. Names use it too, adjusted to read on the board's
+// face: pushed bright on the dark boards, darkened on paper. If both teams' colours are close (cardinal vs orange),
+// the home name goes neutral (warm white / ink) so the two sides never look alike.
+// ---------------------------------------------------------------------------------------------------------------
+const hex2rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+const lum = c => hex2rgb(c).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0);
+const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
+const inkOn = c => contrast(c, "#ffffff") >= contrast(c, "#111827") ? "#fff" : "#111827";
+function hsl(c) { const [r, g, b] = hex2rgb(c), mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+  const s = d ? d / (1 - Math.abs(2 * l - 1)) : 0, h = !d ? 0 : mx === r ? ((g - b) / d + 6) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return [h * 60, s, l]; }
+function fromHsl(h, s, l) { const c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l - c / 2;
+  const [r, g, b] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
+  return "#" + [r, g, b].map(v => Math.round((v + m) * 255).toString(16).padStart(2, "0")).join(""); }
+function forFace(c, face) { // nudge a team colour's lightness until it reads at 4.5:1 on the board's face
+  const [h, s0, l0] = hsl(c), dark = lum(face) < .2, s = dark ? Math.max(s0, .85) : s0;
+  for (let i = 0; i <= 40; i++) { const out = fromHsl(h, s, Math.min(.92, Math.max(.08, l0 + (dark ? 1 : -1) * i * .02))); if (contrast(out, face) >= (dark ? 7 : 4.5)) return out; }
+  return dark ? "#fff1dc" : "#111827";
+}
+// Arena HOME / GUEST panels are lit LEDs in the team's colour. An LED can't glow darker than the board, so a very
+// dark colour (navy, black) is lifted to a lightness that still reads as that colour. The letters on the panel take
+// whichever of white or near-black reads better on the lit colour, so a light colour (white, gold, sky blue) gets
+// dark letters and "GUEST" never disappears into its own panel.
+const STENCIL = "#0a0a0b", LEDWHITE = "#fff6ea";
+function ledColor(c) {
+  const [h, s0, l0] = hsl(c);
+  return l0 >= .34 ? c : fromHsl(h, s0 < .12 ? s0 : Math.max(s0, .6), .34 + (.34 - l0) * .25);
+}
+const panelInk = c => contrast(c, LEDWHITE) >= contrast(c, STENCIL) ? LEDWHITE : STENCIL;
+function nameColor(st, side, theme) {
+  if (theme === "arena") return "#fff6ea"; // the arena board writes both names in white LEDs; team colour lives in the HOME / GUEST panels
+  const face = theme === "paper" ? "#f5f1ea" : theme === "panel" ? "#0d1320" : "#060607";
+  const dh = Math.abs(hsl(st.homeColor)[0] - hsl(st.guestColor)[0]), close = Math.min(dh, 360 - dh) < 40;
+  if (side === "h" && close) return theme === "paper" ? "#111827" : "#fff1dc";
+  return forFace(side === "h" ? st.homeColor : st.guestColor, face);
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// One board, three skins. The layout, digits, lamps, arrows and message board are identical; only the surface changes.
+// ---------------------------------------------------------------------------------------------------------------
+// the station logo (kscu_logo.svg, 317 x 143), inlined so the arena board can light it up as LED dots
+const KSCU_LOGO = `<polygon points="78.62 118.03 49.85 72.58 75.93 36.7 47.24 36.7 27.24 68.21 26.95 68.21 26.95 36.7 0 36.7 0 118.81 26.95 118.81 26.95 97.08 32.6 90.18 48.4 118.81 48.4 118.81 53.29 127.91 53.29 127.91 55.35 131.77 51.08 134.29 77.53 143.44 79.54 131.82 79.54 131.82 79.54 131.82 82.3 115.86 78.62 118.03"/><path d="M309.21,24.96h7.74L295.74,0l-21.21,24.96h7.74V95.93c0,3.99-.72,6.65-2.17,7.99-1.45,1.34-3.43,2.01-5.94,2.01s-4.49-.67-5.94-2.01c-1.45-1.34-2.17-4.01-2.17-7.99V36.7h-26.95v53.82c0,5.75,.77,10.54,2.32,14.38,1.54,3.83,3.79,6.9,6.74,9.2,2.95,2.3,6.62,3.87,11.01,4.71,4.39,.84,9.39,1.26,15,1.26s10.72-.42,15.07-1.26c4.35-.84,7.99-2.42,10.94-4.71,2.95-2.3,5.19-5.37,6.74-9.2,1.54-3.83,2.32-8.62,2.32-14.38V36.7h0v-11.75Z"/><path d="M139.39,75.46c-3.29-1.92-6.81-3.47-10.58-4.66-3.77-1.19-7.29-2.36-10.58-3.51-3.29-1.15-6.01-2.51-8.19-4.08-2.17-1.57-3.26-3.7-3.26-6.38,0-1.84,.67-3.51,2.03-5,1.35-1.5,3.48-2.24,6.38-2.24,2.61,0,4.54,.86,5.8,2.59,1.25,1.73,1.88,3.81,1.88,6.27v1.96h25.21c0-8.82-2.63-15.24-7.9-19.26-5.27-4.02-13.79-6.04-25.57-6.04s-19.9,2.19-25.5,6.56c-5.6,4.37-8.4,10.73-8.4,19.09,0,4.83,1.04,8.74,3.12,11.73,2.08,2.99,4.68,5.4,7.82,7.24,3.14,1.84,6.54,3.33,10.22,4.49,3.67,1.15,7.08,2.28,10.21,3.39,3.14,1.11,5.75,2.45,7.83,4.03,2.08,1.57,3.12,3.7,3.12,6.38,0,2.22-.75,4.1-2.25,5.63-1.5,1.54-3.65,2.3-6.45,2.3-2.61,0-4.73-.71-6.38-2.13-1.64-1.42-2.46-3.89-2.46-7.42v-1.96h-26.08v2.88c0,4.29,.77,7.9,2.32,10.81,1.54,2.92,3.79,5.27,6.74,7.07,2.95,1.8,6.57,3.07,10.87,3.79,4.3,.73,9.25,1.09,14.85,1.09,11.88,0,20.96-1.97,27.24-5.92,6.28-3.95,9.42-10.29,9.42-19.03,0-4.98-1.09-9.03-3.26-12.13-2.17-3.11-4.9-5.62-8.19-7.53Z"/><path d="M203.07,95.53c-.24,2.57-.65,4.62-1.23,6.15-.58,1.53-1.4,2.63-2.46,3.28-1.06,.65-2.42,.98-4.06,.98-2.03,0-3.65-.42-4.85-1.27-1.21-.84-2.13-2.34-2.75-4.48-.63-2.15-1.04-5.04-1.23-8.68-.19-3.64-.29-8.22-.29-13.74s.1-10.1,.29-13.74c.19-3.64,.6-6.54,1.23-8.68,.63-2.15,1.54-3.64,2.75-4.48,1.21-.84,2.83-1.27,4.85-1.27,2.61,0,4.49,.84,5.65,2.53,1.16,1.69,1.74,4.87,1.74,9.55v4.6h26.08v-5.17c0-3.99-.6-7.57-1.81-10.75-1.21-3.18-3.14-5.9-5.8-8.17-2.66-2.26-6.11-4.01-10.36-5.23-4.25-1.23-9.42-1.84-15.5-1.84-6.96,0-12.8,.75-17.53,2.24-4.73,1.5-8.55,3.93-11.45,7.3-2.9,3.37-4.95,7.78-6.16,13.22-1.21,5.44-1.81,12.08-1.81,19.89s.51,14.2,1.52,19.61c1.01,5.4,2.87,9.81,5.58,13.22,2.7,3.41,6.47,5.85,11.3,7.3,4.83,1.46,11.01,2.18,18.55,2.18,4.35,0,8.57-.36,12.68-1.09,4.1-.73,7.75-2.15,10.94-4.25,3.19-2.11,5.75-5,7.68-8.68,1.93-3.68,2.9-8.39,2.9-14.14v-6.09h-26.08c0,3.91-.12,7.15-.36,9.72Z"/>`;
+let uid = 0;
+function boardSVG(kind, st, theme) {
+  const L = LAYOUT[kind], id = "ksb" + (++uid), [fx, fy, fw, fh] = L.face;
+  const arena = theme === "arena", paper = theme === "paper", panel = theme === "panel";
+  // arena: the station sign is part of the board, a dot-matrix panel with the logo lit in red and the frequency in amber
+  const logoPanel = arena && L.sponsor ? { x: 398, y: 20, w: 204, h: 52, lh: 42 } : null;
+  const faceFill = paper ? "#f5f1ea" : panel ? "#0d1320" : `url(#${id}-grille)`;
+  const line = paper ? "#111827" : panel ? "#273246" : "#000";
+  const scoreDigits = (key, x0) => `<g data-side="${key[0]}">` + [0, 1, 2].map(i => digit(key + i, x0 + i * L.score.step, L.score.y, L.score.s)).join("") + `</g>`;
+  const C = L.clock, cw = C.step * 3 + 60 * C.s + C.colon, cx0 = L.w / 2 - cw / 2;
+  const clockX = i => cx0 + i * C.step + (i > 1 ? C.colon : 0);
+  const colonX = cx0 + C.step + 60 * C.s + (C.colon - (C.step - 60 * C.s)) / 2 - 4, ch = 100 * C.s;
+  const red = `${scoreDigits("hs", L.score.home)}${scoreDigits("gs", L.score.guest)}` +
+    (logoPanel ? `<g class="on" transform="translate(${logoPanel.x + 10} ${logoPanel.y + (logoPanel.h - logoPanel.lh) / 2}) scale(${logoPanel.lh / 143.44})">${KSCU_LOGO}</g>` : "");
+  const amber = `
+    ${[0, 1, 2, 3].map(i => digit("ck" + i, clockX(i), C.y, C.s)).join("")}
+    <g data-colon><rect class="on" x="${colonX + ch * .32 * .123}" y="${C.y + ch * .28}" width="${9 * C.s}" height="${9 * C.s}"/>
+      <rect class="on" x="${colonX}" y="${C.y + ch * .6}" width="${9 * C.s}" height="${9 * C.s}"/></g>
+    ${digit("pd", L.period.x, L.period.y, L.period.s)}
+    ${L.fouls ? [0, 1].map(i => digit("hf" + i, L.fouls.home + i * L.fouls.step, L.fouls.y, L.fouls.s) + digit("gf" + i, L.fouls.guest - 36 + i * L.fouls.step, L.fouls.y, L.fouls.s)).join("") : ""}
+    ${L.tol ? digit("ht", L.tol.x, L.tol.y, L.tol.s) + digit("gt", L.tol.gx, L.tol.y, L.tol.s) : ""}
+    ${L.arrows.map(([x, y, dir], i) => `<polygon data-arrow="${i ? "g" : "h"}" class="off" points="${x + dir * 14},${y} ${x - dir * 10},${y - 13} ${x - dir * 10},${y + 13}"/>`).join("")}
+    <rect data-horn class="off" x="${L.horn[0]}" y="${L.horn[1]}" width="${L.horn[2]}" height="${L.horn[3]}" rx="2"/>`;
+  const windowRect = (x, y, w, h) => arena
+    ? `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${id}-offdots)"/><rect x="${x - 1}" y="${y - 1}" width="${w + 2}" height="${h + 2}" fill="none" stroke="#000" stroke-width="2"/>`
+    : paper ? `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#111827" stroke-width="1.5" stroke-dasharray="5 4"/>`
+    : `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#090e18" stroke="${line}" stroke-width="1.5"/>`;
+  const names = L.names.map(([x, y, w, h, fs], i) => `${windowRect(x, y, w, h)}
+    <text x="${x + w / 2}" y="${y + h / 2 + fs * .36}" text-anchor="middle" font-size="${fs}" class="mtx" data-name="${i ? "g" : "h"}" style="fill:${nameColor(st, i ? "g" : "h", theme)}">${i ? st.guestName : st.homeName}</text>`).join("");
+  const msg = L.msg ? (() => { const [x, y, w, h, fs] = L.msg; return `${windowRect(x, y, w, h)}
+    <clipPath id="${id}-msgclip"><rect x="${x + 2}" y="${y}" width="${w - 4}" height="${h}"/></clipPath>
+    <g clip-path="url(#${id}-msgclip)" data-msgwrap><text data-msg data-x="${x}" data-w="${w}" x="${x + w / 2}" y="${y + h / 2 + fs * .36}" text-anchor="middle" font-size="${fs}" class="mtx" style="fill:${paper ? "#111827" : arena ? "#ffb43a" : "#ffb547"}"></text></g>`; })() : "";
+  const lamps = L.lamps.map(([x, y], i) => `
+    ${arena ? `<circle cx="${x}" cy="${y}" r="10.5" fill="#000"/>` : ""}<circle data-lamp="${i ? "g" : "h"}" class="lamp" cx="${x}" cy="${y}" r="${paper ? 8 : 8.5}"/>
+    ${arena ? `<ellipse cx="${x - 3}" cy="${y - 3.5}" rx="3.4" ry="2" fill="#fff" opacity=".35"/>` : ""}`).join("");
+  const bandLit = arena ? L.bands.map(([side, x, y, w, h]) => `<rect data-band="${side}" x="${x}" y="${y}" width="${w}" height="${h}" fill="${ledColor(side === "h" ? st.homeColor : st.guestColor)}"/>`).join("") : "";
+  const bands = arena ? L.bands.map(([side, x, y, w, h, text, fs]) => `
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${id}-offdots)"/><rect x="${x - 1}" y="${y - 1}" width="${w + 2}" height="${h + 2}" fill="none" stroke="#000" stroke-width="2"/>`).join("") : "";
+  const bandText = arena ? L.bands.map(([side, x, y, w, h, text, fs]) => `
+    <text x="${x + w / 2}" y="${y + h / 2 + fs * .37}" font-size="${fs + 1}" class="cap stencil" style="fill:${panelInk(ledColor(side === "h" ? st.homeColor : st.guestColor))}">${text}</text>`).join("") : "";
+  const flatBands = L.bands.map(([side, x, y, w, h, text, fs]) => { const c = side === "h" ? st.homeColor : st.guestColor; return `
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${paper ? 0 : 2}" fill="${c}" ${paper ? `stroke="#111827" stroke-width="1.5"` : ""}/>
+    ${arena ? `<rect x="${x}" y="${y}" width="${w}" height="${h / 2}" rx="2" fill="#fff" opacity=".08"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="none" stroke="#000" stroke-opacity=".6"/>` : ""}
+    <text x="${x + w / 2}" y="${y + h / 2 + fs * .36}" font-size="${fs}" class="cap" style="fill:${inkOn(c)}">${text}</text>`; }).join("");
+  const labels = L.labels.map(([t, x, y, fs]) => `<text x="${x}" y="${y}" font-size="${fs * (arena ? 1 : .86)}" class="cap"${t === "HALF" ? " data-plabel" : ""}>${t}</text>`).join("");
+  const sponsor = L.sponsor ? (() => { const [x, y, w, h] = L.sponsor; return arena ? (() => { const P = logoPanel; return `
+    <rect x="${P.x}" y="${P.y}" width="${P.w}" height="${P.h}" fill="url(#${id}-offdots)"/>
+    <rect x="${P.x - 1}" y="${P.y - 1}" width="${P.w + 2}" height="${P.h + 2}" fill="none" stroke="#000" stroke-width="2"/>
+    <text x="${P.x + P.w - 10}" y="${P.y + P.h / 2 + 9}" text-anchor="end" font-size="25" class="mtx" style="fill:#ffb43a">103.3</text>`; })() : paper ? `
+    <rect x="${x + 3}" y="${y + 3}" width="${w}" height="${h}" fill="#111827"/>
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#a6192e" stroke="#111827" stroke-width="1.5"/>
+    <text x="${x + w / 2}" y="${y + h / 2 + 7}" text-anchor="middle" font-size="19" class="spon">KSCU 103.3 FM</text>` : `
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="none" stroke="#ede8e0" stroke-opacity=".7" stroke-width="1.5"/>
+    <text x="${x + w / 2}" y="${y + h / 2 + 7}" text-anchor="middle" font-size="19" class="spon">KSCU 103.3 FM</text>`; })() : "";
+  const screws = L.screws.map(([x, y], i) => `<g transform="translate(${x} ${y}) rotate(${[22, -38, 64, 8][i]})"><circle r="6.5" fill="url(#${id}-screw)" stroke="#0a0b0d" stroke-width="1"/><path d="M-4.2 0H4.2" stroke="#24272c" stroke-width="1.6"/></g>`).join("");
+  const dividers = L.dividers.map(([x1, y1, x2, y2]) => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${line}" stroke-width="${paper ? 1.5 : 2}"/>` +
+    (arena ? `<path d="M${x1 + (x1 === x2 ? 2 : 0)} ${y1 + (y1 === y2 ? 2 : 0)}L${x2 + (x1 === x2 ? 2 : 0)} ${y2 + (y1 === y2 ? 2 : 0)}" stroke="#1d2026" stroke-width="1"/>` : "")).join("");
+  const glowLayer = inner => arena ? `<g filter="url(#${id}-glow)"><g mask="url(#${id}-ledmask)">${inner}</g></g>` : panel ? `<g filter="url(#${id}-glow)">${inner}</g>` : `<g>${inner}</g>`;
+
+  const cabinet = arena ? `
+    <rect x="0" y="0" width="${L.w}" height="${L.h}" rx="14" fill="url(#${id}-steel)" stroke="#0b0c0f" stroke-width="2"/>
+    <rect x="0" y="0" width="${L.w}" height="${L.h}" rx="14" fill="#fff" filter="url(#${id}-brush)"/>
+    <rect x="3" y="3" width="${L.w - 6}" height="6" rx="3" fill="url(#${id}-chrome)" opacity=".7"/>
+    <rect x="${fx - 3}" y="${fy - 3}" width="${fw + 6}" height="${fh + 6}" rx="8" fill="#0b0c0f"/>
+    <rect x="${fx - 3}" y="${fy + fh + 2}" width="${fw + 6}" height="1.5" fill="#5a5f67" opacity=".6"/>${screws}`
+    : paper ? `
+    <rect x="7" y="7" width="${L.w - 9}" height="${L.h - 9}" fill="#111827"/>
+    <rect x="1.5" y="1.5" width="${L.w - 9}" height="${L.h - 9}" fill="#f5f1ea" stroke="#111827" stroke-width="2.5"/>`
+    : `<rect x="1" y="1" width="${L.w - 2}" height="${L.h - 2}" rx="10" fill="#0d1320" stroke="#05080f" stroke-width="2"/>`;
+
+  return `<svg viewBox="0 0 ${L.w} ${L.h}" xmlns="http://www.w3.org/2000/svg" role="img" class="sb t-${theme}" data-kind="${kind}">
+  <defs>
+    ${arena ? `
+    <linearGradient id="${id}-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4f57"/><stop offset=".06" stop-color="#30343b"/><stop offset=".55" stop-color="#22252b"/><stop offset="1" stop-color="#14161a"/></linearGradient>
+    <linearGradient id="${id}-chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6e9ed"/><stop offset=".45" stop-color="#8a9099"/><stop offset=".55" stop-color="#5d636b"/><stop offset="1" stop-color="#b9bec5"/></linearGradient>
+    <linearGradient id="${id}-lightbox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d42a43"/><stop offset=".5" stop-color="#a6192e"/><stop offset="1" stop-color="#6e0c1b"/></linearGradient>
+    <radialGradient id="${id}-screw" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e3e6ea"/><stop offset=".5" stop-color="#8b9098"/><stop offset="1" stop-color="#3a3e45"/></radialGradient>
+    <radialGradient id="${id}-dot" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#e6e6e6"/><stop offset="1" stop-color="#3a3a3a"/></radialGradient>
+    <pattern id="${id}-leds" width="4.4" height="4.4" patternUnits="userSpaceOnUse"><circle cx="2.2" cy="2.2" r="1.9" fill="url(#${id}-dot)"/></pattern>
+    <pattern id="${id}-offdots" width="4.4" height="4.4" patternUnits="userSpaceOnUse"><rect width="4.4" height="4.4" fill="#050506"/><circle cx="2.2" cy="2.2" r="1.45" fill="#1b1611"/></pattern>
+    <pattern id="${id}-grille" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#070708"/><rect width="4" height="1" fill="#0d0e11"/></pattern>
+    <mask id="${id}-ledmask" maskUnits="userSpaceOnUse" x="0" y="0" width="${L.w}" height="${L.h}"><rect width="${L.w}" height="${L.h}" fill="url(#${id}-leds)"/></mask>
+    <filter id="${id}-brush" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".004 .85" numOctaves="2" seed="7"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .16 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+    <linearGradient id="${id}-glare" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".11"/><stop offset=".45" stop-color="#fff" stop-opacity=".03"/><stop offset=".46" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <radialGradient id="${id}-vig" cx=".5" cy=".45" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>` : ""}
+    ${arena || panel ? `<filter id="${id}-glow" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="${arena ? 2.2 : 1.2}" result="b1"/><feGaussianBlur in="SourceGraphic" stdDeviation="${arena ? 9 : 5}" result="b2"/>
+      <feComponentTransfer in="b2" result="b2s"><feFuncA type="linear" slope="${arena ? .85 : .5}"/></feComponentTransfer>
+      <feMerge><feMergeNode in="b2s"/><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge></filter>` : ""}
+    <clipPath id="${id}-faceclip"><rect x="${fx}" y="${fy}" width="${fw}" height="${fh}" rx="${paper ? 0 : 6}"/></clipPath>
+  </defs>
+  ${cabinet}
+  <g clip-path="url(#${id}-faceclip)">
+    ${arena ? `<rect x="${fx}" y="${fy}" width="${fw}" height="${fh}" fill="${faceFill}"/>` : ""}
+    ${dividers}${sponsor}${arena ? bands : flatBands}${labels}${names}${msg}
+    ${glowLayer(`<g>${bandLit}</g><g class="red">${red}</g><g class="amb">${amber}</g>`)}${bandText}
+    ${glowLayer(`<g data-mtxglow></g>`)}
+    ${arena || panel ? `<g filter="url(#${id}-glow)">${lamps}</g>` : lamps}
+    ${arena ? `<rect x="${fx}" y="${fy}" width="${fw}" height="${fh}" fill="url(#${id}-vig)"/>
+    <polygon points="${fx},${fy} ${fx + fw},${fy} ${fx + fw},${fy + fh * .18} ${fx},${fy + fh * .62}" fill="url(#${id}-glare)"/>` : ""}
+  </g>
+</svg>`;
+}
+
+// team names and the message are moved into the lit layer, so on the arena board they read as LED pixels
+function litMatrix(svg) {
+  const layer = svg.querySelector("[data-mtxglow]");
+  svg.querySelectorAll("text[data-name]").forEach(t => { if (svg.classList.contains("t-arena")) { const u = t.cloneNode(true); u.removeAttribute("data-name"); u.setAttribute("data-under", t.dataset.name); u.style.opacity = ".55"; t.parentNode.insertBefore(u, t); } });
+  svg.querySelectorAll("text.mtx:not([data-under])").forEach(t => layer.appendChild(t.closest("[data-msgwrap]") || t));
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// State -> board
+// ---------------------------------------------------------------------------------------------------------------
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function setDigit(svg, key, ch, stagger) {
+  const g = svg.querySelector(`[data-d="${key}"]`); if (!g) return;
+  const on = DIG[ch] || "";
+  g.querySelectorAll("polygon").forEach(p => {
+    const want = on.includes(p.dataset.s) ? "on" : "off";
+    if (p.getAttribute("class") === want) return;
+    // an LED driver scans the segments, so a changing digit flickers through for a frame or two
+    if (stagger && !REDUCED) setTimeout(() => p.setAttribute("class", want), Math.random() * 70); else p.setAttribute("class", want);
+  });
+}
+const pad3 = n => String(n).padStart(3, " ").slice(-3), pad2 = n => String(n).padStart(2, " ").slice(-2);
+function render(svg, st, stagger = false) {
+  const hs = pad3(st.home), gs = pad3(st.guest);
+  [0, 1, 2].forEach(i => { setDigit(svg, "hs" + i, hs[i], stagger); setDigit(svg, "gs" + i, gs[i], stagger); });
+  // ESPN's free feed has the score, clock and period, but not fouls or timeouts: those windows stay dark
+  const m = Math.floor((st.clock ?? 0) / 60), s = (st.clock ?? 0) % 60, clk = st.clock == null ? "    " : String(m).padStart(2, " ") + String(s).padStart(2, "0");
+  [0, 1, 2, 3].forEach(i => setDigit(svg, "ck" + i, clk[i]));
+  setDigit(svg, "pd", st.period == null ? " " : String(st.period));
+  const pl = svg.querySelector("[data-plabel]"); if (pl) pl.textContent = st.periodLabel || "HALF";
+  const hf = st.fouls ? pad2(st.fouls[0]) : "  ", gf = st.fouls ? pad2(st.fouls[1]) : "  ";
+  [0, 1].forEach(i => { setDigit(svg, "hf" + i, hf[i]); setDigit(svg, "gf" + i, gf[i]); });
+  setDigit(svg, "ht", st.tol ? String(st.tol[0]) : " "); setDigit(svg, "gt", st.tol ? String(st.tol[1]) : " ");
+  svg.querySelector('[data-arrow="h"]').setAttribute("class", st.poss === "h" ? "on" : "off");
+  svg.querySelector('[data-arrow="g"]').setAttribute("class", st.poss === "g" ? "on" : "off");
+  svg.querySelector("[data-horn]").setAttribute("class", st.horn ? "on" : "off");
+  // bonus: lit for the team shooting free throws because the other side has 7+ fouls this half
+  svg.querySelector('[data-lamp="h"]')?.setAttribute("class", "lamp" + (st.fouls?.[1] >= 7 ? " on" : ""));
+  svg.querySelector('[data-lamp="g"]')?.setAttribute("class", "lamp" + (st.fouls?.[0] >= 7 ? " on" : ""));
+  const msg = svg.querySelector("[data-msg]"); if (msg && msg.textContent !== st.msg) setMsg(msg, st.msg);
+  svg.setAttribute("aria-label", `${st.homeName} ${st.home}, ${st.guestName} ${st.guest}, ${st.final ? "final" : st.detail || "live"}`);
+}
+// the message board: short messages sit centred, long ones crawl across like a marquee
+function setMsg(t, text) {
+  const x = +t.dataset.x, w = +t.dataset.w;
+  t.textContent = text; t.classList.remove("crawl"); t.setAttribute("text-anchor", "middle"); t.setAttribute("x", x + w / 2);
+  const fs = +(t.dataset.fs ||= t.getAttribute("font-size")); t.setAttribute("font-size", fs);
+  const len = t.getComputedTextLength(), room = w - 12;
+  // a little too long: shrink to fit; much too long (a play-by-play line): crawl across like a marquee
+  if (len > room && len < room * 1.35) t.setAttribute("font-size", (fs * room / len).toFixed(1));
+  else if (len > room && !REDUCED) {
+    t.setAttribute("text-anchor", "start"); t.setAttribute("x", x);
+    t.style.setProperty("--from", w + "px"); t.style.setProperty("--to", -len + "px");
+    t.style.setProperty("--dur", ((len + w) / 55).toFixed(1) + "s"); t.classList.add("crawl");
+  }
+}
+// when a team scores, its digits and name glitch: two dropped frames, a jolt sideways, a hot flash
+function glitch(svg, side) {
+  if (REDUCED) return;
+  svg.querySelectorAll(`[data-side="${side}"], [data-name="${side}"]`).forEach(el => {
+    el.classList.remove("glitch"); void el.getBoundingClientRect(); el.classList.add("glitch");
+    setTimeout(() => el.classList.remove("glitch"), 650);
+  });
+}
+// the full board needs room; narrow cards (phones) get the compact board
+function mount(el, st) {
+  const kind = el.clientWidth < 640 ? "compact" : "full";
+  if (el.dataset.kind !== kind) {
+    el.innerHTML = boardSVG(kind, st, "arena"); el.dataset.kind = kind;
+    litMatrix(el.querySelector("svg"));
+  }
+  render(el.querySelector("svg"), st);
+}
+return { mount, glitch };
+})();
+const SB_KEY = "kscu-score-view";
+const sbHoops = sport => /Basketball/.test(sport || "") && !/Beach/.test(sport || "");
+let sbView = (() => { try { return localStorage.getItem(SB_KEY) === "board" ? "board" : "card"; } catch (e) { return "card"; } })();
+const sbStates = new Map(), sbLast = new Map();
+let sbSeq = 0;
+// names have to fit the board's name windows (about 13 letters on a phone); longer ones use the team code
+const sbName = t => { const n = (t.name || t.abbr || "").toUpperCase(); return n.length > 13 ? (t.abbr || n.slice(0, 13)).toUpperCase() : n; };
+// "8:42 - 2nd Half", "2nd Half · 8:42", "5:12 - 3rd Quarter", "Q3 5:12", "2:11 - OT", "Halftime", "End of 1st Half"
+function sbClock(detail = "", sport = "") {
+  const t = detail, mm = t.match(/(\d{1,2}):(\d{2})/), qtr = /quarter|\bQ\d/i.test(t) || /Women/.test(sport);
+  const n = +(t.match(/\b(\d)(?:st|nd|rd|th)\b/i)?.[1] || t.match(/\bQ(\d)/i)?.[1] || 0) || null;
+  const ot = /\bOT\b|overtime/i.test(t), half = /halftime/i.test(t), end = /^end/i.test(t);
+  return { clock: half || end ? 0 : mm ? +mm[1] * 60 + +mm[2] : null, period: ot ? null : half ? 1 : n,
+           periodLabel: ot ? "OT" : qtr ? "QTR" : "HALF" };
+}
+// one pane per view, the board pane mounted after the page is drawn (it needs its width to pick full or compact)
+function sbPane(st) {
+  const id = "b" + (++sbSeq); sbStates.set(id, st);
+  return `<div class="sbx" data-pane="board"${sbView === "board" ? "" : " hidden"}><div class="board arena" data-sb="${id}"></div></div>`;
+}
+const sbIcon = k => k === "card"
+  ? `<svg viewBox="0 0 16 12" aria-hidden="true"><rect x=".75" y=".75" width="14.5" height="10.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="5" cy="5" r="1.6" fill="currentColor"/><circle cx="11" cy="5" r="1.6" fill="currentColor"/><path d="M5.5 8.6h5" stroke="currentColor" stroke-width="1.5"/></svg>`
+  : `<svg viewBox="0 0 16 12" aria-hidden="true"><rect x=".75" y=".75" width="14.5" height="10.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.6 3.4h3v5.2h-3zM9.4 3.4h3v5.2h-3z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>`;
+const sbTabs = (inline = false) => `<div class="vtabs${inline ? " inline" : ""}" role="tablist" aria-label="Score view">${[["card", "Card"], ["board", "Scoreboard"]].map(([k, label]) =>
+  `<button type="button" role="tab" data-sbview="${k}" aria-selected="${sbView === k}" tabindex="${sbView === k ? 0 : -1}">${sbIcon(k)}<span>${label}</span></button>`).join("")}</div>`;
+function sbMountAll() {
+  document.querySelectorAll(".board[data-sb]").forEach(el => {
+    const st = sbStates.get(el.dataset.sb); if (!st || el.closest("[hidden]")) return;
+    el.dataset.kind = ""; SB.mount(el, st);
+    // a basket since the last redraw: that side's digits glitch and flash, like the board taking the new score
+    const prev = sbLast.get(st.key);
+    if (prev) { if (prev.home !== st.home) SB.glitch(el.querySelector("svg"), "h"); if (prev.guest !== st.guest) SB.glitch(el.querySelector("svg"), "g"); }
+    sbLast.set(st.key, { home: st.home, guest: st.guest });
+  });
+}
+new ResizeObserver(() => document.querySelectorAll(".board[data-sb]").forEach(el => { const st = sbStates.get(el.dataset.sb); if (st && !el.closest("[hidden]") && el.dataset.kind) SB.mount(el, st); }))
+  .observe(document.getElementById("view"));
+// Switching: ~340ms in one pass. The card's height eases between the two views while they cross-fade. A click
+// mid-switch jumps the running one to its end first, so fast clicks never stack. Reduced motion: instant.
+const SB_REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function sbSwap(box, to, animate) {
+  if (box._finish) box._finish();
+  const panes = [...box.querySelectorAll(":scope > [data-pane]")], from = panes.find(p => !p.hidden), next = panes.find(p => p.dataset.pane === to);
+  const settle = () => panes.forEach(p => p.hidden = p.dataset.pane !== sbView);
+  if (!from || !next || from === next) { settle(); return; }
+  if (!animate || SB_REDUCED) { settle(); sbMountAll(); return; }
+  const h0 = box.offsetHeight; next.hidden = false; sbMountAll(); const h1 = next.offsetHeight;
+  box.classList.add("swapping");
+  const anims = [box.animate([{ height: h0 + "px" }, { height: h1 + "px" }], { duration: 340, easing: "cubic-bezier(.2,.8,.2,1)" }),
+    from.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: "linear", fill: "forwards" }),
+    next.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 280, delay: 60, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" })];
+  let done = false;
+  const finish = () => { if (done) return; done = true; if (box._finish === finish) box._finish = null; anims.forEach(a => a.cancel()); settle(); box.classList.remove("swapping"); };
+  box._finish = finish;
+  Promise.all(anims.map(a => a.finished)).then(finish, () => {});
+}
+function sbChoose(to, from) {
+  sbView = to; try { localStorage.setItem(SB_KEY, to); } catch (e) {}
+  document.querySelectorAll("[data-sbview]").forEach(b => { const on = b.dataset.sbview === to; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
+  const mine = from?.closest(".card")?.querySelector("[data-panes]");
+  document.querySelectorAll("[data-panes]").forEach(box => sbSwap(box, to, box === mine)); // the card you clicked animates; any other switches along
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-sbview]"); if (b && b.dataset.sbview !== sbView) sbChoose(b.dataset.sbview, b); });
+document.addEventListener("keydown", e => {
+  const b = e.target.closest?.("[data-sbview]"); if (!b || !["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+  const to = e.key === "ArrowRight" ? "board" : "card"; e.preventDefault(); if (to !== sbView) sbChoose(to, b);
+  b.parentElement.querySelector(`[data-sbview="${to}"]`)?.focus();
+});
+
 function resultCenter(g, next) {
   const e = espnFor(g), s = sportOf(g.sport), v = venueOf(g), { k, ours, theirs } = scoreParts(g);
   if (e && !espn.summary[e.id]) requestSummary(e); // team colors for this game: one request, once
   const us = e ? { ...e.us, record: "" } : { ...SCU_TEAM(g.sport), id: "scu", record: "" };
   const them = e ? { ...e.them, record: "" } : { id: "opp", name: g.opponent, abbr: oppCode(g), logo: g.logo, record: "" };
-  const col = t => e ? teamColor(e, t).bg : t === us ? "#862633" : "#4b5563";
+  const col = cardColors(g, e, us);
   const [L, R] = v === "home" ? [them, us] : [us, them];
   const sl = L === us ? ours : theirs, sr = R === us ? ours : theirs;
   const d = when(g), link = resultLink(g, e, true);
+  // HOME on the board is ESPN's home team (it names one even at neutral sites); without ESPN, the venue decides
+  const hoops = sbHoops(g.sport), home = e ? (e.home ? us : them) : v === "home" ? us : them, guest = home === us ? them : us;
+  const board = hoops ? sbPane({ key: "f" + g.start, homeName: sbName(home), guestName: sbName(guest), homeColor: col(home), guestColor: col(guest),
+    home: home === us ? ours : theirs, guest: guest === us ? ours : theirs, clock: 0, period: /Women/.test(g.sport) ? 4 : 2, periodLabel: /Women/.test(g.sport) ? "QTR" : "HALF",
+    fouls: null, tol: null, poss: "", horn: true, final: true,
+    msg: k === "W" ? "FINAL · BRONCOS WIN" : k === "L" ? `FINAL · ${(them.abbr || "").toUpperCase()} WIN` : "FINAL · TIE" }) : "";
+  const wm = (t, side) => t.logo ? `<img class="nx-wm ${side}" src="${esc(t.logo)}" alt="" loading="lazy">` : "";
   const nextHtml = next ? `<span class="nx-next"><small>NEXT UP · ${esc(next.sport.toUpperCase())}</small>${oppShort(next)}
       <span class="nx-next-when">${esc(shortDate(when(next)))}${next.allDay ? "" : " · " + esc(fmtTime(next))}</span></span>` : "";
   return `
     <div class="gc-top">${icon(s.id, "run")}<b>${esc(g.sport.toUpperCase())}</b><span class="sp"></span>${venueTag(g)}</div>
-    <div class="nx-field" style="--lc:${col(L)};--rc:${col(R)}">
+    ${hoops ? `<div class="panes" data-panes>` : ""}<div class="nx-field nx-res" style="--lc:${col(L)};--rc:${col(R)}"${hoops ? ` data-pane="card"${sbView === "card" ? "" : " hidden"}` : ""}>
+      ${wm(L, "l")}${wm(R, "r")}
       <div class="nx-match">${teamBlock(L)}
         <div class="nx-plate nx-final"><span class="nx-vs">FINAL</span>
-          <div class="nx-big"><b>${esc(sl)}</b><span>–</span><b>${esc(sr)}</b></div>
+          <div class="nx-big"><b style="--tc:${col(L)}">${esc(sl)}</b><span aria-hidden="true"></span><b style="--tc:${col(R)}">${esc(sr)}</b></div>
           <div class="nx-outcome ${k}">${outcomeText(k)}</div>
           <div class="nx-when"><b>${esc(shortDate(d))}</b><span data-ago="${new Date(estEnd(g)).toISOString()}">${esc(agoText(estEnd(g)))}</span></div>
         </div>
         ${teamBlock(R)}
       </div>
       <svg class="nx-seam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${NX_SEAM}"/></svg>
-    </div>
+    </div>${hoops ? board + "</div>" : ""}
     <div class="nx-strip"><a href="${gameHref(g)}">GAME DETAILS →</a>${link ? `<a href="${esc(link[0])}" target="_blank" rel="noopener">${link[1]} ↗</a>` : ""}${nextHtml}</div>`;
 }
 
@@ -2273,13 +2702,19 @@ function finalCenter(g, next) {
 
 // "Last 5 plays" box. The Scoring only toggle is remembered while the page is open, so it survives the 15s redraws.
 const playFilter = { scoring: false };
+// in a scoring play, the number that just changed sits on the scoring team's colour, so you can see who scored
+function plHit(e, p, t, v) {
+  if (p.tid !== t.id) return esc(v);
+  const c = teamColor(e, t);
+  return `<em class="pl-hit" style="background:${c.bg};color:${c.fg}">${esc(v)}</em>`;
+}
 function playsBox(sm, e, away, home) {
   const list = playFilter.scoring ? sm.scoringPlays : sm.recentPlays;
   const teamOf = id => [e.us, e.them].find(t => t.id === id);
   const rows = list.length ? list.map(p => { const t = teamOf(p.tid);
       return `<li class="${p.scoring ? "sc" : ""}"><span class="pl-when">${esc(p.when)}</span>
         <span class="pl-text">${t ? logo(t, "xs") : ""}${esc(p.text)}</span>
-        ${p.scoring ? `<span class="pl-score">${esc(away.abbr)} ${esc(p.away)}–${esc(p.home)} ${esc(home.abbr)}</span>` : ""}</li>`; }).join("")
+        ${p.scoring ? `<span class="pl-score">${esc(away.abbr)} ${plHit(e, p, away, p.away)}–${plHit(e, p, home, p.home)} ${esc(home.abbr)}</span>` : ""}</li>`; }).join("")
     : `<li class="pl-none">No scoring plays yet.</li>`;
   return `<div class="gc-plays"><div class="pl-head"><b>${playFilter.scoring ? "LAST 5 SCORING PLAYS" : "LAST 5 PLAYS"}</b>
       <button type="button" data-plays-filter aria-pressed="${playFilter.scoring}">Scoring only</button></div><ol>${rows}</ol></div>`;
@@ -2312,10 +2747,14 @@ function liveCenter(e) {
   const wp = sm.wpHome != null ? (() => { const h = Math.round(sm.wpHome * 100), a = 100 - h;
     return `<div class="wp"><div class="wp-l"><span>${esc(away.abbr)} ${a}%</span><span>WIN PROBABILITY</span><span>${h}% ${esc(home.abbr)}</span></div>
       <div class="wp-bar"><i class="${side(away)}" style="width:${a}%"></i><i class="${side(home)}" style="width:${h}%"></i></div></div>`; })() : "";
+  const hoops = sbHoops(e.sport), lc = sbClock(e.detail, e.sport);
+  const board = hoops ? sbPane({ key: "e" + e.id, homeName: sbName(home), guestName: sbName(away), homeColor: teamColor(e, home).bg, guestColor: teamColor(e, away).bg,
+    home: home.score || "", guest: away.score || "", ...lc, fouls: null, tol: null, poss: "", horn: false, final: false, detail: e.detail,
+    msg: (sm.lastPlay || "LIVE ON KSCU 103.3").toUpperCase() }) : "";
   return `
     <div class="gc-top live">${icon(s.id, "run")}<b>${esc(e.sport.toUpperCase())}</b><span class="sp"></span>
       <span class="live-pill"><span class="dot pulse"></span>LIVE${e.demo ? " · DEMO" : ""}</span></div>
-    <div class="gc-body"><div class="gc-l">
+    ${hoops ? `<div class="panes" data-panes>` : ""}<div class="gc-body"${hoops ? ` data-pane="card"${sbView === "card" ? "" : " hidden"}` : ""}><div class="gc-l">
       <div class="gc-match live" data-ev="${esc(e.id)}">${teamBlock(away)}<div class="gc-score"><div><b data-tid="${esc(away.id)}">${esc(away.score || "—")}</b><span>–</span><b data-tid="${esc(home.id)}">${esc(home.score || "—")}</b></div>
         <div class="gc-clock">${esc(e.detail)}</div></div>${teamBlock(home)}</div>
       ${linescore}${wp}
@@ -2327,7 +2766,7 @@ function liveCenter(e) {
       const l5 = form ? `<div class="l5"><h5>LAST 5 · BEFORE TODAY</h5>${form}</div>` : "";
       const right = bars + ldr + l5;
       return right ? `<div class="gc-r">${right}</div>` : "";
-    })()}</div>
+    })()}</div>${hoops ? board + "</div>" : ""}
     <div class="gc-info"><span><b>VENUE</b> ${esc(e.venue)}${e.city ? ", " + esc(e.city) : ""}</span>${e.tv ? `<span class="tv">WATCH · ${esc(e.tv)}</span>` : ""}
       <a href="https://mixlr.com/kscusports" target="_blank" rel="noopener">LISTEN LIVE · KSCU ↗</a>
       <a href="${espnGameUrl(e)}" target="_blank" rel="noopener">${ESPN_SB[e.sport] ? "MATCH CENTER" : "FULL BOX SCORE"} ↗</a></div>`;
@@ -2371,7 +2810,7 @@ function scoringList(sm, e, away, home) {
   const teamOf = id => [e.us, e.them].find(t => t.id === id);
   return `<div class="gc-plays gd-plays"><div class="pl-head"><b>SCORING PLAYS · ${list.length}</b></div><ol>${list.map(p => { const t = teamOf(p.tid);
       return `<li class="sc"><span class="pl-when">${esc(p.when)}</span><span class="pl-text">${t ? logo(t, "xs") : ""}${esc(p.text)}</span>
-        <span class="pl-score">${esc(away.abbr)} ${esc(p.away)}–${esc(p.home)} ${esc(home.abbr)}</span></li>`; }).join("")}</ol></div>`;
+        <span class="pl-score">${esc(away.abbr)} ${plHit(e, p, away, p.away)}–${plHit(e, p, home, p.home)} ${esc(home.abbr)}</span></li>`; }).join("")}</ol></div>`;
 }
 function gamePage(key) {
   const g = games.find(x => gameKey(x) === key);
@@ -2572,11 +3011,34 @@ function shotIntoScore(match, t, d, left, flash) {
 const hexLum = h => { const n = parseInt(h, 16); if (!/^[0-9a-f]{6}$/i.test(h || "")) return null;
   const [r, g, b] = [n >> 16 & 255, n >> 8 & 255, n & 255].map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; });
   return .2126 * r + .7152 * g + .0722 * b; };
+// Team colors only come with ESPN's game details, which load a second or two after the page. Each team's color is
+// remembered in the browser (by ESPN id, and by the name on our schedule), so after the first visit a card is drawn in
+// the right colors straight away instead of starting grey and changing.
+const TC_KEY = "kscu-team-colors";
+const tcCache = (() => { try { return JSON.parse(localStorage.getItem(TC_KEY)) || {}; } catch { return {}; } })();
+const tcSave = (k, v) => { if (!k || !v || tcCache[k] === v) return; tcCache[k] = v; try { localStorage.setItem(TC_KEY, JSON.stringify(tcCache)); } catch {} };
 function teamColor(e, t) {
-  const c = espn.summary[e.id]?.colors?.[t.id] || {};
-  const pick = [c.c, c.alt].find(h => { const L = hexLum(h); return L != null && L < .7; }) || (t.id === e.us.id ? "862633" : "111827");
+  const c = espn.summary[e.id]?.colors?.[t.id];
+  let pick = c && [c.c, c.alt].find(h => { const L = hexLum(h); return L != null && L < .7; });
+  if (pick) tcSave("id:" + t.id, pick); else pick = tcCache["id:" + t.id];
+  pick = pick || (t.id === e.us.id ? "862633" : "111827");
   const L = hexLum(pick), onWhite = 1.05 / (L + .05), onInk = (L + .05) / (hexLum("111827") + .05);
   return { bg: "#" + pick, fg: onWhite >= onInk ? "#fff" : "#111827" }; // whichever text color reads better on this team's color
+}
+// a card's two team colors; before ESPN has matched the game, the opponent's remembered color by schedule name
+function cardColors(g, e, us) {
+  const nameKey = "name:" + (g.opponent || "").toLowerCase();
+  return t => {
+    const key = t === us ? "us:" + g.sport : nameKey;
+    if (e) {
+      const known = espn.summary[e.id]?.colors, bg = teamColor(e, t).bg;
+      if (known) tcSave(key, bg.slice(1));
+      // not loaded yet and never seen: stay on the neutral placeholder rather than flashing ink first
+      else if (!tcCache["id:" + t.id] && !tcCache[key]) return t === us ? "#862633" : "#4b5563";
+      return bg;
+    }
+    return tcCache[key] ? "#" + tcCache[key] : t === us ? "#862633" : "#4b5563";
+  };
 }
 const FX_ICON = {
   // basketball for the shot into the score
@@ -2699,7 +3161,7 @@ function rerenderQuiet() {
   if (!current) return;
   const v = document.getElementById("view"), y = scrollY;
   v.classList.add("noanim");
-  v.innerHTML = renderView(); fitRosters();
+  sbStates.clear(); v.innerHTML = renderView(); sbMountAll(); fitRosters();
 // proto:start (stand-in header; build_page.py drops this)
   markMenu();
 // proto:end
