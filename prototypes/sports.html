@@ -1998,7 +1998,12 @@ function normEvent(ev, sport, teamId = String(ESPN_TEAM_ID)) {
     us, them, home: us.homeAway === "home" };
 }
 const liveEvents = () => Object.values(espn.events).flat().filter(e => e.state === "in");
-const espnFor = g => (espn.events[g.sport] || []).find(e => Math.abs(e.date - when(g)) < 18 * 3600e3);
+const espnFor = g => {
+  const e = (espn.events[g.sport] || []).find(e => Math.abs(e.date - when(g)) < 18 * 3600e3);
+  // ESPN has no logo for many non-Division I opponents (Dominican, Cal Maritime...): use the one SCU's schedule carries
+  if (e && !e.them.logo && g.logo) e.them.logo = g.logo;
+  return e;
+};
 
 async function loadEspn() {
   await Promise.all(Object.entries(ESPN_FEEDS).map(async ([sport, path]) => {
