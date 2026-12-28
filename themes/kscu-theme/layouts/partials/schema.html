@@ -10,12 +10,13 @@
     "url": "{{ (site.GetPage "/").Permalink | safeURL }}",
     {{ with .Site.Params.keywords }}"keywords": {{ . }},{{ end }}
     "publisher" : {
-      "@type": "Person",
-      "name": "{{ .Site.Author.name | safeJS }}"
+      "@id": "{{ (site.GetPage "/").Permalink | safeURL }}#station"
     }
   }
   </script>
+  {{ partial "radio-station-schema.html" . }}
 {{ else if .IsPage }}
+  {{ if eq .RelPermalink "/listen/" }}{{ partial "radio-station-schema.html" . }}{{ end }}
   {{- $iso8601 := "2006-01-02T15:04:05-07:00" -}}
   <script type="application/ld+json">
   [{
