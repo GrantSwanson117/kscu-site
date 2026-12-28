@@ -60,53 +60,26 @@ function toggleButton(show) {
 
 // This is the important part!
 function collapseSection(element) {
-    // get the height of the element's inner content, regardless of its actual size
-    var sectionHeight = element.scrollHeight;
-
-    // temporarily disable all css transitions
-    var elementTransition = element.style.transition;
-    element.style.transition = '';
-
-    // on the next frame (as soon as the previous style change has taken effect),
-    // explicitly set the element's height to its current pixel height, so we 
-    // aren't transitioning out of 'auto'
-    requestAnimationFrame(function () {
-        element.style.height = sectionHeight + 'px';
-        element.style.transition = elementTransition;
-
-        // on the next frame (as soon as the previous style change has taken effect),
-        // have the element transition to height: 0
-        requestAnimationFrame(function () {
-            element.style.height = 0 + 'px';
-        });
-    });
-
-    element.style.height = 0 + 'px';
-
-
-    // mark the section as "currently collapsed"
-    // element.setAttribute('data-collapsed', 'true');
+    // Closing slides at the same 0.3s pace as opening (the CSS transition on #show-details-body). An open panel's
+    // height is "auto", which can't be animated, so pin it to its current pixel height first, make the browser take
+    // that in (reading offsetHeight), and only then slide it to 0.
+    element.style.height = element.getBoundingClientRect().height + 'px';
+    element.offsetHeight;
+    element.style.height = '0px';
+    element.classList.add('is-tucked');
 }
 
 function expandSection(element) {
-    // get the height of the element's inner content, regardless of its actual size
-    var sectionHeight = element.scrollHeight;
-
-    // have the element transition to the height of its inner content
-    element.style.height = sectionHeight + 'px';
-    // element.setAttribute('style', 'min-height: ' + sectionHeight + 'px !important');
-
-    // when the next css transition finishes (which should be the one we just triggered)
-    element.addEventListener('transitionend', function (e) {
-        // remove this event listener so it only gets triggered once
-        element.removeEventListener('transitionend', arguments.callee);
-
-        // remove "height" from the element's inline styles, so it can return to its initial value
-        element.style.height = null;
+    // slide open to the height of the inner content, then hand the height back to "auto" so the panel can still grow
+    // or shrink with its content. If it gets closed again before the slide finishes, leave it closed.
+    // measured from the cards' layout height: while they're tucked up out of view, scrollHeight can read as 0
+    element.style.height = Math.max(0, ...[...element.children].map(c => c.offsetHeight)) + 'px';
+    element.classList.remove('is-tucked');
+    element.addEventListener('transitionend', function done(e) {
+        if (e.target !== element || e.propertyName !== 'height') return;
+        element.removeEventListener('transitionend', done);
+        if (element.style.height !== '0px') element.style.height = null;
     });
-
-    // mark the section as "currently not collapsed"
-    // element.setAttribute('data-collapsed', 'false');
 }
 
 
@@ -134,6 +107,7 @@ function setupPage() {
     if (onHome()) {
         resizeFunction();
         panel.style.height = show_details ? null : "0px";
+        panel.classList.toggle("is-tucked", !show_details);
         setInfoIcons(show_details);
         if (show_tracks) {
             document.getElementById("training").style.display = "none";

@@ -1,9 +1,9 @@
 {{/* The Live now / Up next panel is drawn in its final state, so nothing has to snap shut once the scripts load:
      closed on every page but the homepage, and on the homepage closed too if the visitor closed it last time
      (tutorial.js saves that as show_details = false; the tiny script reads it before the first frame is drawn). */}}
-<div id="show-details-body" class="flex shrink-0 font-medium text-sm z-9 opacity-100"{{ if not .IsHome }} style="height: 0px"{{ end }}>
+<div id="show-details-body" class="flex shrink-0 font-medium text-sm z-9 opacity-100{{ if not .IsHome }} is-tucked{{ end }}"{{ if not .IsHome }} style="height: 0px"{{ end }}>
     {{- if .IsHome }}
-    <script>try { if (localStorage.getItem("show_details") === "false") document.currentScript.parentElement.style.height = "0px"; } catch (e) {}</script>
+    <script>try { if (localStorage.getItem("show_details") === "false") { var p = document.currentScript.parentElement; p.style.height = "0px"; p.classList.add("is-tucked"); } } catch (e) {}</script>
     {{- end }}
     <div id="section-collapsible" class="pt-7 pb-2 max-w-6xl m-auto">
         <div class="flex shrink-0 justify-between items-center overflow-hidden">
@@ -202,6 +202,10 @@
         transition: height 0.3s ease-out !important;
         height: auto;
     }
+    /* Opening and closing work like a drawer: the cards ride along with the panel's moving bottom edge (and fade),
+       instead of the edge slicing through them, so they never look cut off mid-slide. */
+    #section-collapsible { transition: transform 0.3s ease-out, opacity 0.3s ease-out; }
+    #show-details-body.is-tucked #section-collapsible { transform: translateY(-100%); opacity: 0; }
 
     @media (max-width: 1040px) {
         #left-col {
