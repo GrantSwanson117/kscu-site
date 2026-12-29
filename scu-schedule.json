@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T13:58:57.380147+00:00",
+ "updated": "2026-12-29T12:40:13.220580+00:00",
  "games": [
   {
    "id": "11159",
@@ -3487,8 +3487,45 @@
    "start": "2026-12-29T03:00:00+00:00",
    "allDay": false,
    "location": "Santa Clara, Calif., Leavey Center",
-   "result": null,
-   "logo": "https://santaclarabroncos.com/images/logos/dom_logo.png?width=80&height=80&mode=max"
+   "result": "W 101-36",
+   "logo": "https://santaclarabroncos.com/images/logos/dom_logo.png?width=80&height=80&mode=max",
+   "boxscore": "https://santaclarabroncos.com/sports/womens-basketball/stats/2026-27/dominican-university/boxscore/11050",
+   "recap": "https://santaclarabroncos.com/news/2026/12/28/womens-basketball-closes-nonconference-action-with-blowout-win.aspx",
+   "box": {
+    "v": 2,
+    "cols": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "T"
+    ],
+    "teams": [
+     {
+      "name": "Dominican (CA)",
+      "abbr": "DUC",
+      "cells": [
+       "9",
+       "7",
+       "12",
+       "8",
+       "36"
+      ]
+     },
+     {
+      "name": "Santa Clara",
+      "abbr": "SCU",
+      "cells": [
+       "22",
+       "27",
+       "29",
+       "23",
+       "101"
+      ]
+     }
+    ],
+    "stats": []
+   }
   },
   {
    "id": "11104",
