@@ -3,6 +3,11 @@ const DAY_KEYS = ['monday','tuesday','wednesday','thursday','friday','saturday',
 const START_HOUR = 7;
 const END_HOUR = 25;
 
+// Show and DJ names come from the schedule sheet, so they go in as text, never as HTML.
+function escapeHtml(text) {
+    return String(text).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
 function minToPercent(mins) {
     const total = (END_HOUR - START_HOUR) * 60;
     const offset = mins - START_HOUR * 60;
@@ -109,8 +114,8 @@ async function loadSchedule() {
                 const blockHeight = (end - start) * PX_PER_MIN;
                 block.style.height = `${blockHeight-2}px`;
                 block.innerHTML = `
-                    ${show.show_title ? `<span class="schedule-block-title">${show.show_title}</span>` : ''}
-                    ${show.dj_name && blockHeight >= 32 ? `<span class="schedule-block-dj">${show.dj_name}</span>` : ''}
+                    ${show.show_title ? `<span class="schedule-block-title">${escapeHtml(show.show_title)}</span>` : ''}
+                    ${show.dj_name && blockHeight >= 32 ? `<span class="schedule-block-dj">${escapeHtml(show.dj_name)}</span>` : ''}
                     ${blockHeight >= 48 ? `<span class="schedule-block-time">${fmtTime(show.start_time)}–${fmtTime(show.end_time === 0 ? 24 * 60 : show.end_time)}</span>` : ''}
                 `;
                 const fontSize = blockHeight < 48 ? '8px' : blockHeight < 72 ? '9px' : '10px';
