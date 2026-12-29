@@ -40,14 +40,14 @@ jobs:
       - name: Check out the data branch (or start it)
         run: |
           if git fetch --depth 1 origin playlist-data; then
-            git worktree add --detach data FETCH_HEAD
+            git worktree add --detach .playlist-data FETCH_HEAD
           else
             echo "No playlist-data branch yet: starting it."
-            git worktree add --detach data HEAD
-            git -C data rm -rq .
-            git -C data clean -fdxq
-            printf '# This branch only holds data for kscu.org/playlists/ (written by the "Record KSCU playlists" GitHub Action).\n# It is not the website, so tell Netlify never to build it.\n[build]\nignore = "exit 0"\n' > data/netlify.toml
-            cat > data/README.md <<'EOF'
+            git worktree add --detach .playlist-data HEAD
+            git -C .playlist-data rm -rq .
+            git -C .playlist-data clean -fdxq
+            printf '# This branch only holds data for kscu.org/playlists/ (written by the "Record KSCU playlists" GitHub Action).\n# It is not the website, so tell Netlify never to build it.\n[build]\nignore = "exit 0"\n' > .playlist-data/netlify.toml
+            cat > .playlist-data/README.md <<'EOF'
           # playlist-data
 
           Every song played on KSCU, for kscu.org/playlists/. Written every 10 minutes by the "Record KSCU playlists"
@@ -66,10 +66,10 @@ jobs:
           python-version: "3.12"
 
       - name: Record new songs
-        run: python3 prototypes/record_tracks.py data
+        run: python3 prototypes/record_tracks.py .playlist-data
 
       - name: Save a fresh snapshot to the data branch
-        working-directory: data
+        working-directory: .playlist-data
         run: |
           git add -A
           if git rev-parse -q --verify HEAD >/dev/null && git diff --cached --quiet HEAD -- . && git ls-remote --exit-code --heads origin playlist-data >/dev/null; then
