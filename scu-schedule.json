@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T12:40:13.220580+00:00",
+ "updated": "2026-12-30T01:53:48.317566+00:00",
  "games": [
   {
    "id": "11159",
@@ -3701,7 +3701,8 @@
    "start": "2027-01-15T18:15:00+00:00",
    "allDay": false,
    "location": "Riverside, Calif.",
-   "result": null
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/biola_200x200.png?width=80&height=80&mode=max"
   },
   {
    "id": "11345",
@@ -3725,7 +3726,8 @@
    "start": "2027-01-16T16:00:00+00:00",
    "allDay": false,
    "location": "Riverside, Calif.",
-   "result": null
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/LaVerne_logo.png?width=80&height=80&mode=max"
   },
   {
    "id": "11195",
@@ -3752,6 +3754,7 @@
    "allDay": false,
    "location": "Riverside, Calif.",
    "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/usc-primary-200x200.png?width=80&height=80&mode=max",
    "abbr": "USC"
   },
   {
@@ -3862,7 +3865,8 @@
    "start": "2027-01-23T19:00:00+00:00",
    "allDay": false,
    "location": "Seaside, Calif.",
-   "result": null
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/OTTER%20PRIMARY%20-%20FULL%20COLOR%20%281%29.png?width=80&height=80&mode=max"
   },
   {
    "id": "11350",
@@ -3928,6 +3932,7 @@
    "allDay": false,
    "location": "San Jose, Calif.",
    "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/Santa_Barba.png?width=80&height=80&mode=max",
    "abbr": "UCSB"
   },
   {
@@ -3954,7 +3959,8 @@
    "start": "2027-01-24T21:30:00+00:00",
    "allDay": false,
    "location": "San Jose, Calif.",
-   "result": null
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/CLU_ShieldOnly.png?width=80&height=80&mode=max"
   },
   {
    "id": "11129",
@@ -4089,7 +4095,8 @@
    "start": "2027-01-31T20:00:00+00:00",
    "allDay": false,
    "location": "Santa Clara, Calif., Sullivan Aquatic Center",
-   "result": null
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/UC%20Merced%20Bobcats%20Logo.png?width=80&height=80&mode=max"
   },
   {
    "id": "11131",
@@ -4282,6 +4289,7 @@
    "allDay": false,
    "location": "Santa Clara, Calif., Sullivan Aquatic Center",
    "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/CSUN_2023.png?width=80&height=80&mode=max",
    "abbr": "CSUN"
   },
   {
@@ -4309,6 +4317,7 @@
    "allDay": false,
    "location": "Santa Clara, Calif., Sullivan Aquatic Center",
    "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/michigan_logo_200x200.png?width=80&height=80&mode=max",
    "abbr": "MICH"
   },
   {
@@ -4321,7 +4330,8 @@
    "start": "2027-02-14T00:00:00+00:00",
    "allDay": false,
    "location": "Santa Clara, Calif., Sullivan Aquatic Center",
-   "result": null
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/Pomona_Pitzer_2025.png?width=80&height=80&mode=max"
   },
   {
    "id": "11118",
@@ -4361,7 +4371,8 @@
    "start": "2027-02-14T19:45:00+00:00",
    "allDay": false,
    "location": "Santa Clara, Calif., Sullivan Aquatic Center",
-   "result": null
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/McKendree.png?width=80&height=80&mode=max"
   },
   {
    "id": "11135",
@@ -4402,6 +4413,7 @@
    "allDay": false,
    "location": "Santa Clara, Calif., Sullivan Aquatic Center",
    "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/SDSU.png?width=80&height=80&mode=max",
    "abbr": "SDSU"
   },
   {
@@ -4583,6 +4595,7 @@
    "allDay": false,
    "location": "Santa Clara, Calif., Sullivan Aquatic Center",
    "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/UC_DAVIS.png?width=80&height=80&mode=max",
    "abbr": "UCD"
   },
   {
@@ -4666,6 +4679,7 @@
    "allDay": false,
    "location": "Fresno, Calif.",
    "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/fresnostate_200x200.png?width=80&height=80&mode=max",
    "abbr": "FRES"
   },
   {
@@ -4734,6 +4748,7 @@
    "allDay": false,
    "location": "Orange, Calif.",
    "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/Fullerton.png?width=80&height=80&mode=max",
    "abbr": "CSUF"
   },
   {
@@ -4761,6 +4776,7 @@
    "allDay": false,
    "location": "Orange, Calif.",
    "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/Iona_logo.png?width=80&height=80&mode=max",
    "abbr": "IONA"
   },
   {
@@ -4813,7 +4829,8 @@
    "start": "2027-03-06T20:15:00+00:00",
    "allDay": false,
    "location": "Redlands, Calif.",
-   "result": null
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/Redlands2023Logo.png?width=80&height=80&mode=max"
   },
   {
    "id": "11467",
@@ -4868,6 +4885,7 @@
    "allDay": false,
    "location": "Santa Clara, Calif., Sullivan Aquatic Center",
    "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/tiger_2hunnitby2hunnit.png?width=80&height=80&mode=max",
    "abbr": "PAC"
   },
   {
@@ -4965,6 +4983,7 @@
    "allDay": false,
    "location": "Moraga, Calif.",
    "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/St_Mary_CA.png?width=80&height=80&mode=max",
    "abbr": "SMC"
   },
   {
@@ -5047,7 +5066,8 @@
    "start": "2027-03-20T19:00:00+00:00",
    "allDay": false,
    "location": "Santa Clara, Calif., Sullivan Aquatic Center",
-   "result": null
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/Santa_Clara.png?width=80&height=80&mode=max"
   },
   {
    "id": "11475",
@@ -5144,6 +5164,7 @@
    "allDay": false,
    "location": "Santa Clara, Calif., Sullivan Aquatic Center",
    "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/SJS_SpartanHead-MAIN.png?width=80&height=80&mode=max",
    "abbr": "SJSU"
   },
   {
@@ -5212,7 +5233,8 @@
    "start": "2027-04-03T00:00:00+00:00",
    "allDay": false,
    "location": "Azusa, Calif.",
-   "result": null
+   "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/AP%201807-White%20Outline.png?width=80&height=80&mode=max"
   },
   {
    "id": "11481",
@@ -5253,6 +5275,7 @@
    "allDay": false,
    "location": "Los Angeles",
    "result": null,
+   "logo": "https://santaclarabroncos.com/images/logos/LMU_LogoUpdated.png?width=80&height=80&mode=max",
    "abbr": "LMU"
   },
   {
