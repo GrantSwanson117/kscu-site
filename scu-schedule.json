@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T01:53:48.317566+00:00",
+ "updated": "2026-12-30T09:25:33.657255+00:00",
  "games": [
   {
    "id": "11159",
@@ -3537,8 +3537,39 @@
    "start": "2026-12-30T01:00:00+00:00",
    "allDay": false,
    "location": "Santa Clara, Calif., Leavey Center",
-   "result": null,
-   "logo": "https://santaclarabroncos.com/images/logos/dom_logo.png?width=80&height=80&mode=max"
+   "result": "W 139-70",
+   "logo": "https://santaclarabroncos.com/images/logos/dom_logo.png?width=80&height=80&mode=max",
+   "boxscore": "https://santaclarabroncos.com/sports/mens-basketball/stats/2026-27/dominican-university/boxscore/11104",
+   "recap": "https://santaclarabroncos.com/news/2026/12/29/mens-basketball-broncos-shatter-scoring-record-to-close-out-2026.aspx",
+   "box": {
+    "v": 2,
+    "cols": [
+     "1",
+     "2",
+     "T"
+    ],
+    "teams": [
+     {
+      "name": "Dominican (CA)",
+      "abbr": "DUC",
+      "cells": [
+       "31",
+       "39",
+       "70"
+      ]
+     },
+     {
+      "name": "Santa Clara",
+      "abbr": "SCU",
+      "cells": [
+       "63",
+       "76",
+       "139"
+      ]
+     }
+    ],
+    "stats": []
+   }
   },
   {
    "id": "11105",
