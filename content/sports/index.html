@@ -462,8 +462,10 @@ showTableOfContents = false
   #kscu-sports .lr-t { font-family: var(--sans); font-weight: 700; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   /* live box score */
   #kscu-sports .gc-score { text-align: center; }
-  #kscu-sports .gc-score b { font-family: var(--mono); font-size: 42px; line-height: 1; font-variant-numeric: tabular-nums; }
-  #kscu-sports .gc-score span { margin: 0 6px; font-size: 28px; }
+  /* the live and game-page scores use the final card's numerals (Big Shoulders, heavy), with its short ink bar between */
+  #kscu-sports .gc-score > div { display: flex; align-items: center; justify-content: center; }
+  #kscu-sports .gc-score b { font-family: "Big Shoulders Display", "Arial Narrow", sans-serif; font-weight: 900; font-size: 60px; line-height: .9; letter-spacing: .01em; font-variant-numeric: tabular-nums; }
+  #kscu-sports .gc-score > div > span { flex: none; width: 20px; height: 6px; margin: 0 10px; background: var(--ink); font-size: 0; }
   #kscu-sports .gc-clock { font-family: var(--mono); font-weight: 700; font-size: 13px; color: var(--bronco); margin-top: 6px; }
   #kscu-sports .gc-clock.W { color: var(--win); } #kscu-sports .gc-clock.L { color: var(--red); } #kscu-sports .gc-clock.D { color: var(--brown); }
   #kscu-sports .final-pill { font-family: var(--mono); font-size: 12px; font-weight: 700; border: 1px solid var(--ink); padding: 2px 8px; background: var(--paper); }
@@ -528,7 +530,7 @@ showTableOfContents = false
   #kscu-sports .live-strip { border-color: var(--bronco); }
   @media (max-width: 760px) {
     #kscu-sports .tlogo { width: 48px; height: 48px; }
-    #kscu-sports .gc-score b { font-size: 34px; }
+    #kscu-sports .gc-score b { font-size: 48px; }
     #kscu-sports .cd-cell { min-width: 52px; } #kscu-sports .cd-cell b { font-size: 22px; }
     #kscu-sports .ldr { grid-template-columns: 1fr; } #kscu-sports .ldr > div + div { border-left: 0; border-top: 1px dashed rgba(17,24,39,.45); }
   }
@@ -554,7 +556,7 @@ showTableOfContents = false
   #kscu-sports .crumbs a { text-underline-offset: 3px; }
   #kscu-sports .crumbs span { color: var(--muted); }
   #kscu-sports .game-detail .gc-match { padding-top: 20px; }
-  #kscu-sports .game-detail .gc-score b { font-size: 54px; }
+  #kscu-sports .game-detail .gc-score b { font-size: 76px; }
   #kscu-sports .game-detail .ls { margin-top: 2px; }
   #kscu-sports .gd-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-top: 1px solid var(--ink); }
   #kscu-sports .gd-grid > div { padding-top: 10px; min-width: 0; }
@@ -568,7 +570,7 @@ showTableOfContents = false
   @media (max-width: 760px) {
     #kscu-sports .gd-grid { grid-template-columns: 1fr; }
     #kscu-sports .gd-grid > div + div { border-left: 0; border-top: 1px solid var(--ink); }
-    #kscu-sports .game-detail .gc-score b { font-size: 40px; }
+    #kscu-sports .game-detail .gc-score b { font-size: 56px; }
   }
 
   /* ================= scoring animations (team colors come in as --tc background / --tt text) ================= */
@@ -601,11 +603,12 @@ showTableOfContents = false
   #kscu-sports .fx-ico .ball { fill: currentColor; stroke: none; }
   #kscu-sports .fx-ball { position: absolute; z-index: 4; width: 22px; height: 22px; pointer-events: none; will-change: transform; }
   #kscu-sports .fx-ball svg { display: block; width: 100%; height: 100%; }
-  /* "+2" tag: small, centered just above the scoring number so it never covers the score */
-  #kscu-sports .gc-score .fx-plus { position: absolute; z-index: 2; margin: 0; padding: 0 3px; font: normal 700 9px/1.45 var(--mono); background: var(--tc); color: var(--tt); border-radius: 2px;
-    pointer-events: none; white-space: nowrap; animation: ks-fx-plus 1.3s ease-out forwards; }
-  @keyframes ks-fx-plus { 0% { opacity: 0; transform: translate(-50%, -70%) scale(.7); } 15% { opacity: 1; transform: translate(-50%, -100%) scale(1); }
-    75% { opacity: 1; transform: translate(-50%, -100%) translateY(-3px); } 100% { opacity: 0; transform: translate(-50%, -100%) translateY(-6px); } }
+  /* "+2" tag: a little stamp in the team colour, centered above the scoring number so it never covers the score */
+  #kscu-sports .gc-score .fx-plus { position: absolute; z-index: 2; margin: 0; padding: 3px 7px 2px; font: normal 700 15px/1 var(--mono); background: var(--tc); color: var(--tt);
+    border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); pointer-events: none; white-space: nowrap; animation: ks-fx-plus 1.5s ease-out forwards; }
+  @keyframes ks-fx-plus { 0% { opacity: 0; transform: translate(-50%, -80%) scale(.6) rotate(-6deg); } 14% { opacity: 1; transform: translate(-50%, -125%) scale(1.12) rotate(-6deg); }
+    24% { transform: translate(-50%, -125%) scale(1) rotate(-6deg); } 78% { opacity: 1; transform: translate(-50%, -125%) translateY(-4px) rotate(-6deg); }
+    100% { opacity: 0; transform: translate(-50%, -125%) translateY(-10px) rotate(-6deg); } }
   #kscu-sports .fx-ico.goalnet { width: 100px; height: 61px; } #kscu-sports .fx-ico.goalnet .post { stroke-width: 3; } #kscu-sports .fx-ico.goalnet .bar { fill: currentColor; stroke: none; }
   #kscu-sports .fx-ico.goalnet .turf { stroke-width: 1.4; opacity: .5; }
   #kscu-sports .fx-ico.goalnet .mesh { stroke-width: .8; opacity: .8; }
@@ -662,7 +665,7 @@ showTableOfContents = false
   #kscu-sports .nx-last img { width: 18px; height: 18px; object-fit: contain; margin: 0; }
   #kscu-sports .nx-last em { font-style: normal; font-weight: 700; } #kscu-sports .nx-last em.W { color: var(--win); } #kscu-sports .nx-last em.L { color: var(--red); } #kscu-sports .nx-last em.D { color: var(--brown); }
   #kscu-sports .nx-last:hover .nx-score { text-decoration: underline; text-underline-offset: 3px; }
-  #kscu-sports .nx-final { gap: 8px; }
+  #kscu-sports .nx-final { gap: 12px; padding-top: 38px; } /* room under the FINAL stamp, so it never touches the score */
   #kscu-sports .nx-big { display: flex; align-items: center; gap: 14px; font-family: "Big Shoulders Display", "Arial Narrow", sans-serif; font-variant-numeric: tabular-nums; }
   #kscu-sports .nx-big b { font-weight: 900; font-size: 84px; line-height: .86; color: var(--ink); text-shadow: 4px 4px 0 var(--tc, transparent); letter-spacing: .01em; }
   #kscu-sports .nx-big span { width: 26px; height: 8px; background: var(--ink); flex: none; }
@@ -670,8 +673,10 @@ showTableOfContents = false
   #kscu-sports .nx-res::before, #kscu-sports .nx-res::after { z-index: -2; } /* the washes sit under the ghosted logos */
   #kscu-sports .nx-wm { position: absolute; z-index: -1; top: 50%; width: 330px; height: 330px; object-fit: contain; opacity: .085; mix-blend-mode: multiply; pointer-events: none; }
   #kscu-sports .nx-wm.l { left: -70px; transform: translateY(-50%) rotate(-8deg); } #kscu-sports .nx-wm.r { right: -70px; transform: translateY(-50%) rotate(8deg); }
-  #kscu-sports .nx-outcome { font: 700 12px var(--mono); letter-spacing: .08em; }
-  #kscu-sports .nx-outcome.W { color: var(--win); } #kscu-sports .nx-outcome.L { color: var(--red); } #kscu-sports .nx-outcome.D { color: var(--brown); }
+  /* the result, stamped like the FINAL badge: a solid band in the outcome's colour */
+  #kscu-sports .nx-outcome { font: 900 30px/1 "Big Shoulders Display", "Arial Narrow", sans-serif; letter-spacing: .05em; color: #fff; background: var(--muted);
+    padding: 6px 16px 5px; border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); transform: rotate(-2deg); white-space: nowrap; }
+  #kscu-sports .nx-outcome.W { background: var(--win); } #kscu-sports .nx-outcome.L { background: var(--red); } #kscu-sports .nx-outcome.D { background: var(--brown); }
   #kscu-sports .nx-next { margin-left: auto; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 7px; font-weight: 700; }
   #kscu-sports .nx-next small { font-size: 10.5px; letter-spacing: .05em; color: var(--muted); }
   #kscu-sports .nx-next .pre { margin-right: -2px; } #kscu-sports .nx-next .tlogo.xs { margin: 0; }
@@ -1083,7 +1088,8 @@ showTableOfContents = false
   #kscu-sports .vtabs button:focus-visible { outline: 2px solid var(--bronco); outline-offset: 2px; z-index: 2; }
   #kscu-sports .live-card-head:has(.vtabs) { align-items: flex-end; }
   #kscu-sports .panes { display: grid; }
-  #kscu-sports .panes > [data-pane] { grid-area: 1 / 1; min-width: 0; }
+  #kscu-sports .panes > [data-pane] { grid-area: 1 / 1; min-width: 0; align-self: start; } /* not stretched, so each view measures its own height */
+  #kscu-sports .panes.swapping > [data-pane] { will-change: opacity, transform; }
   #kscu-sports .panes > [hidden] { display: none !important; }
   #kscu-sports .panes.swapping { overflow: clip; }
   #kscu-sports .gc.wide > .panes { grid-column: 1 / -1; }
@@ -1401,6 +1407,10 @@ const oppShort = (g, at = "at") => { // at = "" leaves out vs/at (the calendar's
   return `${at ? `<span class="pre">${g.home || g.neutral ? "vs" : at}</span>` : ""}${src ? `<img class="tlogo xs" src="${esc(src)}" alt="" loading="lazy">` : ""}<span class="code" title="${esc(g.opponent)}">${esc(oppCode(g))}</span>`;
 };
 const venueOf = g => /Santa Clara/.test(g.location || "") ? "home" : g.neutral ? "neutral" : "away";
+// Which side SCU sits on, everywhere a game shows two teams (cards, live box, scoreboard): left at home and at
+// neutral sites, right when SCU is the away team. The card and the scoreboard always agree.
+const scuLeft = g => venueOf(g) !== "away";
+const espnScuLeft = e => !!(e.home || e.neutral);
 const VENUE = { home: "HOME", away: "AWAY", neutral: "NEUTRAL" };
 const venueTag = (g, mini = false) => { const v = venueOf(g);
   return `<span class="vb ${v}${mini ? " mini" : ""}" title="${VENUE[v].toLowerCase()} game">${mini ? VENUE[v][0] : VENUE[v]}</span>`; };
@@ -2085,8 +2095,7 @@ function preCenter(g, compact = false) {
   const e = espnFor(g), s = sportOf(g.sport), v = venueOf(g);
   const us = e ? { ...e.us, record: e.us.record || espn.team[g.sport]?.record } : SCU_TEAM(g.sport);
   const them = e ? e.them : (isEvent(g) ? null : { name: g.opponent, abbr: oppCode(g), logo: g.logo });
-  // scoreboard convention: away team on the left, home team on the right; neutral = Broncos first
-  const [left, right, mid] = v === "home" ? [them, us, "@"] : v === "neutral" ? [us, them, "VS"] : [us, them, "@"];
+  const [left, right] = scuLeft(g) ? [us, them] : [them, us], mid = "VS";
   const venueLine = e?.venue ? `${e.venue}${e.city ? ", " + e.city : ""}` : g.location;
   return `
     <div class="gc-top">${icon(s.id, "run")}<b>${esc(g.sport.toUpperCase())}</b><span class="sp"></span>${venueTag(g)}</div>
@@ -2125,7 +2134,7 @@ function nextCenter(g) {
   const us = e ? { ...e.us } : { ...SCU_TEAM(g.sport), id: "scu" };
   const them = e ? { ...e.them } : { id: "opp", name: g.opponent, abbr: oppCode(g), logo: g.logo, record: "" };
   const col = cardColors(g, e, us);
-  const [L, R] = v === "home" ? [them, us] : [us, them];
+  const [L, R] = scuLeft(g) ? [us, them] : [them, us];
 
   // ---- tale of the tape (left team / right team)
   const bar = pct => `<span class="nx-bar"><i style="width:${Math.max(4, Math.round(pct * 100))}%"></i></span>`;
@@ -2512,16 +2521,18 @@ const sbTabs = (inline = false) => `<div class="vtabs${inline ? " inline" : ""}"
 function sbMountAll() {
   document.querySelectorAll(".board[data-sb]").forEach(el => {
     const st = sbStates.get(el.dataset.sb); if (!st || el.closest("[hidden]")) return;
-    el.dataset.kind = ""; SB.mount(el, st);
+    el.dataset.kind = ""; el.dataset.w = el.clientWidth; SB.mount(el, st);
     // a basket since the last redraw: that side's digits glitch and flash, like the board taking the new score
     const prev = sbLast.get(st.key);
     if (prev) { if (prev.home !== st.home) SB.glitch(el.querySelector("svg"), "h"); if (prev.guest !== st.guest) SB.glitch(el.querySelector("svg"), "g"); }
     sbLast.set(st.key, { home: st.home, guest: st.guest });
   });
 }
-new ResizeObserver(() => document.querySelectorAll(".board[data-sb]").forEach(el => { const st = sbStates.get(el.dataset.sb); if (st && !el.closest("[hidden]") && el.dataset.kind) SB.mount(el, st); }))
+new ResizeObserver(() => document.querySelectorAll(".board[data-sb]").forEach(el => { const st = sbStates.get(el.dataset.sb), w = el.clientWidth;
+  if (st && !el.closest("[hidden]") && el.dataset.kind && w !== +el.dataset.w) { el.dataset.w = w; SB.mount(el, st); } }))
   .observe(document.getElementById("ks-view"));
-// Switching: ~340ms in one pass. The card's height eases between the two views while they cross-fade. A click
+// Switching: ~220ms in one pass. The card's height moves to the new view's own height while the two cross-fade
+// (views are top-aligned in one grid cell, so a view's height is its own, never the taller one's). A click
 // mid-switch jumps the running one to its end first, so fast clicks never stack. Reduced motion: instant.
 const SB_REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 function sbSwap(box, to, animate) {
@@ -2532,9 +2543,9 @@ function sbSwap(box, to, animate) {
   if (!animate || SB_REDUCED) { settle(); sbMountAll(); return; }
   const h0 = box.offsetHeight; next.hidden = false; sbMountAll(); const h1 = next.offsetHeight;
   box.classList.add("swapping");
-  const anims = [box.animate([{ height: h0 + "px" }, { height: h1 + "px" }], { duration: 340, easing: "cubic-bezier(.2,.8,.2,1)" }),
-    from.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: "linear", fill: "forwards" }),
-    next.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 280, delay: 60, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" })];
+  const anims = [box.animate([{ height: h0 + "px" }, { height: h1 + "px" }], { duration: 220, easing: "cubic-bezier(.4,0,.2,1)" }),
+    from.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, easing: "linear", fill: "forwards" }),
+    next.animate([{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], { duration: 200, delay: 40, easing: "cubic-bezier(.4,0,.2,1)", fill: "backwards" })];
   let done = false;
   const finish = () => { if (done) return; done = true; if (box._finish === finish) box._finish = null; anims.forEach(a => a.cancel()); settle(); box.classList.remove("swapping"); };
   box._finish = finish;
@@ -2559,11 +2570,11 @@ function resultCenter(g, next) {
   const us = e ? { ...e.us, record: "" } : { ...SCU_TEAM(g.sport), id: "scu", record: "" };
   const them = e ? { ...e.them, record: "" } : { id: "opp", name: g.opponent, abbr: oppCode(g), logo: g.logo, record: "" };
   const col = cardColors(g, e, us);
-  const [L, R] = v === "home" ? [them, us] : [us, them];
+  const [L, R] = scuLeft(g) ? [us, them] : [them, us];
   const sl = L === us ? ours : theirs, sr = R === us ? ours : theirs;
   const d = when(g), link = resultLink(g, e, true);
-  // HOME on the board is ESPN's home team (it names one even at neutral sites); without ESPN, the venue decides
-  const hoops = sbHoops(g.sport), home = e ? (e.home ? us : them) : v === "home" ? us : them, guest = home === us ? them : us;
+  // the board's left (HOME) panel shows the card's left team, so switching views never swaps the sides
+  const hoops = sbHoops(g.sport), home = L, guest = R;
   const board = hoops ? sbPane({ key: "f" + g.start, homeName: sbName(home), guestName: sbName(guest), homeColor: col(home), guestColor: col(guest),
     home: home === us ? ours : theirs, guest: guest === us ? ours : theirs, clock: 0, period: /Women/.test(g.sport) ? 4 : 2, periodLabel: /Women/.test(g.sport) ? "QTR" : "HALF",
     fouls: null, tol: null, poss: "", horn: true, final: true,
@@ -2596,8 +2607,7 @@ function finalCenter(g, next) {
   const e = espnFor(g), s = sportOf(g.sport), { k, ours, theirs } = scoreParts(g);
   const us = e ? { ...e.us, record: e.us.record || espn.team[g.sport]?.record } : SCU_TEAM(g.sport);
   const them = e ? e.them : { name: g.opponent, abbr: oppCode(g), logo: g.logo };
-  // same layout as the next-game box: away team left, home team right
-  const [L, R] = venueOf(g) === "home" ? [[them, theirs], [us, ours]] : [[us, ours], [them, theirs]];
+  const [L, R] = scuLeft(g) ? [[us, ours], [them, theirs]] : [[them, theirs], [us, ours]];
   const link = resultLink(g, e, false);
   return `
     <div class="gc-top">${icon(s.id, "run")}<b>${esc(g.sport.toUpperCase())}</b><span class="sp"></span><span class="final-pill">FINAL</span></div>
@@ -2621,13 +2631,15 @@ function plHit(e, p, t, v) {
   const c = teamColor(e, t);
   return `<em class="pl-hit" style="background:${c.bg};color:${c.fg}">${esc(v)}</em>`;
 }
-function playsBox(sm, e, away, home) {
+// a scoring play's score for one team (ESPN gives it as away / home)
+const playScore = (e, p, t) => t.id === (e.home ? e.us : e.them).id ? p.home : p.away;
+function playsBox(sm, e, left, right) {
   const list = playFilter.scoring ? sm.scoringPlays : sm.recentPlays;
   const teamOf = id => [e.us, e.them].find(t => t.id === id);
   const rows = list.length ? list.map(p => { const t = teamOf(p.tid);
       return `<li class="${p.scoring ? "sc" : ""}"><span class="pl-when">${esc(p.when)}</span>
         <span class="pl-text">${t ? logo(t, "xs") : ""}${esc(p.text)}</span>
-        ${p.scoring ? `<span class="pl-score">${esc(away.abbr)} ${plHit(e, p, away, p.away)}–${plHit(e, p, home, p.home)} ${esc(home.abbr)}</span>` : ""}</li>`; }).join("")
+        ${p.scoring ? `<span class="pl-score">${esc(left.abbr)} ${plHit(e, p, left, playScore(e, p, left))}–${plHit(e, p, right, playScore(e, p, right))} ${esc(right.abbr)}</span>` : ""}</li>`; }).join("")
     : `<li class="pl-none">No scoring plays yet.</li>`;
   return `<div class="gc-plays"><div class="pl-head"><b>${playFilter.scoring ? "LAST 5 SCORING PLAYS" : "LAST 5 PLAYS"}</b>
       <button type="button" data-plays-filter aria-pressed="${playFilter.scoring}">Scoring only</button></div><ol>${rows}</ol></div>`;
@@ -2636,42 +2648,43 @@ function playsBox(sm, e, away, home) {
 // ESPN box score pieces (linescore, team stat bars, leaders), shared by the live box and the game pages
 function espnBox(e, sm) {
   const away = e.home ? e.them : e.us, home = e.home ? e.us : e.them;
+  const [left, right] = espnScuLeft(e) ? [e.us, e.them] : [e.them, e.us];
   const isVB = e.sport.includes("Volleyball"), isWBB = e.sport.startsWith("Women's Basketball"), isBase = /Baseball|Softball/.test(e.sport);
   const pl = i => isBase ? `${i + 1}` : isVB ? `S${i + 1}` : isWBB ? (i < 4 ? `Q${i + 1}` : `OT${i - 3}`) : (i < 2 ? `${i + 1}H` : `OT${i - 1}`);
-  const la = sm.lines?.[away.id] || [], lh = sm.lines?.[home.id] || [], n = Math.max(la.length, lh.length);
+  const la = sm.lines?.[left.id] || [], lh = sm.lines?.[right.id] || [], n = Math.max(la.length, lh.length);
   const side = t => t.id === e.us.id ? "us" : "them";
   const linescore = n ? `<table class="ls"><thead><tr><th></th>${Array.from({ length: n }, (_, i) => `<th>${pl(i)}</th>`).join("")}<th>${isVB ? "SETS" : isBase ? "R" : "T"}</th></tr></thead><tbody>
-      ${[[away, la], [home, lh]].map(([t, l]) => `<tr class="${side(t)}" data-tid="${esc(t.id)}"><td>${logo(t, "xs")}${esc(t.abbr)}</td>${Array.from({ length: n }, (_, i) => `<td>${esc(l[i] ?? "")}</td>`).join("")}<td class="tot">${esc(t.score || "—")}</td></tr>`).join("")}
+      ${[[left, la], [right, lh]].map(([t, l]) => `<tr class="${side(t)}" data-tid="${esc(t.id)}"><td>${logo(t, "xs")}${esc(t.abbr)}</td>${Array.from({ length: n }, (_, i) => `<td>${esc(l[i] ?? "")}</td>`).join("")}<td class="tot">${esc(t.score || "—")}</td></tr>`).join("")}
     </tbody></table>` : "";
   const want = isVB ? null : ["Field Goal %", "Three Point %", "Rebounds", "Assists", "Turnovers"];
-  const sa = sm.stats?.[away.id] || {}, sh = sm.stats?.[home.id] || {};
+  const sa = sm.stats?.[left.id] || {}, sh = sm.stats?.[right.id] || {};
   const keys = (want || Object.keys(sa).filter(k => !isNaN(parseFloat(sa[k])) && !String(sa[k]).includes("-")).slice(0, 5)).filter(k => k in sa && k in sh);
   const bars = keys.length ? `<div class="sbars">${keys.map(k => { const a = parseFloat(sa[k]) || 0, h = parseFloat(sh[k]) || 0, t = a + h || 1;
-      return `<div class="sb"><div class="sb-l">${esc(k.toUpperCase())}</div><span>${esc(sa[k])}</span><div class="sb-bar"><i class="${side(away)}" style="width:${a / t * 100}%"></i><i class="${side(home)}" style="width:${h / t * 100}%"></i></div><span>${esc(sh[k])}</span></div>`;
+      return `<div class="sb"><div class="sb-l">${esc(k.toUpperCase())}</div><span>${esc(sa[k])}</span><div class="sb-bar"><i class="${side(left)}" style="width:${a / t * 100}%"></i><i class="${side(right)}" style="width:${h / t * 100}%"></i></div><span>${esc(sh[k])}</span></div>`;
     }).join("")}</div>` : "";
   const ldr = (sm.leaders || []).length ? `<div class="ldr">${[e.us, e.them].map(t => { const L = sm.leaders.find(x => x.id === t.id);
       return `<div><h5>${logo(t, "xs")}${esc(t.abbr)} LEADERS</h5>${(L?.cats || []).map(c => `<p><span>${esc(c.cat)}</span><b>${esc(c.name || "—")}</b><em>${esc(c.val || "")}</em></p>`).join("")}</div>`; }).join("")}</div>` : "";
-  return { away, home, side, linescore, bars, ldr };
+  return { away, home, left, right, side, linescore, bars, ldr };
 }
 
 function liveCenter(e) {
   const sm = espn.summary[e.id] || {}, s = sportOf(e.sport);
-  const { away, home, side, linescore, bars, ldr } = espnBox(e, sm);
-  const wp = sm.wpHome != null ? (() => { const h = Math.round(sm.wpHome * 100), a = 100 - h;
-    return `<div class="wp"><div class="wp-l"><span>${esc(away.abbr)} ${a}%</span><span>WIN PROBABILITY</span><span>${h}% ${esc(home.abbr)}</span></div>
-      <div class="wp-bar"><i class="${side(away)}" style="width:${a}%"></i><i class="${side(home)}" style="width:${h}%"></i></div></div>`; })() : "";
+  const { home, left, right, side, linescore, bars, ldr } = espnBox(e, sm);
+  const wp = sm.wpHome != null ? (() => { const h = Math.round(sm.wpHome * 100), a = left === home ? h : 100 - h, b = 100 - a;
+    return `<div class="wp"><div class="wp-l"><span>${esc(left.abbr)} ${a}%</span><span>WIN PROBABILITY</span><span>${b}% ${esc(right.abbr)}</span></div>
+      <div class="wp-bar"><i class="${side(left)}" style="width:${a}%"></i><i class="${side(right)}" style="width:${b}%"></i></div></div>`; })() : "";
   const hoops = sbHoops(e.sport), lc = sbClock(e.detail, e.sport);
-  const board = hoops ? sbPane({ key: "e" + e.id, homeName: sbName(home), guestName: sbName(away), homeColor: teamColor(e, home).bg, guestColor: teamColor(e, away).bg,
-    home: home.score || "", guest: away.score || "", ...lc, fouls: null, tol: null, poss: "", horn: false, final: false, detail: e.detail,
+  const board = hoops ? sbPane({ key: "e" + e.id, homeName: sbName(left), guestName: sbName(right), homeColor: teamColor(e, left).bg, guestColor: teamColor(e, right).bg,
+    home: left.score || "", guest: right.score || "", ...lc, fouls: null, tol: null, poss: "", horn: false, final: false, detail: e.detail,
     msg: (sm.lastPlay || "LIVE ON KSCU 103.3").toUpperCase() }) : "";
   return `
     <div class="gc-top live">${icon(s.id, "run")}<b>${esc(e.sport.toUpperCase())}</b><span class="sp"></span>
       <span class="live-pill"><span class="dot pulse"></span>LIVE${e.demo ? " · DEMO" : ""}</span></div>
     ${hoops ? `<div class="panes" data-panes>` : ""}<div class="gc-body"${hoops ? ` data-pane="card"${sbView === "card" ? "" : " hidden"}` : ""}><div class="gc-l">
-      <div class="gc-match live" data-ev="${esc(e.id)}">${teamBlock(away)}<div class="gc-score"><div><b data-tid="${esc(away.id)}">${esc(away.score || "—")}</b><span>–</span><b data-tid="${esc(home.id)}">${esc(home.score || "—")}</b></div>
-        <div class="gc-clock">${esc(e.detail)}</div></div>${teamBlock(home)}</div>
+      <div class="gc-match live" data-ev="${esc(e.id)}">${teamBlock(left)}<div class="gc-score"><div><b data-tid="${esc(left.id)}">${esc(left.score || "—")}</b><span>–</span><b data-tid="${esc(right.id)}">${esc(right.score || "—")}</b></div>
+        <div class="gc-clock">${esc(e.detail)}</div></div>${teamBlock(right)}</div>
       ${linescore}${wp}
-      ${sm.recentPlays?.length ? playsBox(sm, e, away, home)
+      ${sm.recentPlays?.length ? playsBox(sm, e, left, right)
         : sm.lastPlay ? `<div class="gc-play"><b>LAST PLAY</b>${esc(sm.lastPlay)}</div>` : ""}
     </div>${(() => {
       const form = [e.us, e.them].filter(t => sm.last5?.[t.id]?.length).map(t => `<div class="l5-row">${logo(t, "xs")}<b>${esc(t.abbr)}</b>
@@ -2717,13 +2730,13 @@ function scuBox(g, us, them) {
     }).join("")}</div>` : "";
   return { linescore, bars };
 }
-function scoringList(sm, e, away, home) {
+function scoringList(sm, e, left, right) {
   const list = sm.allScoring || [];
   if (!list.length) return "";
   const teamOf = id => [e.us, e.them].find(t => t.id === id);
   return `<div class="gc-plays gd-plays"><div class="pl-head"><b>SCORING PLAYS · ${list.length}</b></div><ol>${list.map(p => { const t = teamOf(p.tid);
       return `<li class="sc"><span class="pl-when">${esc(p.when)}</span><span class="pl-text">${t ? logo(t, "xs") : ""}${esc(p.text)}</span>
-        <span class="pl-score">${esc(away.abbr)} ${plHit(e, p, away, p.away)}–${plHit(e, p, home, p.home)} ${esc(home.abbr)}</span></li>`; }).join("")}</ol></div>`;
+        <span class="pl-score">${esc(left.abbr)} ${plHit(e, p, left, playScore(e, p, left))}–${plHit(e, p, right, playScore(e, p, right))} ${esc(right.abbr)}</span></li>`; }).join("")}</ol></div>`;
 }
 function gamePage(key) {
   const g = games.find(x => gameKey(x) === key);
@@ -2736,10 +2749,10 @@ function gamePage(key) {
   const { ours, theirs } = scoreParts(g);
   const us = done ? done.us : { ...SCU_TEAM(g.sport), record: "" };
   const them = done ? done.them : { name: g.opponent, logo: g.logo };
-  const [L, R] = venueOf(g) === "home" ? [[them, theirs], [us, ours]] : [[us, ours], [them, theirs]];
+  const [L, R] = scuLeft(g) ? [[us, ours], [them, theirs]] : [[them, theirs], [us, ours]];
   const eb = done ? espnBox(done, sm) : null, sb = scuBox(g, us, them);
   const linescore = eb?.linescore || sb.linescore, bars = eb?.bars || sb.bars, ldr = eb?.ldr || "";
-  const plays = done ? scoringList(sm, done, eb.away, eb.home) : "";
+  const plays = done ? scoringList(sm, done, eb.left, eb.right) : "";
   const side = bars || ldr ? `<div class="gd-grid">${bars ? `<div><h5 class="gd-h">TEAM STATS</h5>${bars}</div>` : ""}${ldr ? `<div><h5 class="gd-h">LEADERS</h5>${ldr}</div>` : ""}</div>` : "";
   const venueLine = done?.venue ? `${done.venue}${done.city ? ", " + done.city : ""}` : g.location;
   const links = [done && [espnGameUrl(done), ESPN_SB[g.sport] ? "ESPN MATCH CENTER" : "ESPN BOX SCORE"],
@@ -2999,6 +3012,18 @@ function runScoreFx(fx) {
     });
   });
 }
+// ?demo=live&fx=1 also fakes a basket every few seconds (+2, +3, +1, either side) to preview the scoring animation
+if (espn.demo && /[?&]fx=1\b/.test(location.search)) {
+  const seq = [["us", 2], ["them", 3], ["us", 3], ["them", 1], ["us", 1], ["them", 2]]; let i = 0;
+  setInterval(() => {
+    const e = liveEvents().find(x => x.demo); if (!e) return;
+    const [who, d] = seq[i++ % seq.length], t = e[who];
+    t.score = String((parseInt(t.score, 10) || 0) + d);
+    document.querySelectorAll(`.gc-match.live[data-ev="${CSS.escape(e.id)}"] .gc-score b[data-tid="${CSS.escape(t.id)}"]`).forEach(b => b.textContent = t.score);
+    runScoreFx([{ e, t, d, kind: "bb", what: "score" }]);
+  }, 3500);
+}
+
 
 
 // ---------- goal net, side-on, built from a mesh so it can deform like the real thing ----------
