@@ -147,19 +147,35 @@ function placeTime(elem, show, onAir) {
     elem.append(row);
 }
 
+// The drawings wobble with SVG filters. Safari draws those filters at low resolution when the
+// SVG sits in an <img>, so the drawing goes in an <object>, which Safari draws sharp. The <img>
+// moves inside the <object> and only shows if the drawing can't load.
 function placeImage(elem, cover) {
     const autoplay = cover === NAP;
+    let frame = elem.parentElement;
+    if (frame.tagName !== "OBJECT") {
+        const obj = document.createElement("object");
+        obj.type = "image/svg+xml";
+        obj.setAttribute("role", "img");
+        obj.style.display = "block";
+        obj.style.pointerEvents = "none";
+        elem.replaceWith(obj);
+        obj.append(elem);
+        frame = obj;
+    }
+    frame.setAttribute("aria-label", cover.alt);
+    frame.style.padding = autoplay ? "6%" : "10%";
+    frame.style.width = frame.style.height = "100%";   // fill the square
+    if (frame.getAttribute("data") !== cover.src) frame.data = cover.src;   // same drawing: leave it running
+
     elem.src = cover.src;
     elem.alt = cover.alt;
-
     elem.style.objectFit = "contain";
-    elem.style.padding = autoplay ? "6%" : "10%";
-    elem.style.width = elem.style.height = "100%";   // fill the square
-
+    elem.style.width = elem.style.height = "100%";
     elem.onerror = function() {
         console.error("Could not load the cover drawing", cover.src);
-        elem.style.backgroundColor = "#222"; 
-        elem.onerror = null; 
+        elem.style.backgroundColor = "#222";
+        elem.onerror = null;
     };
 }
 

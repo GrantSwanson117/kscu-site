@@ -402,6 +402,33 @@ lastmod = 2022-08-18
     }
   })();
 </script>
+<script>
+  /* "Previously spun" sits on the right of the drawing, above the DJ at her desk, whose frame starts 53% of the way
+     down the drawing. The drawing shrinks with the window but the list doesn't, so on narrower windows drop songs
+     from the bottom until the list ends above that frame (at least 3 stay). "Earlier songs" still opens the rest. */
+  (function () {
+    var FRAME_TOP = 0.533, GAP = 12, MIN_ROWS = 3;
+    var gif = document.getElementById("kscu-gif"), box = document.getElementById("top-recent-and-next-2");
+    if (!gif || !box) return;
+    var rows = [];
+    for (var i = 1; i <= 6; i++) {
+      var img = document.getElementById("playing-image-" + i);
+      if (img) rows.push(img.closest(".flex-row"));
+    }
+    function fit() {
+      rows.forEach(function (r) { r.style.display = ""; });
+      if (box.classList.contains("lower-class") || box.offsetParent === null || !gif.offsetHeight) return;   // below the drawing, or hidden
+      var limit = gif.getBoundingClientRect().top + gif.offsetHeight * FRAME_TOP - GAP;
+      for (var n = rows.length - 1; n >= MIN_ROWS && box.getBoundingClientRect().bottom > limit; n--) rows[n].style.display = "none";
+    }
+    var queued = false;
+    function later() { if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; fit(); }); } }
+    window.addEventListener("resize", later);
+    gif.addEventListener("load", later);
+    if (window.ResizeObserver) { var ro = new ResizeObserver(later); ro.observe(gif); ro.observe(box); }
+    later();
+  })();
+</script>
 
 <style>
   /* For mobile */

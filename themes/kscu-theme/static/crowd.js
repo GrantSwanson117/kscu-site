@@ -2,7 +2,8 @@
 // safariSelector = '_::-webkit-:-webkit-full-screen:host:not(:root:root), .selector { property:value; }'
 // firefoxSelector = "display"
 
-if (navigator.userAgent.match(/chrome|chromium|crios/i)) {
+// Runs in every browser. It used to be Chrome-only (since 2022), which left Safari and Firefox without the crowd.
+if (document.getElementById('canvas')) {
     const canvasEl = document.getElementById('canvas')
     canvasEl.style.display = 'block'
 
