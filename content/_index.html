@@ -127,6 +127,24 @@ lastmod = 2022-08-18
                                   align-items: center;">PREVIOUSLY SPUN</p>
             </div>
             <div class="flex">
+              <!-- Earlier songs sits in the header so the list keeps the original homepage's height beside the drawing -->
+              <a id="more-tracks" href="/playlists/" class="flex shrink border border-b-0 border-r-0 text-neutral-900" style="text-decoration: none;">
+                <p class="mx-2 my-1" style="
+                                                          font-style: normal;
+                                                          font-weight: 700;
+                                                          font-size: 15px;
+                                                          line-height: 21px;
+                                                          display: flex;
+                                                          align-items: center;">EARLIER SONGS&nbsp;<span aria-hidden="true">→</span></p>
+              </a>
+              <style>
+                #more-tracks:hover, #more-tracks-below:hover {
+                  filter: invert(40%);
+                }
+                /* Beside the drawing the link sits in the header; once the list moves under the drawing it goes back below the list */
+                #top-recent-and-next-2.lower-class #more-tracks { display: none; }
+                #top-recent-and-next-2:not(.lower-class) #more-tracks-row { display: none !important; }
+              </style>
               <div class="flex shrink border border-b-0">
                 <button id="close-tracks">
                   <p class="mx-2 my-1" style="
@@ -243,8 +261,8 @@ lastmod = 2022-08-18
               </div>
             </div>
           </div>
-          <div class="flex" style="justify-content: flex-end;">
-            <a id="more-tracks" href="/playlists/" class="flex shrink border border-t-0 text-neutral-900" style="text-decoration: none;">
+          <div id="more-tracks-row" class="flex" style="justify-content: flex-end;">
+            <a id="more-tracks-below" href="/playlists/" class="flex shrink border border-t-0 text-neutral-900" style="text-decoration: none;">
               <p class="mx-2 my-1" style="
                                                         font-style: normal;
                                                         font-weight: 700;
@@ -253,11 +271,6 @@ lastmod = 2022-08-18
                                                         display: flex;
                                                         align-items: center;">EARLIER SONGS&nbsp;<span aria-hidden="true">→</span></p>
             </a>
-            <style>
-              #more-tracks:hover {
-                filter: invert(40%);
-              }
-            </style>
           </div>
         </div>
         <!-- <div id="up-next-div" class="border mr-3 text-neutral-900 mt-6">
@@ -400,33 +413,6 @@ lastmod = 2022-08-18
       training.classList.add("lower-class");
       spun.classList.add("lower-class");
     }
-  })();
-</script>
-<script>
-  /* "Previously spun" sits on the right of the drawing, above the DJ at her desk, whose frame starts 53% of the way
-     down the drawing. The drawing shrinks with the window but the list doesn't, so on narrower windows drop songs
-     from the bottom until the list ends above that frame (at least 3 stay). "Earlier songs" still opens the rest. */
-  (function () {
-    var FRAME_TOP = 0.533, GAP = 12, MIN_ROWS = 3;
-    var gif = document.getElementById("kscu-gif"), box = document.getElementById("top-recent-and-next-2");
-    if (!gif || !box) return;
-    var rows = [];
-    for (var i = 1; i <= 6; i++) {
-      var img = document.getElementById("playing-image-" + i);
-      if (img) rows.push(img.closest(".flex-row"));
-    }
-    function fit() {
-      rows.forEach(function (r) { r.style.display = ""; });
-      if (box.classList.contains("lower-class") || box.offsetParent === null || !gif.offsetHeight) return;   // below the drawing, or hidden
-      var limit = gif.getBoundingClientRect().top + gif.offsetHeight * FRAME_TOP - GAP;
-      for (var n = rows.length - 1; n >= MIN_ROWS && box.getBoundingClientRect().bottom > limit; n--) rows[n].style.display = "none";
-    }
-    var queued = false;
-    function later() { if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; fit(); }); } }
-    window.addEventListener("resize", later);
-    gif.addEventListener("load", later);
-    if (window.ResizeObserver) { var ro = new ResizeObserver(later); ro.observe(gif); ro.observe(box); }
-    later();
   })();
 </script>
 
