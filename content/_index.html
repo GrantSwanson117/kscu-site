@@ -127,6 +127,24 @@ lastmod = 2022-08-18
                                   align-items: center;">PREVIOUSLY SPUN</p>
             </div>
             <div class="flex">
+              <!-- Earlier songs sits in the header so the list keeps the original homepage's height beside the drawing -->
+              <a id="more-tracks" href="/playlists/" class="flex shrink border border-b-0 border-r-0 text-neutral-900" style="text-decoration: none;">
+                <p class="mx-2 my-1" style="
+                                                          font-style: normal;
+                                                          font-weight: 700;
+                                                          font-size: 15px;
+                                                          line-height: 21px;
+                                                          display: flex;
+                                                          align-items: center;">EARLIER SONGS&nbsp;<span aria-hidden="true">→</span></p>
+              </a>
+              <style>
+                #more-tracks:hover, #more-tracks-below:hover {
+                  filter: invert(40%);
+                }
+                /* Beside the drawing the link sits in the header; once the list moves under the drawing it goes back below the list */
+                #top-recent-and-next-2.lower-class #more-tracks { display: none; }
+                #top-recent-and-next-2:not(.lower-class) #more-tracks-row { display: none !important; }
+              </style>
               <div class="flex shrink border border-b-0">
                 <button id="close-tracks">
                   <p class="mx-2 my-1" style="
@@ -243,8 +261,8 @@ lastmod = 2022-08-18
               </div>
             </div>
           </div>
-          <div class="flex" style="justify-content: flex-end;">
-            <a id="more-tracks" href="/playlists/" class="flex shrink border border-t-0 text-neutral-900" style="text-decoration: none;">
+          <div id="more-tracks-row" class="flex" style="justify-content: flex-end;">
+            <a id="more-tracks-below" href="/playlists/" class="flex shrink border border-t-0 text-neutral-900" style="text-decoration: none;">
               <p class="mx-2 my-1" style="
                                                         font-style: normal;
                                                         font-weight: 700;
@@ -253,11 +271,6 @@ lastmod = 2022-08-18
                                                         display: flex;
                                                         align-items: center;">EARLIER SONGS&nbsp;<span aria-hidden="true">→</span></p>
             </a>
-            <style>
-              #more-tracks:hover {
-                filter: invert(40%);
-              }
-            </style>
           </div>
         </div>
         <!-- <div id="up-next-div" class="border mr-3 text-neutral-900 mt-6">
