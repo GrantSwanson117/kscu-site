@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-15T08:30:52.967706+00:00",
+ "updated": "2027-01-01T21:39:08.555395+00:00",
  "teams": {
   "mens-basketball": {
    "season": "2026-27",
@@ -264,9 +264,19 @@
      "pos": "Guard",
      "year": "5th",
      "ht": "5'10\"",
-     "hometown": "Tasman, New Zealand",
+     "hometown": "Nelson, New Zealand",
      "photo": "https://santaclarabroncos.com/images/2026/9/16/Maia-Jones-AJT_2797.JPG?width=320",
      "url": "https://santaclarabroncos.com/sports/womens-basketball/roster/maia-jones/9830"
+    },
+    {
+     "num": "10",
+     "name": "Ava Jones",
+     "pos": "Guard",
+     "year": "Fr.",
+     "ht": "6'1\"",
+     "hometown": "Nelson, New Zealand",
+     "photo": "https://santaclarabroncos.com/images/2026/12/10/10-Ava-Jones-AJT_9284.JPG?width=320",
+     "url": "https://santaclarabroncos.com/sports/womens-basketball/roster/ava-jones/10104"
     },
     {
      "num": "11",
@@ -1395,7 +1405,7 @@
     {
      "name": "Cecily Rasmussen",
      "title": "Student Manager",
-     "photo": "https://santaclarabroncos.com/images/logos/Santa_vxcq2.png?width=320"
+     "photo": "https://santaclarabroncos.com/images/logos/Santa_Clara.png?width=320"
     }
    ]
   },
@@ -1926,438 +1936,468 @@
    ]
   },
   "baseball": {
-   "season": "2026",
+   "season": "2027",
    "url": "https://santaclarabroncos.com/sports/baseball/roster",
    "players": [
     {
      "num": "1",
      "name": "Payton Lambert",
      "pos": "Outfield",
-     "year": "Jr.",
+     "year": "Sr.",
      "ht": "6'0\"",
      "hometown": "Pendleton, Ore.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/16/Lambert_Payton.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/baseball/roster/payton-lambert/9534"
+     "photo": "https://santaclarabroncos.com/images/2026/12/10/1-Payton-Lambert-AJT_7462.jpg?width=320",
+     "url": "https://santaclarabroncos.com/sports/baseball/roster/payton-lambert/10073"
     },
     {
      "num": "2",
      "name": "Russ Filter",
-     "pos": "Catcher",
-     "year": "R-So.",
+     "pos": "Infield/Catcher",
+     "year": "R-Jr.",
      "ht": "5'11\"",
      "hometown": "Santa Clara, Calif.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/16/Filter_Russ.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/baseball/roster/russ-filter/9525"
+     "photo": "https://santaclarabroncos.com/images/2026/12/10/2-Russ-Filter-AJT_7450.jpg?width=320",
+     "url": "https://santaclarabroncos.com/sports/baseball/roster/russ-filter/10068"
     },
     {
      "num": "3",
-     "name": "Ben Cleary",
+     "name": "Jacob Freer",
      "pos": "Infield",
      "year": "Jr.",
-     "ht": "6'0\"",
-     "hometown": "Half Moon Bay, Calif.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/16/Cleary_Ben.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/baseball/roster/ben-cleary/9520"
+     "ht": "5'11\"",
+     "hometown": "Bellevue, Wash.",
+     "photo": "https://santaclarabroncos.com/images/2026/12/10/3-Jacob-Freer-AJT_7502.jpg?width=320",
+     "url": "https://santaclarabroncos.com/sports/baseball/roster/jacob-freer/10086"
     },
     {
      "num": "4",
      "name": "James Bose",
      "pos": "Infield",
-     "year": "Sr.",
+     "year": "R-Sr.",
      "ht": "6'0\"",
      "hometown": "San Jose, Calif.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/16/Bose_James.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/baseball/roster/james-bose/9548"
+     "photo": "https://santaclarabroncos.com/images/2026/12/10/4-James-Bose-AJT_7454.jpg?width=320",
+     "url": "https://santaclarabroncos.com/sports/baseball/roster/james-bose/10059"
     },
     {
      "num": "5",
-     "name": "Henry Stewart",
-     "pos": "Left-Handed Pitcher",
-     "year": "Sr.",
-     "ht": "6'1\"",
-     "hometown": "Lakewood, Colo.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/16/Stewart_Henry.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/baseball/roster/henry-stewart/9545"
+     "name": "Cameron Davidson",
+     "pos": "Infield",
+     "year": "Fr.",
+     "ht": "6'2\"",
+     "hometown": "Surprise, Ariz.",
+     "photo": "https://santaclarabroncos.com/images/2026/12/10/5-Cameron-Davidson-AJT_7525.jpg?width=320",
+     "url": "https://santaclarabroncos.com/sports/baseball/roster/cameron-davidson/10087"
     },
     {
      "num": "7",
-     "name": "Thomas Ferroggiaro",
-     "pos": "Infield",
-     "year": "Sr.",
-     "ht": "5'10\"",
-     "hometown": "Wilsonville, Ore.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/16/Ferroggiaro_Thomas.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/baseball/roster/thomas-ferroggiaro/9524"
+     "name": "Jack Moseley",
+     "pos": "Right-Handed Pitcher",
+     "year": "Fr.",
+     "ht": "6'1\"",
+     "hometown": "Tiburon, Calif.",
+     "photo": "https://santaclarabroncos.com/images/2026/12/10/7-Jack-Moseley-AJT_7482.jpg?width=320",
+     "url": "https://santaclarabroncos.com/sports/baseball/roster/jack-moseley/10088"
     },
     {
      "num": "8",
-     "name": "Matthew Tiendas",
-     "pos": "Outfield",
+     "name": "Nico Pollioni",
+     "pos": "Catcher/Utility",
      "year": "Fr.",
-     "ht": "5'10\"",
-     "hometown": "Santa Clara, Calif.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/16/Tiendas_Matthew.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/baseball/roster/matthew-tiendas/9682"
+     "ht": "6'1\"",
+     "hometown": "Woodside, Calif.",
+     "photo": "https://santaclarabroncos.com/images/2026/12/10/8-Nico-Pollioni-AJT_7504.jpg?width=320",
+     "url": "https://santaclarabroncos.com/sports/baseball/roster/nico-pollioni/10089"
     },
     {
      "num": "10",
      "name": "Hunter Fujimoto",
      "pos": "Outfield",
-     "year": "Fr.",
+     "year": "So.",
      "ht": "5'10\"",
      "hometown": "San Jose, Calif.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/16/Fujimoto_Hunter.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/baseball/roster/hunter-fujimoto/9683"
+     "photo": "https://santaclarabroncos.com/images/2026/12/10/10-Hunter-Fujimoto-AJT_7474.jpg?width=320",
+     "url": "https://santaclarabroncos.com/sports/baseball/roster/hunter-fujimoto/10069"
     },
     {
      "num": "11",
      "name": "Max Reimers",
      "pos": "Right-Handed Pitcher",
-     "year": "Fr.",
+     "year": "So.",
      "ht": "5'11\"",
      "hometown": "Aliso Viejo, Calif.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/16/Reimers_Max.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/baseball/roster/max-reimers/9684"
+     "photo": "https://santaclarabroncos.com/images/2026/12/10/11-Max-Reimers-AJT_7472.jpg?width=320",
+     "url": "https://santaclarabroncos.com/sports/baseball/roster/max-reimers/10078"
     },
     {
      "num": "12",
      "name": "Tate Medicoff",
      "pos": "Infield/Outfield",
-     "year": "So.",
+     "year": "Jr.",
      "ht": "6'3\"",
      "hometown": "San Francisco",
-     "photo": "https://santaclarabroncos.com/images/2026/1/16/Medicoff_Tate.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/baseball/roster/tate-medicoff/9539"
+     "photo": "https://santaclarabroncos.com/images/2026/12/10/12-Tate-Medicoff-AJT_7444.jpg?width=320",
+     "url": "https://santaclarabroncos.com/sports/baseball/roster/tate-medicoff/10075"
     },
     {
      "num": "13",
      "name": "Jackson Cook",
      "pos": "Right-Handed Pitcher",
-     "year": "Fr.",
+     "year": "So.",
      "ht": "6'3\"",
      "hometown": "Lincoln, Calif.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/16/Cook_Jackson.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/baseball/roster/jackson-cook/9685"
+     "photo": "https://santaclarabroncos.com/images/2026/12/10/13-Jackson-Cook-AJT_7494.jpg?width=320",
+     "url": "https://santaclarabroncos.com/sports/baseball/roster/jackson-cook/10064"
     },
     {
      "num": "14",
      "name": "Max Ross",
      "pos": "Outfield",
-     "year": "R-Jr.",
+     "year": "R-Sr.",
      "ht": "6'2\"",
      "hometown": "Woodside, Calif.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/16/Ross_Max.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/baseball/roster/max-ross/9543"
+     "photo": "https://santaclarabroncos.com/images/2026/12/10/14-Max-Ross-AJT_7446.jpg?width=320",
+     "url": "https://santaclarabroncos.com/sports/baseball/roster/max-ross/10079"
     },
     {
      "num": "15",
      "name": "Koen Carston",
      "pos": "Catcher",
-     "year": "Jr.",
+     "year": "Sr.",
      "ht": "5'9\"",
      "hometown": "Davis, Calif.",
      "photo": "https://santaclarabroncos.com/images/2026/1/16/Carston_Koen.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/baseball/roster/koen-carston/9519"
+     "url": "https://santaclarabroncos.com/sports/baseball/roster/koen-carston/10061"
     },
     {
      "num": "16",
      "name": "Tate Gargasz",
      "pos": "Right-Handed Pitcher",
-     "year": "R-Fr.",
+     "year": "R-So.",
      "ht": "6'1\"",
      "hometown": "Monument, Colo.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/16/Gargasz_Tate.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/baseball/roster/tate-gargasz/9528"
+     "photo": "https://santaclarabroncos.com/images/2026/12/10/16-Tate-Gargasz-AJT_7460.jpg?width=320",
+     "url": "https://santaclarabroncos.com/sports/baseball/roster/tate-gargasz/10070"
     },
     {
      "num": "17",
      "name": "Will Anderson",
      "pos": "Infield/Outfield",
-     "year": "Jr.",
+     "year": "Sr.",
      "ht": "6'2\"",
      "hometown": "Gilroy, Calif.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/16/Anderson_Will.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/baseball/roster/will-anderson/9673"
+     "photo": "https://santaclarabroncos.com/images/2026/12/10/17-Will-Anderson-AJT_7470.jpg?width=320",
+     "url": "https://santaclarabroncos.com/sports/baseball/roster/will-anderson/10057"
     },
     {
      "num": "18",
      "name": "Bryant Viskovich",
      "pos": "Outfield",
-     "year": "R-So.",
+     "year": "R-Jr.",
      "ht": "6'0\"",
      "hometown": "Los Gatos, Calif.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/16/Viskovich_Bryant.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/baseball/roster/bryant-viskovich/9587"
+     "photo": "https://santaclarabroncos.com/images/2026/12/10/18-Bryant-Viskovich-AJT_7508.jpg?width=320",
+     "url": "https://santaclarabroncos.com/sports/baseball/roster/bryant-viskovich/10083"
     },
     {
      "num": "19",
-     "name": "Brayden Dotoli",
+     "name": "Matthew Anderson",
      "pos": "Right-Handed Pitcher",
-     "year": "R-Sr.",
-     "ht": "6'1\"",
-     "hometown": "Roseville, Calif.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/16/Dotoli_Brayden.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/baseball/roster/brayden-dotoli/9523"
+     "year": "So.",
+     "ht": "6'5\"",
+     "hometown": "Gilroy, Calif.",
+     "photo": "https://santaclarabroncos.com/images/2026/12/10/19-Matthew-Anderson-AJT_7519.jpg?width=320",
+     "url": "https://santaclarabroncos.com/sports/baseball/roster/matthew-anderson/10090"
     },
     {
      "num": "20",
-     "name": "Mateo Garcia",
-     "pos": "Infield",
-     "year": "Sr.",
-     "ht": "6'0\"",
-     "hometown": "Turlock, Calif.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/16/Garcia_Mateo.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/baseball/roster/mateo-garcia/9527"
+     "name": "Joaquin Scholer",
+     "pos": "Infield/Outfield",
+     "year": "Fr.",
+     "ht": "5'11\"",
+     "hometown": "Culver City, Calif.",
+     "photo": "https://santaclarabroncos.com/images/2026/12/10/20-Joaqun-Scholer-AJT_7514.jpg?width=320",
+     "url": "https://santaclarabroncos.com/sports/baseball/roster/joaquin-scholer/10091"
     },
     {
      "num": "21",
-     "name": "Kai Cunningham",
-     "pos": "Infield",
-     "year": "R-Jr.",
-     "ht": "5'9\"",
-     "hometown": "Atlanta",
-     "photo": "https://santaclarabroncos.com/images/2026/1/16/Cunningham_Kai.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/baseball/roster/kai-cunningham/9521"
+     "name": "Ethan Price",
+     "pos": "Outfield",
+     "year": "Fr.",
+     "ht": "6'0\"",
+     "hometown": "San Marino, Calif.",
+     "photo": "https://santaclarabroncos.com/images/2026/12/10/21-Ethan-Price-AJT_7500.jpg?width=320",
+     "url": "https://santaclarabroncos.com/sports/baseball/roster/ethan-price/10092"
     },
     {
      "num": "22",
-     "name": "Johnny Luetzow",
+     "name": "Mace Wheeler",
      "pos": "Catcher",
-     "year": "Sr.",
-     "ht": "6'0\"",
-     "hometown": "La Jolla, Calif.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/16/Luetzow_Johnny.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/baseball/roster/johnny-luetzow/9537"
+     "year": "So.",
+     "ht": "5'10\"",
+     "hometown": "El Cajon, Calif.",
+     "photo": "https://santaclarabroncos.com/images/2026/12/10/22-Mace-Wheeler-AJT_7480.jpg?width=320",
+     "url": "https://santaclarabroncos.com/sports/baseball/roster/mace-wheeler/10085"
     },
     {
      "num": "23",
      "name": "Chase Ruden",
      "pos": "Right-Handed Pitcher",
-     "year": "Fr.",
+     "year": "So.",
      "ht": "6'2\"",
      "hometown": "Highlands Ranch, Colo.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/16/Ruden_Chase.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/baseball/roster/chase-ruden/9687"
+     "photo": "https://santaclarabroncos.com/images/2026/12/10/23-Chase-Ruden-AJT_7478.jpg?width=320",
+     "url": "https://santaclarabroncos.com/sports/baseball/roster/chase-ruden/10080"
     },
     {
      "num": "24",
-     "name": "Luke Devine",
+     "name": "Luke DeVine",
      "pos": "Outfield",
-     "year": "So.",
+     "year": "Jr.",
      "ht": "6'4\"",
      "hometown": "Los Altos Hills, Calif.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/16/Devine_Luke.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/baseball/roster/luke-devine/9522"
+     "photo": "https://santaclarabroncos.com/images/2026/12/10/24-Luke-DeVine-AJT_7490.jpg?width=320",
+     "url": "https://santaclarabroncos.com/sports/baseball/roster/luke-devine/10066"
+    },
+    {
+     "num": "25",
+     "name": "Gino Cappellazzo",
+     "pos": "Catcher/Utility",
+     "year": "Fr.",
+     "ht": "6'5\"",
+     "hometown": "Los Altos Hills, Calif.",
+     "photo": "https://santaclarabroncos.com/images/2026/12/10/25-Gino-Cappellazzo-AJT_7533.jpg?width=320",
+     "url": "https://santaclarabroncos.com/sports/baseball/roster/gino-cappellazzo/10093"
     },
     {
      "num": "26",
      "name": "Christian Duarte",
      "pos": "Left-Handed Pitcher",
-     "year": "Fr.",
+     "year": "R-Fr.",
      "ht": "6'6\"",
      "hometown": "San Jose, Calif.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/16/Duarte_Christian.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/baseball/roster/christian-duarte/9689"
+     "photo": "https://santaclarabroncos.com/images/2026/12/10/26-Christian-Duarte-AJT_7521.jpg?width=320",
+     "url": "https://santaclarabroncos.com/sports/baseball/roster/christian-duarte/10067"
     },
     {
      "num": "27",
      "name": "Andrew Rayment",
      "pos": "Outfield",
-     "year": "So.",
+     "year": "Jr.",
      "ht": "6'5\"",
      "hometown": "Spokane, Wash.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/16/Rayment_Andrew.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/baseball/roster/andrew-rayment/9542"
+     "photo": "https://santaclarabroncos.com/images/2026/12/10/27-Andrew-Rayment-AJT_7466.jpg?width=320",
+     "url": "https://santaclarabroncos.com/sports/baseball/roster/andrew-rayment/10077"
     },
     {
      "num": "28",
-     "name": "James Cunningham",
-     "pos": "Right-Handed Pitcher",
-     "year": "Fr.",
-     "ht": "6'4\"",
-     "hometown": "Los Angeles",
-     "photo": "https://santaclarabroncos.com/images/2026/1/16/Cunningham_James.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/baseball/roster/james-cunningham/9690"
+     "name": "Gilbert Roth",
+     "pos": "Catcher",
+     "year": "Jr.",
+     "ht": "5'11\"",
+     "hometown": "Fairfax, Calif.",
+     "photo": "https://santaclarabroncos.com/images/2026/12/10/28-Gilbert-Roth-AJT_7512.jpg?width=320",
+     "url": "https://santaclarabroncos.com/sports/baseball/roster/gilbert-roth/10094"
     },
     {
      "num": "29",
      "name": "Tyler Alleman",
      "pos": "Right-Handed Pitcher",
-     "year": "R-So.",
+     "year": "R-Jr.",
      "ht": "6'0\"",
      "hometown": "Portland, Ore.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/16/Alleman_Ty.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/baseball/roster/tyler-alleman/9516"
-    },
-    {
-     "num": "30",
-     "name": "Bryce Padilla",
-     "pos": "Right-Handed Pitcher",
-     "year": "R-Jr.",
-     "ht": "5'11\"",
-     "hometown": "Fresno, Calif.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/16/Padilla_Bryce.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/baseball/roster/bryce-padilla/9541"
+     "photo": "https://santaclarabroncos.com/images/2026/12/10/29-Tyler-Alleman-AJT_7464.jpg?width=320",
+     "url": "https://santaclarabroncos.com/sports/baseball/roster/tyler-alleman/10056"
     },
     {
      "num": "31",
      "name": "Andrew Habermann",
      "pos": "Right-Handed Pitcher",
-     "year": "So.",
+     "year": "Jr.",
      "ht": "6'6\"",
      "hometown": "Westlake Village, Calif.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/16/Habermann_Andrew.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/baseball/roster/andrew-habermann/9531"
+     "photo": "https://santaclarabroncos.com/images/2026/12/10/31-Andrew-Habermann-AJT_7458.jpg?width=320",
+     "url": "https://santaclarabroncos.com/sports/baseball/roster/andrew-habermann/10072"
+    },
+    {
+     "num": "32",
+     "name": "Dashiell Story",
+     "pos": "Left-Handed Pitcher",
+     "year": "Fr.",
+     "ht": "6'1\"",
+     "hometown": "Seattle",
+     "photo": "https://santaclarabroncos.com/images/2026/12/10/32-Dashiell-Story-AJT_7516.jpg?width=320",
+     "url": "https://santaclarabroncos.com/sports/baseball/roster/dashiell-story/10095"
     },
     {
      "num": "33",
      "name": "Robert Aivazian",
      "pos": "Right-Handed Pitcher",
-     "year": "R-Jr.",
+     "year": "R-Sr.",
      "ht": "6'3\"",
      "hometown": "Martinez, Calif.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/16/Aivazian_Robert.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/baseball/roster/robert-aivazian/9515"
+     "photo": "https://santaclarabroncos.com/images/2026/12/10/33-Robert-Aivazian-AJT_7452.jpg?width=320",
+     "url": "https://santaclarabroncos.com/sports/baseball/roster/robert-aivazian/10055"
     },
     {
      "num": "34",
      "name": "Vincent Braga",
      "pos": "Right-Handed Pitcher",
-     "year": "So.",
+     "year": "Jr.",
      "ht": "6'3\"",
      "hometown": "Palo Alto, Calif.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/16/Braga_Vincent.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/baseball/roster/vincent-braga/9518"
+     "photo": "https://santaclarabroncos.com/images/2026/12/10/34-Vinnie-Braga-AJT_7510.jpg?width=320",
+     "url": "https://santaclarabroncos.com/sports/baseball/roster/vincent-braga/10060"
     },
     {
      "num": "36",
      "name": "Jace Gillmore",
      "pos": "Right-Handed Pitcher",
-     "year": "Jr.",
+     "year": "Sr.",
      "ht": "6'5\"",
      "hometown": "Rocklin, Calif.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/16/Gillmore_Jace.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/baseball/roster/jace-gillmore/9529"
+     "photo": "https://santaclarabroncos.com/images/2026/12/10/36-Jace-Gillmore-AJT_7456.jpg?width=320",
+     "url": "https://santaclarabroncos.com/sports/baseball/roster/jace-gillmore/10071"
     },
     {
      "num": "37",
-     "name": "Cooper Lanz",
-     "pos": "Right-Handed Pitcher",
-     "year": "Sr.",
+     "name": "Garret Plata",
+     "pos": "Left-Handed Pitcher",
+     "year": "Gr.",
      "ht": "6'0\"",
-     "hometown": "Atwater, Calif.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/16/Lanz_Cooper.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/baseball/roster/cooper-lanz/9535"
+     "hometown": "San Jose, Calif.",
+     "photo": "https://santaclarabroncos.com/images/2026/12/10/37-Garret-Plata-AJT_7496.jpg?width=320",
+     "url": "https://santaclarabroncos.com/sports/baseball/roster/garret-plata/10096"
     },
     {
      "num": "38",
      "name": "Nick Chow",
      "pos": "Right-Handed Pitcher",
-     "year": "Fr.",
+     "year": "So.",
      "ht": "6'5\"",
      "hometown": "Redwood City, Calif.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/16/Chow_Nick.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/baseball/roster/nick-chow/9688"
+     "photo": "https://santaclarabroncos.com/images/2026/12/10/38-Nick-Chow-AJT_7442.jpg?width=320",
+     "url": "https://santaclarabroncos.com/sports/baseball/roster/nick-chow/10062"
+    },
+    {
+     "num": "39",
+     "name": "Nathan Huy",
+     "pos": "Left-Handed Pitcher",
+     "year": "Sr.",
+     "ht": "6'2\"",
+     "hometown": "Yorba Linda, Calif.",
+     "photo": "https://santaclarabroncos.com/images/2026/12/10/39-Nathan-Huy-AJT_7532.jpg?width=320",
+     "url": "https://santaclarabroncos.com/sports/baseball/roster/nathan-huy/10097"
     },
     {
      "num": "40",
-     "name": "Sebastian Schreiber",
-     "pos": "Left-Handed Pitcher",
-     "year": "R-Sr.",
-     "ht": "6'3\"",
-     "hometown": "Salinas, Calif.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/16/Schreiber_Sebastian.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/baseball/roster/sebastian-schreiber/9544"
+     "name": "Brody Edmonds",
+     "pos": "Right-Handed Pitcher",
+     "year": "Fr.",
+     "ht": "6'6\"",
+     "hometown": "Pacific Grove, Calif.",
+     "photo": "https://santaclarabroncos.com/images/2026/12/10/40-Brody-Edmonds-AJT_7498.jpg?width=320",
+     "url": "https://santaclarabroncos.com/sports/baseball/roster/brody-edmonds/10098"
     },
     {
      "num": "41",
      "name": "Trevor Banning",
-     "pos": "Infield/Right-Handed Pitcher",
-     "year": "Fr.",
+     "pos": "Right-Handed Pitcher/Infield",
+     "year": "So.",
      "ht": "6'0\"",
      "hometown": "San Juan Capistrano, Calif.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/16/Banning_Trevor.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/baseball/roster/trevor-banning/9691"
+     "photo": "https://santaclarabroncos.com/images/2026/12/10/41-Trevor-Banning-AJT_7492.jpg?width=320",
+     "url": "https://santaclarabroncos.com/sports/baseball/roster/trevor-banning/10058"
     },
     {
      "num": "43",
      "name": "RJ Meyn",
      "pos": "Left-Handed Pitcher",
-     "year": "So.",
+     "year": "Jr.",
      "ht": "6'0\"",
      "hometown": "San Ramon, Calif.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/16/Meyn_RJ.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/baseball/roster/rj-meyn/9540"
+     "photo": "https://santaclarabroncos.com/images/2026/12/10/43-RJ-Meyn-AJT_7476.jpg?width=320",
+     "url": "https://santaclarabroncos.com/sports/baseball/roster/rj-meyn/10076"
     },
     {
      "num": "44",
      "name": "Jack Lazark",
      "pos": "Right-Handed Pitcher",
-     "year": "Jr.",
+     "year": "Sr.",
      "ht": "6'2\"",
      "hometown": "Santa Rosa, Calif.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/16/Lazark_Jack.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/baseball/roster/jack-lazark/9536"
+     "photo": "https://santaclarabroncos.com/images/2026/12/10/44-Jack-Lazark-AJT_7448.jpg?width=320",
+     "url": "https://santaclarabroncos.com/sports/baseball/roster/jack-lazark/10074"
     },
     {
      "num": "45",
-     "name": "Max Bayles",
+     "name": "Tyler Rogers",
      "pos": "Right-Handed Pitcher",
-     "year": "Jr.",
-     "ht": "6'3\"",
-     "hometown": "San Diego",
-     "photo": "https://santaclarabroncos.com/images/2026/1/16/Bayles_Max.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/baseball/roster/max-bayles/9517"
+     "year": "Fr.",
+     "ht": "6'4\"",
+     "hometown": "Moraga, Calif.",
+     "photo": "https://santaclarabroncos.com/images/2026/12/10/45-Tyler-Rogers-AJT_7486.jpg?width=320",
+     "url": "https://santaclarabroncos.com/sports/baseball/roster/tyler-rogers/10099"
     },
     {
      "num": "46",
-     "name": "Hunter Hargett",
-     "pos": "Right-Handed Pitcher",
-     "year": "R-Sr.",
-     "ht": "6'2\"",
-     "hometown": "San Diego",
-     "photo": "https://santaclarabroncos.com/images/2026/1/16/Hargett_Hunter.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/baseball/roster/hunter-hargett/9676"
+     "name": "Ryan Hubbard",
+     "pos": "Catcher/Utility",
+     "year": "Fr.",
+     "ht": "6'0\"",
+     "hometown": "El Dorado Hills, Calif.",
+     "photo": "https://santaclarabroncos.com/images/2026/12/10/46-Ryan-Hubbard-AJT_7484.jpg?width=320",
+     "url": "https://santaclarabroncos.com/sports/baseball/roster/ryan-hubbard/10100"
     },
     {
-     "num": "48",
-     "name": "Josh Johnson",
+     "num": "47",
+     "name": "Jimmy Gunn",
+     "pos": "Left-Handed Pitcher",
+     "year": "Fr.",
+     "ht": "6'4\"",
+     "hometown": "San Diego",
+     "photo": "https://santaclarabroncos.com/images/2026/12/10/47-Jimmy-Gunn-AJT_7506.jpg?width=320",
+     "url": "https://santaclarabroncos.com/sports/baseball/roster/jimmy-gunn/10101"
+    },
+    {
+     "num": "49",
+     "name": "Joey Halter",
      "pos": "Right-Handed Pitcher",
-     "year": "Gr.",
-     "ht": "6'2\"",
-     "hometown": "Henderson, Nev.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/16/Johnson_Josh.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/baseball/roster/josh-johnson/9532"
+     "year": "R-Jr.",
+     "ht": "6'4\"",
+     "hometown": "San Diego",
+     "photo": "https://santaclarabroncos.com/images/2026/12/10/49-Joey-Halter-AJT_7488.jpg?width=320",
+     "url": "https://santaclarabroncos.com/sports/baseball/roster/joey-halter/10102"
     },
     {
      "num": "51",
-     "name": "Mace Wheeler",
-     "pos": "Catcher",
+     "name": "Max Snakenborg",
+     "pos": "Right-Handed Pitcher",
      "year": "Fr.",
-     "ht": "5'10\"",
-     "hometown": "El Cajon, Calif.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/16/Wheeler_Mace.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/baseball/roster/mace-wheeler/9547"
+     "ht": "6'4\"",
+     "hometown": "San Marcos, Calif.",
+     "photo": "https://santaclarabroncos.com/images/2026/12/10/51-Max-Snakenborg-AJT_7523.jpg?width=320",
+     "url": "https://santaclarabroncos.com/sports/baseball/roster/max-snakenborg/10103"
     },
     {
      "num": "52",
      "name": "Waylon Walsh",
      "pos": "Infield",
-     "year": "Fr.",
+     "year": "So.",
      "ht": "6'4\"",
      "hometown": "Los Gatos, Calif.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/16/Walsh_Waylon.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/baseball/roster/waylon-walsh/9686"
+     "photo": "https://santaclarabroncos.com/images/2026/12/10/52-Waylon-Walsh-AJT_7527.jpg?width=320",
+     "url": "https://santaclarabroncos.com/sports/baseball/roster/waylon-walsh/10084"
     },
     {
      "num": "54",
      "name": "Camden Sos",
      "pos": "Infield",
-     "year": "Jr.",
+     "year": "Sr.",
      "ht": "6'3\"",
      "hometown": "Alpine, Calif.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/16/Sos_Camden.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/baseball/roster/camden-sos/9586"
+     "photo": "https://santaclarabroncos.com/images/2026/12/10/54-Camden-Sos-AJT_7468.jpg?width=320",
+     "url": "https://santaclarabroncos.com/sports/baseball/roster/camden-sos/10081"
     }
    ],
    "coaches": [
@@ -2377,8 +2417,13 @@
      "photo": "https://santaclarabroncos.com/images/2024/8/26/Dicochea_Jason.jpg?width=320"
     },
     {
-     "name": "Chris Perry",
+     "name": "Josh Goossen-Brown",
      "title": "Assistant Coach",
+     "photo": "https://santaclarabroncos.com/images/2026/12/10/Josh-Goossen-Brown-AJT_7529.jpg?width=320"
+    },
+    {
+     "name": "Chris Perry",
+     "title": "Volunteer Coach",
      "photo": "https://santaclarabroncos.com/images/2023/6/14/gn7e5otnrypu7zri.jpg?width=320"
     },
     {
@@ -2389,238 +2434,218 @@
    ]
   },
   "softball": {
-   "season": "2026",
+   "season": "2027",
    "url": "https://santaclarabroncos.com/sports/softball/roster",
    "players": [
     {
      "num": "1",
      "name": "Cairah Curran",
      "pos": "MI/OF",
-     "year": "Jr.",
+     "year": "Sr.",
      "ht": "5'5\"",
      "hometown": "Ewa Beach, Hawaii",
-     "photo": "https://santaclarabroncos.com/images/2026/1/26/curran_cairahDJR17116_cropped_POdec.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/softball/roster/cairah-curran/9488"
+     "photo": "",
+     "url": "https://santaclarabroncos.com/sports/softball/roster/cairah-curran/10036"
     },
     {
-     "num": "2",
-     "name": "Marie Martorella",
-     "pos": "C",
-     "year": "Sr.",
-     "ht": "5'6\"",
-     "hometown": "Salinas, Calif.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/26/martorella_marieDJR17057_cropped_fAKvl.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/softball/roster/marie-martorella/9496"
-    },
-    {
-     "num": "4",
-     "name": "Mariah Montalvo",
-     "pos": "C/3B",
-     "year": "Sr.",
+     "num": "3",
+     "name": "Annalyssa Cota",
+     "pos": "MI/OF",
+     "year": "Fr.",
      "ht": "5'4\"",
-     "hometown": "Watsonville, Calif.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/26/montalvo_mariahDJR17081_cropped_GDs5U.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/softball/roster/mariah-montalvo/9498"
+     "hometown": "Santa Maria, Calif.",
+     "photo": "",
+     "url": "https://santaclarabroncos.com/sports/softball/roster/annalyssa-cota/10048"
     },
     {
      "num": "7",
      "name": "Rebecca Rubio",
-     "pos": "MI/OF",
-     "year": "Jr.",
+     "pos": "MI",
+     "year": "Sr.",
      "ht": "5'3\"",
      "hometown": "Buena Park, Calif.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/26/rubio_rebeccaDJR17155_cropped_1Kl2e.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/softball/roster/rebecca-rubio/9499"
+     "photo": "",
+     "url": "https://santaclarabroncos.com/sports/softball/roster/rebecca-rubio/10044"
     },
     {
      "num": "8",
      "name": "Cienna Kowaleski",
      "pos": "1B",
-     "year": "Fr.",
+     "year": "So.",
      "ht": "5'7\"",
      "hometown": "Long Beach, Calif.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/26/kowaleski_ciennabestDJR17190_cropped_xqM9X.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/softball/roster/cienna-kowaleski/9502"
-    },
-    {
-     "num": "9",
-     "name": "Mackenzie Olshenske",
-     "pos": "IF",
-     "year": "Fr.",
-     "ht": "5'4\"",
-     "hometown": "San Diego",
-     "photo": "https://santaclarabroncos.com/images/2026/1/26/olshenske_mackenzieDJR17215_cropped_FvP4q.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/softball/roster/mackenzie-olshenske/9667"
+     "photo": "",
+     "url": "https://santaclarabroncos.com/sports/softball/roster/cienna-kowaleski/10040"
     },
     {
      "num": "10",
-     "name": "Hazyl Gray",
-     "pos": "P/OF",
-     "year": "Sr.",
-     "ht": "5'7\"",
-     "hometown": "Fairfield, Calif.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/26/gray_hazylDJR17212_cropped_RpPSW.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/softball/roster/hazyl-gray/9493"
+     "name": "Mackenzie Olshenske",
+     "pos": "IF/OF",
+     "year": "So.",
+     "ht": "5'4\"",
+     "hometown": "San Diego",
+     "photo": "",
+     "url": "https://santaclarabroncos.com/sports/softball/roster/mackenzie-olshenske/10043"
     },
     {
      "num": "11",
      "name": "Caitlyn \"Red\" Golob",
      "pos": "OF",
-     "year": "Jr.",
+     "year": "Sr.",
      "ht": "5'8\"",
      "hometown": "Riverside, Calif.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/26/golob_caitlynDJR17108_cropped_rWI3U.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/softball/roster/caitlyn-red-golob/9491"
+     "photo": "",
+     "url": "https://santaclarabroncos.com/sports/softball/roster/caitlyn-red-golob/10038"
+    },
+    {
+     "num": "12",
+     "name": "Emily Azemar",
+     "pos": "C/1B",
+     "year": "Jr.",
+     "ht": "5'8\"",
+     "hometown": "Elk Grove, Calif.",
+     "photo": "",
+     "url": "https://santaclarabroncos.com/sports/softball/roster/emily-azemar/10049"
     },
     {
      "num": "13",
      "name": "Sophia Cardinale",
      "pos": "P",
-     "year": "Fr.",
+     "year": "So.",
      "ht": "5'5\"",
      "hometown": "Salinas, Calif.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/26/cardinale_sophiaDJR17147_cropped_U5Eho.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/softball/roster/sophia-cardinale/9501"
+     "photo": "",
+     "url": "https://santaclarabroncos.com/sports/softball/roster/sophia-cardinale/10034"
     },
     {
      "num": "14",
      "name": "Elle Merlino",
-     "pos": "INF/OF",
-     "year": "So.",
+     "pos": "INF",
+     "year": "Jr.",
      "ht": "5'10\"",
      "hometown": "Vancouver, Wash.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/26/merlino_elleDJR17186_cropped_7loHN.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/softball/roster/elle-merlino/9497"
-    },
-    {
-     "num": "16",
-     "name": "Jacqueline Lemus",
-     "pos": "C",
-     "year": "Sr.",
-     "ht": "5'1\"",
-     "hometown": "San Jose, Calif.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/26/lemus_jackieDJR17172_cropped_d8vSQ.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/softball/roster/jacqueline-lemus/9494"
+     "photo": "",
+     "url": "https://santaclarabroncos.com/sports/softball/roster/elle-merlino/10042"
     },
     {
      "num": "17",
      "name": "Avery Seva",
      "pos": "P",
-     "year": "Jr.",
+     "year": "Sr.",
      "ht": "5'6\"",
      "hometown": "Granite Bay, Calif.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/26/seva_averyDJR17174_cropped_dMm1i.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/softball/roster/avery-seva/9500"
+     "photo": "",
+     "url": "https://santaclarabroncos.com/sports/softball/roster/avery-seva/10046"
     },
     {
      "num": "18",
      "name": "Claire Krotine",
      "pos": "OF",
-     "year": "Fr.",
+     "year": "So.",
      "ht": "5'5\"",
      "hometown": "Folsom, Calif.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/26/krotine_claireDJR17162_cropped_5fS3R.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/softball/roster/claire-krotine/9666"
+     "photo": "",
+     "url": "https://santaclarabroncos.com/sports/softball/roster/claire-krotine/10041"
     },
     {
-     "num": "22",
-     "name": "Lillie Brooks",
-     "pos": "C",
-     "year": "Fr.",
-     "ht": "5'6\"",
-     "hometown": "Dayton, Ore.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/26/brooks_lillieDJR17182_cropped_QQgzj.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/softball/roster/lillie-brooks/9668"
-    },
-    {
-     "num": "23",
-     "name": "Robynn Balmediano",
+     "num": "24",
+     "name": "Peyton Perriott",
      "pos": "OF",
-     "year": "Sr.",
-     "ht": "5'3\"",
-     "hometown": "Benicia, Calif.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/26/balmediano_robynnDJR17077_cropped_F5WkU.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/softball/roster/robynn-balmediano/9486"
+     "year": "Fr.",
+     "ht": "5'7\"",
+     "hometown": "Los Angeles",
+     "photo": "",
+     "url": "https://santaclarabroncos.com/sports/softball/roster/peyton-perriott/10050"
     },
     {
      "num": "26",
      "name": "Taryn Clements",
      "pos": "C",
-     "year": "Jr.",
+     "year": "Sr.",
      "ht": "5'10\"",
      "hometown": "Seal Beach, Calif.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/26/clements_tarynDJR17167_cropped_MZL8x.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/softball/roster/taryn-clements/9487"
-    },
-    {
-     "num": "27",
-     "name": "Kyla Acres",
-     "pos": "1B/OF",
-     "year": "Jr.",
-     "ht": "5'6\"",
-     "hometown": "Las Vegas, Nev.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/26/acres_kylaDJR17119_cropped_jy08d.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/softball/roster/kyla-acres/9485"
+     "photo": "",
+     "url": "https://santaclarabroncos.com/sports/softball/roster/taryn-clements/10035"
     },
     {
      "num": "28",
      "name": "Cari Ferguson",
      "pos": "P",
-     "year": "So.",
+     "year": "Jr.",
      "ht": "5'8\"",
      "hometown": "Long Beach, Calif.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/26/ferguson_cariDJR17113_cropped_uZaKm.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/softball/roster/cari-ferguson/9490"
+     "photo": "",
+     "url": "https://santaclarabroncos.com/sports/softball/roster/cari-ferguson/10037"
     },
     {
      "num": "37",
      "name": "Audrey Graham",
      "pos": "MI/OF",
-     "year": "So.",
+     "year": "Jr.",
      "ht": "5'2\"",
      "hometown": "Dixon, Calif.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/26/graham_audreyDJR17096_cropped_KqDdM.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/softball/roster/audrey-graham/9492"
+     "photo": "",
+     "url": "https://santaclarabroncos.com/sports/softball/roster/audrey-graham/10039"
     },
     {
      "num": "42",
-     "name": "Leiora Davidson",
-     "pos": "1B",
-     "year": "Sr.",
+     "name": "Brooklyn Ringgold",
+     "pos": "C/INF",
+     "year": "Fr.",
      "ht": "5'10\"",
-     "hometown": "Eastvale, Calif.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/26/davidson_leioraDJR17071_cropped_AAkLb.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/softball/roster/leiora-davidson/9489"
+     "hometown": "San Diego",
+     "photo": "",
+     "url": "https://santaclarabroncos.com/sports/softball/roster/brooklyn-ringgold/10051"
     },
     {
-     "num": "54",
-     "name": "Kendal Manley",
+     "num": "50",
+     "name": "Abby Haapala",
      "pos": "P",
-     "year": "Sr.",
-     "ht": "5'10\"",
-     "hometown": "Auburn, Calif.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/26/manley_kendalDJR17062_cropped_T3dUn.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/softball/roster/kendal-manley/9495"
+     "year": "Fr.",
+     "ht": "5'9\"",
+     "hometown": "Sammamish, Wash.",
+     "photo": "",
+     "url": "https://santaclarabroncos.com/sports/softball/roster/abby-haapala/10052"
+    },
+    {
+     "num": "55",
+     "name": "Kiersten Jara",
+     "pos": "P",
+     "year": "Fr.",
+     "ht": "5'3\"",
+     "hometown": "Salinas, Calif.",
+     "photo": "",
+     "url": "https://santaclarabroncos.com/sports/softball/roster/kiersten-jara/10053"
     },
     {
      "num": "59",
      "name": "Sofia Zavarella",
-     "pos": "OF/UT",
-     "year": "Fr.",
+     "pos": "OF",
+     "year": "So.",
      "ht": "5'7\"",
      "hometown": "Coto de Caza, Calif.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/26/zavarella_sofiaDJR17136_cropped_0OyEE.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/softball/roster/sofia-zavarella/9669"
+     "photo": "",
+     "url": "https://santaclarabroncos.com/sports/softball/roster/sofia-zavarella/10047"
     },
     {
      "num": "77",
      "name": "Ellison Schroeder",
      "pos": "P",
-     "year": "Fr.",
+     "year": "So.",
      "ht": "5'10\"",
      "hometown": "El Dorado Hills, Calif.",
-     "photo": "https://santaclarabroncos.com/images/2026/1/26/schroeder_ellisonDJR17130_cropped_19wHZ.jpg?width=320",
-     "url": "https://santaclarabroncos.com/sports/softball/roster/ellison-schroeder/9670"
+     "photo": "",
+     "url": "https://santaclarabroncos.com/sports/softball/roster/ellison-schroeder/10045"
+    },
+    {
+     "num": "88",
+     "name": "Eleanor Simpson",
+     "pos": "MI/OF",
+     "year": "Fr.",
+     "ht": "5'5\"",
+     "hometown": "Happy Valley, Ore.",
+     "photo": "",
+     "url": "https://santaclarabroncos.com/sports/softball/roster/eleanor-simpson/10054"
     }
    ],
    "coaches": [
@@ -2635,24 +2660,14 @@
      "photo": "https://santaclarabroncos.com/images/2026/1/26/guevara_kaitlynDJR17201_cropped_oi5Su.jpg?width=320"
     },
     {
-     "name": "Maddi Hackbarth",
-     "title": "Assistant Coach",
-     "photo": "https://santaclarabroncos.com/images/2026/1/26/hackbarth_maddiDJR17208_cropped_e309M.jpg?width=320"
-    },
-    {
-     "name": "Makena Brocki",
-     "title": "Graduate Assistant",
-     "photo": "https://santaclarabroncos.com/images/2024/10/21/brocki_makenaDJR33099_cropped.jpg?width=320"
-    },
-    {
      "name": "Kaylee Pond",
      "title": "Assistant Coach",
-     "photo": ""
+     "photo": "https://santaclarabroncos.com/images/2026/12/2/Kaylee-Pond-AJT_7542_cropped.jpg?width=320"
     },
     {
      "name": "Brittanee Fisher",
      "title": "Assistant Coach",
-     "photo": ""
+     "photo": "https://santaclarabroncos.com/images/2026/12/2/Brittanee-Fisher-AJT_7543_cropped.jpg?width=320"
     }
    ]
   },
@@ -2928,16 +2943,6 @@
     },
     {
      "num": "",
-     "name": "Emil Nielsen",
-     "pos": "",
-     "year": "Jr.",
-     "ht": "",
-     "hometown": "Wellesley, Mass.",
-     "photo": "https://santaclarabroncos.com/images/2026/9/18/Emil-Nielsen-AJT_4494.JPG?width=320",
-     "url": "https://santaclarabroncos.com/sports/mens-golf/roster/emil-nielsen/9900"
-    },
-    {
-     "num": "",
      "name": "J.P. Odland",
      "pos": "",
      "year": "Sr.",
@@ -2945,6 +2950,16 @@
      "hometown": "Tiburon, Calif.",
      "photo": "https://santaclarabroncos.com/images/2026/9/18/J.P.-Odland-AJT_4509.JPG?width=320",
      "url": "https://santaclarabroncos.com/sports/mens-golf/roster/j-p-odland/9901"
+    },
+    {
+     "num": "",
+     "name": "Emil \u00d6rn Nielsen",
+     "pos": "",
+     "year": "Jr.",
+     "ht": "",
+     "hometown": "Gar\u00f0ab\u00e6r, Iceland",
+     "photo": "https://santaclarabroncos.com/images/2026/9/18/Emil-Nielsen-AJT_4494.JPG?width=320",
+     "url": "https://santaclarabroncos.com/sports/mens-golf/roster/emil-rn-nielsen/9900"
     },
     {
      "num": "",
@@ -2996,7 +3011,7 @@
     {
      "name": "TL Brown",
      "title": "Assistant Coach",
-     "photo": "https://santaclarabroncos.com/images/logos/Santa_vxcq2.png?width=320"
+     "photo": "https://santaclarabroncos.com/images/logos/Santa_Clara.png?width=320"
     }
    ]
   },
@@ -3537,7 +3552,7 @@
      "year": "So.",
      "ht": "",
      "hometown": "Acton, Mass.",
-     "photo": "https://santaclarabroncos.com/images/logos/Santa_vxcq2.png?width=320",
+     "photo": "https://santaclarabroncos.com/images/logos/Santa_Clara.png?width=320",
      "url": "https://santaclarabroncos.com/sports/womens-rowing/roster/sera-baang/9779"
     },
     {
@@ -3677,7 +3692,7 @@
      "year": "So.",
      "ht": "",
      "hometown": "Seattle",
-     "photo": "https://santaclarabroncos.com/images/logos/Santa_vxcq2.png?width=320",
+     "photo": "https://santaclarabroncos.com/images/logos/Santa_Clara.png?width=320",
      "url": "https://santaclarabroncos.com/sports/womens-rowing/roster/leah-kearns/9780"
     },
     {
@@ -3687,7 +3702,7 @@
      "year": "Fr.",
      "ht": "",
      "hometown": "American Canyon, Calif.",
-     "photo": "https://santaclarabroncos.com/images/logos/Santa_vxcq2.png?width=320",
+     "photo": "https://santaclarabroncos.com/images/logos/Santa_Clara.png?width=320",
      "url": "https://santaclarabroncos.com/sports/womens-rowing/roster/arisbeth-lopez/9778"
     },
     {
@@ -3777,7 +3792,7 @@
      "year": "Fr.",
      "ht": "5'3\"",
      "hometown": "Issaquah, Wash.",
-     "photo": "https://santaclarabroncos.com/images/logos/Santa_vxcq2.png?width=320",
+     "photo": "https://santaclarabroncos.com/images/logos/Santa_Clara.png?width=320",
      "url": "https://santaclarabroncos.com/sports/womens-rowing/roster/kayly-yount/9447"
     }
    ],
