@@ -22,7 +22,7 @@ KSCU is **already listed** on TuneIn, iHeartRadio, Radio Garden and Radio Browse
 
 AAC at 128 kbps over HTTPS fits what Radio Garden says it accepts ("MP3, AAC, M3U or PLS") and is what TuneIn and iHeart already play. Two problems found:
 
-1. **No song titles in the stream.** The KSCU API knows the current song (from Spinitron), but nothing pushes it into the Icecast stream or to TuneIn. Spinitron's [metadata push guide](https://forum.spinitron.com/t/metadata-push-guide/144) covers both: an Icecast push channel (needs the StreamGuys Icecast admin login) and a TuneIn AIR channel (needs an AIR partner ID and key, which TuneIn gives out at broadcaster-support@tunein.com). No code change is needed.
+1. **No song titles in the stream.** The KSCU API knows the current song (it reads what the studio's Spotify account is playing; it doesn't use Spinitron), but nothing pushes it into the Icecast stream or to TuneIn. Spinitron, where DJs log their playlists, can push songs out on its own. Its [metadata push guide](https://forum.spinitron.com/t/metadata-push-guide/144) covers both: an Icecast push channel (needs the StreamGuys Icecast admin login) and a TuneIn AIR channel (needs an AIR partner ID and key, which TuneIn gives out at broadcaster-support@tunein.com). No code change is needed.
 2. **StreamGuys' own playlist file is broken.** `https://kscu.streamguys1.com/live.m3u` points to `https://kscu.streamguys1.com:80/live` (HTTPS on port 80), which won't play. Don't give that file to directories. Use our `kscu.org/listen.m3u` instead.
 
 ## Service by service
