@@ -1,0 +1,4 @@
+# This branch only holds data for kscu.org/playlists/ (written by the "Record KSCU playlists" GitHub Action).
+# It is not the website, so tell Netlify never to build it.
+[build]
+ignore = "exit 0"
